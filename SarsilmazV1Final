@@ -3260,52 +3260,30 @@ end))
 
 print("[Sarsilmaz Invisible] V4 integration loaded; waiting for Extra page.")
 --========================================================
--- SARSILMAZ HUB - BLACK MARKET ESP PATCH
+-- SARSILMAZ HUB - BLACK MARKET ESP REJOIN / FREEZE FIX
 --
--- Loads the current Sarsilmaz V1 Final source, then replaces
--- only its existing Black Market ESP button/worker.
--- Money View, Staff, Extra, Settings and other hub features
--- are left untouched.
+-- Keeps the same target-matching behavior as the supplied patch,
+-- but avoids repeated Hub loads, repeated full GUI scans and
+-- repeated Workspace:GetDescendants() scans.
 --
--- NOTE: The supplied Zombot source is VM/bytecode-obfuscated.
--- Its exact Black Market routine cannot be reliably extracted
--- from the published text. This patch instead fixes the visible
--- Sarsilmaz implementation's brittle exact-name-only lookup.
+-- Behavior:
+--   * Loads Sarsilmaz only if its Black Market button is not present
+--     and this Hub has not already been loaded in the current job.
+--   * Reuses the existing patched button when this patch is re-run.
+--   * Replaces the Hub's native button once, so its native BM toggle
+--     stays OFF and its native BM scanner does not start.
+--   * Scans the world asynchronously in small batches when needed.
+--   * Caches the selected target and updates only the distance label.
+--   * Re-scans only when the target disappears or a matching object
+--     is streamed into Workspace.
+--   * Cleans up the previous patch controller on re-execution.
 --========================================================
 
 local SOURCE_URL = "https://raw.githubusercontent.com/zhyreox61/sarsilmazhub/refs/heads/main/sars%C4%B1lmazV1Final"
-
---========================================================
--- LOAD CURRENT SARSILMAZ SOURCE
---========================================================
-
-local httpGet = game and game.HttpGet
-local compiler = loadstring
-
-if type(compiler) ~= "function" then
-    warn("[Sarsilmaz BM Patch] loadstring is unavailable in this executor.")
-    return
-end
-
-local loaded, loadError = pcall(function()
-    local source = game:HttpGet(SOURCE_URL)
-    local chunk, compileError = compiler(source)
-
-    if not chunk then
-        error(compileError or "Sarsilmaz source compilation failed")
-    end
-
-    chunk()
-end)
-
-if not loaded then
-    warn("[Sarsilmaz BM Patch] Hub load failed: " .. tostring(loadError))
-    return
-end
-
---========================================================
--- SERVICES
---========================================================
+local BUTTON_NAME = "SarsilmazBlackMarketESPButton"
+local PATCH_BUTTON_ATTRIBUTE = "SarsilmazBMPatchOwned"
+local PATCH_KEY = "__SARSILMAZ_BM_PATCH_REJOIN_FIX"
+local HUB_JOB_KEY = "__SARSILMAZ_HUB_LOADED_JOB"
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -3313,9 +3291,60 @@ local CoreGui = game:GetService("CoreGui")
 local Workspace = game:GetService("Workspace")
 
 local LocalPlayer = Players.LocalPlayer
+if not LocalPlayer then
+    warn("[Sarsilmaz BM Fix] LocalPlayer is unavailable.")
+    return
+end
+
+local ENV = _G
+pcall(function()
+    if type(getgenv) == "function" then
+        ENV = getgenv()
+    end
+end)
 
 --========================================================
--- GUI HELPERS
+-- SINGLETON / PREVIOUS PATCH CLEANUP
+--========================================================
+
+local previousController = ENV[PATCH_KEY]
+if type(previousController) == "table" and type(previousController.Cleanup) == "function" then
+    pcall(function()
+        previousController:Cleanup(true)
+    end)
+end
+
+local Controller = {
+    Connections = {},
+    ButtonConnection = nil,
+    PageConnection = nil,
+    HeartbeatConnection = nil,
+    WorkspaceAddedConnection = nil,
+    WorkspaceRemovingConnection = nil,
+    PlayerGuiConnection = nil,
+    Button = nil,
+    Page = nil,
+    Highlight = nil,
+    Billboard = nil,
+    Label = nil,
+    Target = nil,
+    Enabled = false,
+    ScanRunning = false,
+    ScanRequested = false,
+    Cleaned = false,
+}
+
+ENV[PATCH_KEY] = Controller
+
+local function keepConnection(connection)
+    if connection then
+        table.insert(Controller.Connections, connection)
+    end
+    return connection
+end
+
+--========================================================
+-- GUI ROOTS / BUTTON DISCOVERY
 --========================================================
 
 local function safeGetHui()
@@ -3341,64 +3370,264 @@ local function getGuiRoots()
 
     add(safeGetHui())
     add(CoreGui)
-
-    local playerGui = LocalPlayer and LocalPlayer:FindFirstChildOfClass("PlayerGui")
-    add(playerGui)
-
+    add(LocalPlayer:FindFirstChildOfClass("PlayerGui"))
     return roots
 end
 
-local function findBlackMarketButton()
+local function findButtonOnce()
     for _, root in ipairs(getGuiRoots()) do
-        for _, object in ipairs(root:GetDescendants()) do
-            if object:IsA("TextButton") and object.Name == "SarsilmazBlackMarketESPButton" then
-                return object
+        local ok, descendants = pcall(function()
+            return root:GetDescendants()
+        end)
+
+        if ok then
+            for _, object in ipairs(descendants) do
+                if object:IsA("TextButton") and object.Name == BUTTON_NAME then
+                    return object
+                end
             end
         end
     end
     return nil
 end
 
-local function waitForBlackMarketButton(timeout)
-    local started = os.clock()
-
-    while os.clock() - started < timeout do
-        local button = findBlackMarketButton()
-        if button and button.Parent then
-            return button
-        end
-        task.wait(0.25)
+local function waitForButton(timeout)
+    local found = findButtonOnce()
+    if found then
+        return found
     end
 
-    return nil
-end
+    local signal = Instance.new("BindableEvent")
+    local finished = false
+    local result = nil
+    local watchers = {}
 
---========================================================
--- CLEAN OLD BLACK MARKET VISUALS
---========================================================
+    local function accept(object)
+        if finished or result then
+            return
+        end
+        if object and object:IsA("TextButton") and object.Name == BUTTON_NAME then
+            result = object
+            signal:Fire()
+        end
+    end
 
-local function clearOldVisuals()
+    local function watchRoot(root)
+        if not root then
+            return
+        end
+        local ok, connection = pcall(function()
+            return root.DescendantAdded:Connect(accept)
+        end)
+        if ok and connection then
+            table.insert(watchers, connection)
+        end
+    end
+
     for _, root in ipairs(getGuiRoots()) do
-        for _, object in ipairs(root:GetDescendants()) do
-            if object:IsA("BillboardGui") and object.Name == "BlackMarketESPGui" then
-                pcall(function()
-                    object:Destroy()
-                end)
-            end
-        end
+        watchRoot(root)
     end
 
-    for _, object in ipairs(Workspace:GetDescendants()) do
-        if object:IsA("Highlight") and object.Name == "BlackMarketHighlight" then
-            pcall(function()
-                object:Destroy()
+    -- Close the tiny race between the first tree scan and watcher setup.
+    local appearedDuringSetup = findButtonOnce()
+    if appearedDuringSetup then
+        accept(appearedDuringSetup)
+    end
+
+    table.insert(watchers, LocalPlayer.ChildAdded:Connect(function(child)
+        if child:IsA("PlayerGui") then
+            watchRoot(child)
+            task.defer(function()
+                local candidate = findButtonOnce()
+                if candidate then
+                    accept(candidate)
+                end
             end)
         end
+    end))
+
+    task.delay(timeout, function()
+        if not finished and not result then
+            pcall(function()
+                signal:Fire()
+            end)
+        end
+    end)
+
+    if not result then
+        signal.Event:Wait()
+    end
+    finished = true
+
+    for _, connection in ipairs(watchers) do
+        pcall(function()
+            connection:Disconnect()
+        end)
+    end
+    signal:Destroy()
+
+    return result
+end
+
+--========================================================
+-- LOAD HUB ONCE
+--========================================================
+
+local existingButton = findButtonOnce()
+local currentJob = tostring(game.JobId or "")
+local hubWasLoadedThisJob = ENV[HUB_JOB_KEY] == currentJob
+
+if not existingButton and not hubWasLoadedThisJob then
+    if type(loadstring) ~= "function" then
+        warn("[Sarsilmaz BM Fix] loadstring is unavailable. Load Sarsilmaz first, then run this patch.")
+        return
+    end
+
+    local loaded, loadError = pcall(function()
+        local source = game:HttpGet(SOURCE_URL)
+        if type(source) == "string" then
+            source = source:gsub("\r\n", "\n")
+        end
+        if type(source) ~= "string" or #source < 1000 then
+            error("Sarsilmaz source download returned invalid content")
+        end
+
+        -- The current Hub's native Black Market worker calls its finder
+        -- every 0.35s. Replace its repeated GetDescendants() traversal with
+        -- the same exact-name, Entities-first recursive lookup, which is
+        -- substantially lighter and keeps the original target convention.
+        local originalFinder = [=[    local function findWorldObject()
+        local entities = Workspace:FindFirstChild("Entities")
+        if entities then
+            local direct = entities:FindFirstChild("Black Market")
+            if direct then return direct end
+            for _, object in ipairs(entities:GetDescendants()) do
+                if object.Name == "Black Market" then return object end
+            end
+        end
+        local direct = Workspace:FindFirstChild("Black Market")
+        if direct then return direct end
+        for _, object in ipairs(Workspace:GetDescendants()) do
+            if object.Name == "Black Market" then return object end
+        end
+        return nil
+    end]=]
+
+        local optimizedFinder = [=[    local function findWorldObject()
+        local entities = Workspace:FindFirstChild("Entities")
+        if entities then
+            local found = entities:FindFirstChild("Black Market", true)
+            if found then return found end
+        end
+        return Workspace:FindFirstChild("Black Market", true)
+    end]=]
+
+        local finderStart, finderEnd = source:find(originalFinder, 1, true)
+        if not finderStart or not finderEnd then
+            error("Could not safely patch the Hub's native Black Market finder; source layout may have changed")
+        end
+
+        source = source:sub(1, finderStart - 1)
+            .. optimizedFinder
+            .. source:sub(finderEnd + 1)
+
+        local chunk, compileError = loadstring(source)
+        if not chunk then
+            error(compileError or "Sarsilmaz source compilation failed")
+        end
+
+        -- Mark before execution to avoid duplicate loads if the patch
+        -- is executed again while the Hub is still building its GUI.
+        ENV[HUB_JOB_KEY] = currentJob
+        chunk()
+    end)
+
+    if not loaded then
+        ENV[HUB_JOB_KEY] = nil
+        warn("[Sarsilmaz BM Fix] Hub load failed: " .. tostring(loadError))
+        return
+    end
+elseif existingButton then
+    -- A Hub button already exists. Do not execute the entire Hub again.
+    ENV[HUB_JOB_KEY] = currentJob
+end
+
+-- Event-driven wait; no repeated full GUI-tree scans.
+local nativeOrPatchedButton = waitForButton(60)
+if not nativeOrPatchedButton or not nativeOrPatchedButton.Parent then
+    warn("[Sarsilmaz BM Fix] Black Market button was not found. Load Sarsilmaz and run this patch again.")
+    return
+end
+
+-- If re-run, the existing patch button is reused. Otherwise clone the
+-- native Hub button once, preserving its exact row styling and pill.
+local button = nativeOrPatchedButton
+local alreadyPatched = false
+pcall(function()
+    alreadyPatched = button:GetAttribute(PATCH_BUTTON_ATTRIBUTE) == true
+end)
+
+if not alreadyPatched then
+    -- If the Hub's native BM toggle was left ON, its own Heartbeat worker
+    -- may still be scanning. Turn it OFF before replacing that button.
+    local nativePill = button:FindFirstChild("SarsilmazTogglePill")
+    local nativeStateText = nativePill and nativePill:FindFirstChild("StateText")
+    if nativeStateText and string.upper(tostring(nativeStateText.Text)) == "ON" then
+        local toggledOff = false
+        if type(firesignal) == "function" then
+            pcall(function()
+                firesignal(button.MouseButton1Click)
+            end)
+            task.wait(0.1)
+            toggledOff = string.upper(tostring(nativeStateText.Text)) ~= "ON"
+        end
+
+        if not toggledOff then
+            warn("[Sarsilmaz BM Fix] Native Black Market ESP is ON. Turn it OFF manually, then run this patch again.")
+            return
+        end
+    end
+
+    local replacement = button:Clone()
+    replacement.Name = BUTTON_NAME
+    replacement:SetAttribute(PATCH_BUTTON_ATTRIBUTE, true)
+    replacement.Text = "Black Market ESP"
+    replacement.LayoutOrder = button.LayoutOrder
+    replacement.Visible = true
+    replacement.Parent = button.Parent
+    button:Destroy()
+    button = replacement
+end
+
+Controller.Button = button
+Controller.Page = button.Parent
+
+--========================================================
+-- BUTTON STYLE
+--========================================================
+
+local function setButtonState(state)
+    Controller.Enabled = state
+
+    local pill = button:FindFirstChild("SarsilmazTogglePill")
+    local pillText = pill and pill:FindFirstChild("StateText")
+
+    if pill then
+        pill.BackgroundColor3 = state
+            and Color3.fromRGB(78, 17, 24)
+            or Color3.fromRGB(60, 15, 15)
+    end
+
+    if pillText then
+        pillText.Text = state and "ON" or "OFF"
+        pillText.TextColor3 = state
+            and Color3.fromRGB(224, 78, 91)
+            or Color3.fromRGB(130, 135, 150)
     end
 end
 
 --========================================================
--- FIND BLACK MARKET TARGET
+-- TARGET HELPERS
 --========================================================
 
 local function normalizeName(value)
@@ -3418,11 +3647,7 @@ local function isWorldObject(object)
         return false
     end
 
-    if object:IsA("Model") or object:IsA("BasePart") then
-        return true
-    end
-
-    return false
+    return object:IsA("Model") or object:IsA("BasePart")
 end
 
 local function getAdornee(object)
@@ -3445,24 +3670,6 @@ local function getAdornee(object)
     return nil
 end
 
-local function collectNamedCandidates(root, candidates)
-    if not root then
-        return
-    end
-
-    for _, object in ipairs(root:GetDescendants()) do
-        if object:IsA("Model") or object:IsA("BasePart") then
-            local normalized = normalizeName(object.Name)
-
-            if string.find(normalized, "blackmarket", 1, true) then
-                if isWorldObject(object) and getAdornee(object) then
-                    table.insert(candidates, object)
-                end
-            end
-        end
-    end
-end
-
 local function scoreCandidate(object)
     local normalized = normalizeName(object.Name)
     local score = 100
@@ -3482,310 +3689,475 @@ local function scoreCandidate(object)
     return score
 end
 
-local function findPromptTarget()
-    for _, object in ipairs(Workspace:GetDescendants()) do
-        if object:IsA("ProximityPrompt") then
-            local promptText = normalizeName(
-                tostring(object.ObjectText or "") .. " " .. tostring(object.ActionText or "")
-            )
+local function promptCandidate(prompt)
+    if not prompt or not prompt:IsA("ProximityPrompt") then
+        return nil
+    end
 
-            if string.find(promptText, "blackmarket", 1, true) then
-                local parent = object.Parent
-                local current = parent
+    local promptText = normalizeName(
+        tostring(prompt.ObjectText or "") .. " " .. tostring(prompt.ActionText or "")
+    )
 
-                for _ = 1, 6 do
-                    if not current or current == Workspace then
-                        break
-                    end
+    if not string.find(promptText, "blackmarket", 1, true) then
+        return nil
+    end
 
-                    if current:IsA("Model") and isWorldObject(current) and getAdornee(current) then
-                        return current
-                    end
-
-                    current = current.Parent
-                end
-
-                if parent and parent:IsA("BasePart") and isWorldObject(parent) then
-                    return parent
-                end
-            end
+    local current = prompt.Parent
+    for _ = 1, 6 do
+        if not current or current == Workspace then
+            break
         end
+
+        if (current:IsA("Model") or current:IsA("BasePart"))
+            and isWorldObject(current)
+            and getAdornee(current) then
+            return current
+        end
+
+        current = current.Parent
     end
 
     return nil
 end
 
-local function findWorldObject()
-    local candidates = {}
-    local entities = Workspace:FindFirstChild("Entities")
-
-    -- Prefer the game's entity container when it exists.
-    if entities then
-        collectNamedCandidates(entities, candidates)
-    end
-
-    -- Fallback: search the rest of Workspace for common variants
-    -- such as BlackMarket, Black_Market or Black Market NPC.
-    if #candidates == 0 then
-        collectNamedCandidates(Workspace, candidates)
-    end
-
-    if #candidates > 0 then
-        table.sort(candidates, function(a, b)
-            return scoreCandidate(a) < scoreCandidate(b)
-        end)
-        return candidates[1]
-    end
-
-    -- Last fallback: games sometimes expose the location only through
-    -- a ProximityPrompt's ObjectText/ActionText rather than the model name.
-    return findPromptTarget()
-end
-
---========================================================
--- REPLACE ONLY THE EXISTING BLACK MARKET BUTTON
---========================================================
-
-task.spawn(function()
-    local oldButton = waitForBlackMarketButton(60)
-
-    if not oldButton or not oldButton.Parent then
-        warn("[Sarsilmaz BM Patch] Existing Extra > Black Market ESP button was not found.")
+local function addCandidate(object, candidates, seen)
+    if not object or seen[object] then
         return
     end
 
-    local page = oldButton.Parent
-    local button = oldButton:Clone()
-    button.Name = "SarsilmazBlackMarketESPButton"
-    button.Text = "Black Market ESP"
-    button.LayoutOrder = oldButton.LayoutOrder
-    button.Visible = true
-    button.Parent = page
-    oldButton:Destroy()
-
-    -- Keep the original black/red hub styling and reset the toggle.
-    local pill = button:FindFirstChild("SarsilmazTogglePill")
-    local pillText = pill and pill:FindFirstChild("StateText")
-
-    if pill then
-        pill.BackgroundColor3 = Color3.fromRGB(60, 15, 15)
+    if not (object:IsA("Model") or object:IsA("BasePart")) then
+        return
     end
 
-    if pillText then
-        pillText.Text = "OFF"
-        pillText.TextColor3 = Color3.fromRGB(130, 135, 150)
+    local normalized = normalizeName(object.Name)
+    if not string.find(normalized, "blackmarket", 1, true) then
+        return
     end
 
-    clearOldVisuals()
+    if isWorldObject(object) and getAdornee(object) then
+        seen[object] = true
+        table.insert(candidates, object)
+    end
+end
 
-    --====================================================
-    -- ESP STATE
-    --====================================================
-
-    local enabled = false
-    local target = nil
-    local highlight = nil
-    local billboard = nil
-    local label = nil
-    local heartbeatConnection = nil
-    local elapsed = 0
-    local rescanElapsed = 0
-
-    local function setButtonState(state)
-        enabled = state
-
-        local currentPill = button:FindFirstChild("SarsilmazTogglePill")
-        local currentText = currentPill and currentPill:FindFirstChild("StateText")
-
-        if currentPill then
-            currentPill.BackgroundColor3 = state
-                and Color3.fromRGB(78, 17, 24)
-                or Color3.fromRGB(60, 15, 15)
-        end
-
-        if currentText then
-            currentText.Text = state and "ON" or "OFF"
-            currentText.TextColor3 = state
-                and Color3.fromRGB(224, 78, 91)
-                or Color3.fromRGB(130, 135, 150)
-        end
+-- Chunked traversal: never calls GetDescendants() on the full Workspace.
+local function scanTreeChunked(root, candidates, seen, promptCandidates, promptSeen, skipSubtree)
+    if not root then
+        return
     end
 
-    local function clearESP()
-        if highlight then
-            pcall(function()
-                highlight:Destroy()
-            end)
-        end
-
-        if billboard then
-            pcall(function()
-                billboard:Destroy()
-            end)
-        end
-
-        highlight = nil
-        billboard = nil
-        label = nil
-        target = nil
+    local stack = {}
+    local initialChildren = root:GetChildren()
+    for i = 1, #initialChildren do
+        stack[#stack + 1] = initialChildren[i]
     end
 
-    local function createESP(object)
-        clearESP()
+    local processed = 0
+    while #stack > 0 and Controller.Enabled do
+        local object = table.remove(stack)
+        if object then
+            if object ~= skipSubtree then
+                addCandidate(object, candidates, seen)
 
-        if not isWorldObject(object) then
-            return
+                if object:IsA("ProximityPrompt") then
+                    local fromPrompt = promptCandidate(object)
+                    if fromPrompt and not promptSeen[fromPrompt] then
+                        promptSeen[fromPrompt] = true
+                        table.insert(promptCandidates, fromPrompt)
+                    end
+                end
+
+                local ok, children = pcall(function()
+                    return object:GetChildren()
+                end)
+
+                if ok then
+                    for i = 1, #children do
+                        stack[#stack + 1] = children[i]
+                    end
+                end
+            end
+
+            processed = processed + 1
+            if processed % 120 == 0 then
+                task.wait()
+            end
         end
+    end
+end
 
-        local part = getAdornee(object)
-        if not part then
-            return
-        end
+local function bestCandidate(candidates)
+    if #candidates == 0 then
+        return nil
+    end
 
-        target = object
+    table.sort(candidates, function(a, b)
+        return scoreCandidate(a) < scoreCandidate(b)
+    end)
 
-        local okHighlight, newHighlight = pcall(function()
-            local instance = Instance.new("Highlight")
-            instance.Name = "SarsilmazBlackMarketHighlight"
-            instance.Adornee = object
-            instance.FillColor = Color3.fromRGB(255, 45, 55)
-            instance.OutlineColor = Color3.fromRGB(255, 220, 220)
-            instance.FillTransparency = 0.45
-            instance.OutlineTransparency = 0
-            instance.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-            instance.Parent = object
-            return instance
+    return candidates[1]
+end
+
+local function findWorldObjectChunked()
+    local entitiesCandidates = {}
+    local entitiesSeen = {}
+    local emptyPrompts = {}
+    local emptyPromptSeen = {}
+    local entities = Workspace:FindFirstChild("Entities")
+
+    -- Preserve the old patch's priority: named matches inside Entities first.
+    if entities then
+        scanTreeChunked(entities, entitiesCandidates, entitiesSeen, emptyPrompts, emptyPromptSeen)
+    end
+
+    local preferred = bestCandidate(entitiesCandidates)
+    if preferred then
+        return preferred
+    end
+
+    -- If Entities had no named match, search the rest of Workspace once.
+    -- Keep ProximityPrompt matches as a last resort, like the original patch.
+    local worldCandidates = {}
+    local worldSeen = {}
+    local promptCandidates = {}
+    local promptSeen = {}
+
+    scanTreeChunked(Workspace, worldCandidates, worldSeen, promptCandidates, promptSeen, entities)
+
+    local worldMatch = bestCandidate(worldCandidates)
+    if worldMatch then
+        return worldMatch
+    end
+
+    return promptCandidates[1]
+end
+--========================================================
+-- ESP VISUALS
+--========================================================
+
+local function clearESP()
+    if Controller.Highlight then
+        pcall(function()
+            Controller.Highlight:Destroy()
         end)
-
-        if okHighlight then
-            highlight = newHighlight
-        end
-
-        local okBillboard, newBillboard, newLabel = pcall(function()
-            local gui = Instance.new("BillboardGui")
-            gui.Name = "SarsilmazBlackMarketESPGui"
-            gui.Adornee = part
-            gui.Size = UDim2.fromOffset(190, 28)
-            gui.StudsOffset = Vector3.new(0, 4, 0)
-            gui.AlwaysOnTop = true
-            gui.Parent = safeGetHui() or CoreGui
-
-            local text = Instance.new("TextLabel")
-            text.Name = "DistanceLabel"
-            text.BackgroundTransparency = 1
-            text.Size = UDim2.fromScale(1, 1)
-            text.Text = "[BLACK MARKET]"
-            text.TextColor3 = Color3.fromRGB(255, 75, 75)
-            text.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-            text.TextStrokeTransparency = 0.15
-            text.Font = Enum.Font.GothamBold
-            text.TextSize = 13
-            text.Parent = gui
-
-            return gui, text
-        end)
-
-        if okBillboard then
-            billboard = newBillboard
-            label = newLabel
-        end
     end
 
-    local function updateESP(deltaTime)
-        if not enabled then
-            return
-        end
+    if Controller.Billboard then
+        pcall(function()
+            Controller.Billboard:Destroy()
+        end)
+    end
 
-        rescanElapsed = rescanElapsed + deltaTime
+    Controller.Highlight = nil
+    Controller.Billboard = nil
+    Controller.Label = nil
+    Controller.Target = nil
+end
 
-        if rescanElapsed >= 1 then
-            rescanElapsed = 0
-            local found = findWorldObject()
+local function createESP(object)
+    clearESP()
 
-            if found ~= target then
-                if found then
+    if not isWorldObject(object) then
+        return
+    end
+
+    local part = getAdornee(object)
+    if not part then
+        return
+    end
+
+    Controller.Target = object
+
+    local okHighlight, newHighlight = pcall(function()
+        local instance = Instance.new("Highlight")
+        instance.Name = "SarsilmazBlackMarketHighlight"
+        instance.Adornee = object
+        instance.FillColor = Color3.fromRGB(255, 45, 55)
+        instance.OutlineColor = Color3.fromRGB(255, 220, 220)
+        instance.FillTransparency = 0.45
+        instance.OutlineTransparency = 0
+        instance.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+        instance.Parent = object
+        return instance
+    end)
+
+    if okHighlight then
+        Controller.Highlight = newHighlight
+    end
+
+    local guiParent = safeGetHui() or CoreGui
+    local okBillboard, newBillboard, newLabel = pcall(function()
+        local gui = Instance.new("BillboardGui")
+        gui.Name = "SarsilmazBlackMarketESPGui"
+        gui.Adornee = part
+        gui.Size = UDim2.fromOffset(190, 28)
+        gui.StudsOffset = Vector3.new(0, 4, 0)
+        gui.AlwaysOnTop = true
+        gui.Parent = guiParent
+
+        local text = Instance.new("TextLabel")
+        text.Name = "DistanceLabel"
+        text.BackgroundTransparency = 1
+        text.Size = UDim2.fromScale(1, 1)
+        text.Text = "[BLACK MARKET]"
+        text.TextColor3 = Color3.fromRGB(255, 75, 75)
+        text.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+        text.TextStrokeTransparency = 0.15
+        text.Font = Enum.Font.GothamBold
+        text.TextSize = 13
+        text.Parent = gui
+
+        return gui, text
+    end)
+
+    if okBillboard then
+        Controller.Billboard = newBillboard
+        Controller.Label = newLabel
+    end
+end
+
+--========================================================
+-- SCAN SCHEDULER
+--========================================================
+
+local function requestScan()
+    if not Controller.Enabled or Controller.ScanRunning then
+        return
+    end
+
+    Controller.ScanRunning = true
+    Controller.ScanRequested = false
+
+    task.spawn(function()
+        local ok, found = pcall(findWorldObjectChunked)
+
+        if Controller.Enabled and not Controller.Cleaned then
+            if ok and found then
+                if found ~= Controller.Target then
                     createESP(found)
-                else
-                    clearESP()
                 end
-            elseif target and not isWorldObject(target) then
-                clearESP()
+            elseif not ok then
+                warn("[Sarsilmaz BM Fix] Target scan failed: " .. tostring(found))
             end
         end
 
-        if target and isWorldObject(target) then
-            local part = getAdornee(target)
-            local character = LocalPlayer.Character
-            local localRoot = character and (
-                character:FindFirstChild("HumanoidRootPart")
-                or character:FindFirstChild("UpperTorso")
-                or character:FindFirstChild("Torso")
-            )
+        Controller.ScanRunning = false
 
-            if part and billboard then
-                if billboard.Adornee ~= part then
-                    billboard.Adornee = part
-                end
+        if Controller.Enabled and Controller.ScanRequested then
+            requestScan()
+        end
+    end)
+end
 
-                if localRoot and label then
-                    local distance = (part.Position - localRoot.Position).Magnitude
-                    label.Text = string.format("[BLACK MARKET] %.0f studs", distance)
-                elseif label then
-                    label.Text = "[BLACK MARKET]"
-                end
-            end
+--========================================================
+-- INCREMENTAL WORLD WATCHERS
+--========================================================
+
+local function matchingObjectFromAdded(instance)
+    if instance:IsA("Model") or instance:IsA("BasePart") then
+        local normalized = normalizeName(instance.Name)
+        if string.find(normalized, "blackmarket", 1, true)
+            and isWorldObject(instance)
+            and getAdornee(instance) then
+            return instance
         end
     end
 
-    button.MouseButton1Click:Connect(function()
-        setButtonState(not enabled)
+    if instance:IsA("ProximityPrompt") then
+        return promptCandidate(instance)
+    end
 
-        if not enabled then
-            clearESP()
-        else
-            rescanElapsed = 1
-            local found = findWorldObject()
-            if found then
-                createESP(found)
-            end
+    -- Handle parts arriving after the named Model streamed in.
+    local current = instance.Parent
+    for _ = 1, 6 do
+        if not current or current == Workspace then
+            break
         end
-    end)
-
-    heartbeatConnection = RunService.Heartbeat:Connect(function(deltaTime)
-        if not enabled then
-            return
+        if (current:IsA("Model") or current:IsA("BasePart"))
+            and string.find(normalizeName(current.Name), "blackmarket", 1, true)
+            and isWorldObject(current)
+            and getAdornee(current) then
+            return current
         end
+        current = current.Parent
+    end
 
-        elapsed = elapsed + deltaTime
+    return nil
+end
 
-        if elapsed < 0.25 then
-            return
+keepConnection(Workspace.DescendantAdded:Connect(function(instance)
+    if not Controller.Enabled then
+        return
+    end
+
+    local candidate = matchingObjectFromAdded(instance)
+    if candidate then
+        if not Controller.Target or not isWorldObject(Controller.Target)
+            or scoreCandidate(candidate) < scoreCandidate(Controller.Target) then
+            createESP(candidate)
         end
+    end
+end))
 
-        local step = elapsed
-        elapsed = 0
+keepConnection(Workspace.DescendantRemoving:Connect(function(instance)
+    local target = Controller.Target
+    if not target then
+        return
+    end
 
-        local ok, err = pcall(function()
-            -- The scan uses a one-second cadence; label distance updates every 0.25s.
-            updateESP(step)
+    local removingTarget = instance == target
+    if not removingTarget then
+        pcall(function()
+            removingTarget = target:IsDescendantOf(instance)
         end)
+    end
 
-        if not ok then
-            warn("[Sarsilmaz BM Patch] " .. tostring(err))
+    if removingTarget then
+        clearESP()
+        if Controller.Enabled then
+            Controller.ScanRequested = true
+            task.delay(0.2, requestScan)
         end
-    end)
+    end
+end))
 
-    page.AncestryChanged:Connect(function(_, parent)
-        if not parent then
-            setButtonState(false)
-            clearESP()
+--========================================================
+-- HEARTBEAT: LABEL ONLY, NO WORLD SEARCH
+--========================================================
 
-            if heartbeatConnection then
-                heartbeatConnection:Disconnect()
-                heartbeatConnection = nil
-            end
+local elapsed = 0
+Controller.HeartbeatConnection = RunService.Heartbeat:Connect(function(deltaTime)
+    if not Controller.Enabled then
+        return
+    end
+
+    elapsed = elapsed + deltaTime
+    if elapsed < 0.25 then
+        return
+    end
+    elapsed = 0
+
+    local target = Controller.Target
+    if not target then
+        return
+    end
+
+    if not isWorldObject(target) then
+        clearESP()
+        Controller.ScanRequested = true
+        requestScan()
+        return
+    end
+
+    local part = getAdornee(target)
+    local character = LocalPlayer.Character
+    local localRoot = character and (
+        character:FindFirstChild("HumanoidRootPart")
+        or character:FindFirstChild("UpperTorso")
+        or character:FindFirstChild("Torso")
+    )
+
+    if part and Controller.Billboard and Controller.Label then
+        if Controller.Billboard.Adornee ~= part then
+            Controller.Billboard.Adornee = part
         end
-    end)
 
-    print("[Sarsilmaz BM Patch] Black Market ESP replacement loaded in Extra.")
+        if localRoot then
+            local distance = (part.Position - localRoot.Position).Magnitude
+            Controller.Label.Text = string.format("[BLACK MARKET] %.0f studs", distance)
+        else
+            Controller.Label.Text = "[BLACK MARKET]"
+        end
+    end
 end)
+
+--========================================================
+-- TOGGLE
+--========================================================
+
+setButtonState(false)
+
+Controller.ButtonConnection = button.MouseButton1Click:Connect(function()
+    if Controller.Cleaned then
+        return
+    end
+
+    local newState = not Controller.Enabled
+    setButtonState(newState)
+
+    if newState then
+        requestScan()
+    else
+        clearESP()
+        Controller.ScanRequested = false
+    end
+end)
+
+Controller.PageConnection = Controller.Page.AncestryChanged:Connect(function(_, parent)
+    if not parent then
+        Controller:Cleanup(false)
+    end
+end)
+
+--========================================================
+-- CLEANUP
+--========================================================
+
+function Controller:Cleanup(keepButton)
+    if self.Cleaned then
+        return
+    end
+
+    self.Cleaned = true
+    self.Enabled = false
+
+    if self.ButtonConnection then
+        pcall(function()
+            self.ButtonConnection:Disconnect()
+        end)
+        self.ButtonConnection = nil
+    end
+
+    if self.PageConnection then
+        pcall(function()
+            self.PageConnection:Disconnect()
+        end)
+        self.PageConnection = nil
+    end
+
+    if self.HeartbeatConnection then
+        pcall(function()
+            self.HeartbeatConnection:Disconnect()
+        end)
+        self.HeartbeatConnection = nil
+    end
+
+    for _, connection in ipairs(self.Connections) do
+        pcall(function()
+            connection:Disconnect()
+        end)
+    end
+    table.clear(self.Connections)
+
+    clearESP()
+
+    if self.Button and self.Button.Parent then
+        local pill = self.Button:FindFirstChild("SarsilmazTogglePill")
+        local pillText = pill and pill:FindFirstChild("StateText")
+        if pill then
+            pill.BackgroundColor3 = Color3.fromRGB(60, 15, 15)
+        end
+        if pillText then
+            pillText.Text = "OFF"
+            pillText.TextColor3 = Color3.fromRGB(130, 135, 150)
+        end
+
+        if not keepButton and self.Button:GetAttribute(PATCH_BUTTON_ATTRIBUTE) == true then
+            pcall(function()
+                self.Button:Destroy()
+            end)
+        end
+    end
+end
+
+print("[Sarsilmaz BM Fix] Rejoin-safe Black Market ESP loaded. No repeated Workspace scans.")
