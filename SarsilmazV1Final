@@ -4161,3 +4161,194 @@ function Controller:Cleanup(keepButton)
 end
 
 print("[Sarsilmaz BM Fix] Rejoin-safe Black Market ESP loaded. No repeated Workspace scans.")
+-- Sarsilmaz Hub - Fish Farm Reel Assist
+-- ON/OFF kontrollu otomatik takip ve strike
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local CoreGui = game:GetService("CoreGui")
+
+local ENV = (getgenv and getgenv()) or _G
+
+-- Onceki calismayi gecersiz kil
+if ENV.__SarsilmazFishAutoConnection then
+    pcall(function()
+        ENV.__SarsilmazFishAutoConnection:Disconnect()
+    end)
+end
+
+local token = {}
+ENV.__SarsilmazFishAutoToken = token
+
+local FishingModules = ReplicatedStorage
+    :WaitForChild("FishingSystem")
+    :WaitForChild("FishingModules")
+
+local MinigameSystem = require(
+    FishingModules:WaitForChild("MinigameSystem")
+)
+
+-- Fish Farm dugmesini bul
+local function getFishFarmButton()
+    for _, v in ipairs(CoreGui:GetDescendants()) do
+        if v:IsA("TextLabel") and v.Text == "Fish Farm" then
+            local frame = v.Parent
+
+            for _, child in ipairs(frame:GetDescendants()) do
+                if child:IsA("TextButton") then
+                    return child
+                end
+            end
+        end
+    end
+
+    return nil
+end
+
+local function isFishFarmEnabled()
+    local button = getFishFarmButton()
+
+    return button ~= nil
+        and string.upper(button.Text) == "ON"
+end
+
+-- Dahili otomatik takip
+local originalStart = MinigameSystem.Start
+
+MinigameSystem.Start = function(self, a2, a3, a4, a5)
+    return originalStart(self, true, a3, a4, a5)
+end
+
+-- Minigame durumunu bul
+local function findFishingState()
+    if not debug or not debug.getupvalue then
+        return nil
+    end
+
+    for i = 1, 30 do
+        local ok, name, value = pcall(
+            debug.getupvalue,
+            MinigameSystem.SetHolding,
+            i
+        )
+
+        if not ok or name == nil then
+            break
+        end
+
+        local candidate = type(value) == "table" and value
+            or (type(name) == "table" and name)
+
+        if candidate
+            and type(candidate.holdSources) == "table" then
+            return candidate
+        end
+    end
+
+    return nil
+end
+
+local fishingState = findFishingState()
+
+local currentSimulation = nil
+local attemptedBeats = {}
+
+local connection
+
+connection = RunService.Heartbeat:Connect(function()
+    if ENV.__SarsilmazFishAutoToken ~= token then
+        connection:Disconnect()
+        return
+    end
+
+    -- OFF: yeni otomatik vurus yapma
+    if not isFishFarmEnabled() then
+        currentSimulation = nil
+        table.clear(attemptedBeats)
+        return
+    end
+
+    -- Durumu dinamik olarak ara
+    if not fishingState then
+        fishingState = findFishingState()
+        if not fishingState then
+            return
+        end
+    end
+
+    local state = fishingState
+
+    if not state.active or state.phase ~= "reel" then
+        currentSimulation = nil
+        table.clear(attemptedBeats)
+        return
+    end
+
+    local simulation = state.simulation
+
+    if not simulation or simulation.status ~= "opening" then
+        return
+    end
+
+    if not simulation.beats or not simulation.hookset then
+        return
+    end
+
+    if currentSimulation ~= simulation then
+        currentSimulation = simulation
+        table.clear(attemptedBeats)
+    end
+
+    local hookset = simulation.hookset
+    local perfectWindow = tonumber(hookset.PerfectWindow) or 0.025
+    local goodWindow = tonumber(hookset.GoodWindow) or 0.08
+
+    local elapsedSinceStep = 0
+
+    if state.lastStepClock then
+        elapsedSinceStep = math.clamp(
+            os.clock() - state.lastStepClock,
+            0,
+            0.1
+        )
+    end
+
+    local predictedTime =
+        simulation.elapsed
+        + simulation.accumulator
+        + elapsedSinceStep
+
+    for index, beat in ipairs(simulation.beats) do
+        if beat.state == "pending" and not attemptedBeats[index] then
+            local difference = predictedTime - beat.time
+            local lead = math.min(0.004, perfectWindow * 0.2)
+
+            if difference >= -lead and difference <= goodWindow then
+                -- Baslatmadan hemen once tekrar kontrol et
+                if not isFishFarmEnabled() then
+                    break
+                end
+
+                attemptedBeats[index] = true
+
+                MinigameSystem:SetHolding(
+                    true,
+                    "sarsilmaz-auto-strike"
+                )
+
+                MinigameSystem:SetHolding(
+                    false,
+                    "sarsilmaz-auto-strike"
+                )
+
+                break
+            end
+        end
+    end
+end)
+
+ENV.__SarsilmazFishAutoConnection = connection
+
+print("[Fish Assist] ON/OFF kontrolu aktif.")
+print("[Fish Assist] Fish Farm ON ise otomasyon calisir.")
+print("[Fish Assist] Fish Farm OFF ise yeni otomatik strike durur.")
