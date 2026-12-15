@@ -435,7 +435,7 @@ do
             stateText.Name = "StateText"
             stateText.BackgroundTransparency = 1
             stateText.Size = UDim2.fromScale(1, 1)
-            stateText.Font = Enum.Font.GothamBold
+            stateText.Font = Enum.Font.GothamSemibold 
             stateText.TextSize = 9
             stateText.Text = initialState and "ON" or "OFF"
             stateText.TextColor3 = initialState and Color3.fromRGB(224, 78, 91) or Color3.fromRGB(130, 135, 150)
@@ -450,7 +450,7 @@ do
             button.Size = UDim2.new(1, -12, 0, 32)
             button.BackgroundColor3 = Color3.fromRGB(8, 10, 11)
             button.TextColor3 = Color3.fromRGB(245, 246, 248)
-            button.Font = Enum.Font.Gotham
+            button.Font = Enum.Font.GothamSemibold 
             button.TextSize = 11
             button.TextXAlignment = Enum.TextXAlignment.Left
             button.Text = label
@@ -488,7 +488,7 @@ do
         radiusText.BackgroundTransparency = 1
         radiusText.Position = UDim2.fromOffset(12, 0)
         radiusText.Size = UDim2.new(1, -112, 1, 0)
-        radiusText.Font = Enum.Font.Gotham
+        radiusText.Font = Enum.Font.GothamSemibold
         radiusText.TextSize = 11
         radiusText.TextColor3 = Color3.fromRGB(245, 246, 248)
         radiusText.TextXAlignment = Enum.TextXAlignment.Left
@@ -504,7 +504,7 @@ do
         radiusInput.BorderSizePixel = 0
         radiusInput.TextColor3 = Color3.fromRGB(255, 255, 255)
         radiusInput.PlaceholderColor3 = Color3.fromRGB(160, 160, 170)
-        radiusInput.Font = Enum.Font.Gotham
+        radiusInput.Font = Enum.Font.GothamSemibold 
         radiusInput.TextSize = 11
         radiusInput.Text = "500"
         radiusInput.PlaceholderText = "Studs"
@@ -587,7 +587,7 @@ do
                         label.BackgroundTransparency = 1
                         label.TextColor3 = Color3.fromRGB(255, 75, 75)
                         label.TextStrokeTransparency = 0.15
-                        label.Font = Enum.Font.GothamBold
+                        label.Font = Enum.Font.GothamSemibold 
                         label.TextSize = 13
                         label.Parent = blackMarketBillboard
                     end
@@ -634,7 +634,7 @@ do
                             label.BackgroundTransparency = 1
                             label.TextColor3 = Color3.fromRGB(90, 255, 135)
                             label.TextStrokeTransparency = 0.2
-                            label.Font = Enum.Font.GothamBold
+                            label.Font = Enum.Font.GothamSemibold 
                             label.TextSize = 12
                             label.Parent = gui
                             moneyBillboards[player] = gui
@@ -876,7 +876,7 @@ do
         label.BackgroundTransparency = 1
         label.Size = UDim2.new(1, 0, 0, height)
         label.AutomaticSize = Enum.AutomaticSize.Y
-        label.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
+        label.Font = Enum.Font.GothamSemibold 
         label.TextSize = bold and 12 or 11
         label.TextColor3 = color
         label.TextXAlignment = Enum.TextXAlignment.Left
@@ -1364,8 +1364,7 @@ do
             stateText.Name = "StateText"
             stateText.BackgroundTransparency = 1
             stateText.Size = UDim2.fromScale(1, 1)
-            stateText.Font = Enum.Font.GothamBold
-            stateText.TextSize = 9
+            stateText.Font = Enum.Font.GothamSemibold 
             stateText.Text = "OFF"
             stateText.TextColor3 = Color3.fromRGB(130, 135, 150)
             stateText.Active = false
@@ -1378,7 +1377,7 @@ do
             button.Name = name
             button.BackgroundColor3 = Color3.fromRGB(8, 10, 11)
             button.TextColor3 = Color3.fromRGB(245, 246, 248)
-            button.Font = Enum.Font.Gotham
+            button.Font = Enum.Font.GothamSemibold 
             button.TextSize = 11
             button.TextXAlignment = Enum.TextXAlignment.Left
             button.Text = label
@@ -1424,7 +1423,7 @@ do
             text.BackgroundTransparency = 1
             text.Position = UDim2.fromOffset(12, 0)
             text.Size = UDim2.new(1, -124, 1, 0)
-            text.Font = Enum.Font.Gotham
+            text.Font = Enum.Font.GothamSemibold 
             text.TextSize = 11
             text.TextColor3 = Color3.fromRGB(245, 246, 248)
             text.TextXAlignment = Enum.TextXAlignment.Left
@@ -1441,7 +1440,7 @@ do
             input.Position = UDim2.new(1, -8, 0.5, 0)
             input.BackgroundColor3 = Color3.fromRGB(24, 25, 29)
             input.BorderSizePixel = 0
-            input.Font = Enum.Font.Gotham
+            input.Font = Enum.Font.GothamSemibold 
             input.TextSize = 11
             input.TextColor3 = Color3.fromRGB(245, 245, 248)
             input.ClearTextOnFocus = false
@@ -1610,7 +1609,7 @@ do
         label.BackgroundTransparency = 1
         label.Size = size
         label.Position = position or UDim2.new()
-        label.Font = Enum.Font.GothamBold
+        label.Font = Enum.Font.GothamSemibold 
         label.TextSize = 12
         label.TextColor3 = Color3.fromRGB(245, 245, 248)
         label.TextStrokeTransparency = 0.25
@@ -2378,7 +2377,7 @@ local function makePill(parent, text)
     label.Name = "StateText"
     label.BackgroundTransparency = 1
     label.Size = UDim2.fromScale(1, 1)
-    label.Font = Enum.Font.GothamBold
+    label.Font = Enum.Font.GothamSemibold 
     label.TextSize = 9
     label.Text = text
     label.TextColor3 = Color3.fromRGB(130, 135, 150)
@@ -2394,7 +2393,7 @@ local function makeActionButton(page, name, label, pillText)
     button.Size = UDim2.new(1, -12, 0, 32)
     button.BackgroundColor3 = Color3.fromRGB(8, 10, 11)
     button.TextColor3 = Color3.fromRGB(245, 246, 248)
-    button.Font = Enum.Font.Gotham
+    button.Font = Enum.Font.GothamSemibold 
     button.TextSize = 11
     button.TextXAlignment = Enum.TextXAlignment.Left
     button.Text = label
@@ -2435,7 +2434,7 @@ local function makeStatusRow(page)
     title.BackgroundTransparency = 1
     title.Position = UDim2.fromOffset(12, 0)
     title.Size = UDim2.new(1, -112, 1, 0)
-    title.Font = Enum.Font.Gotham
+    title.Font = Enum.Font.GothamSemibold 
     title.TextSize = 11
     title.TextColor3 = Color3.fromRGB(245, 246, 248)
     title.TextXAlignment = Enum.TextXAlignment.Left
@@ -2448,7 +2447,7 @@ local function makeStatusRow(page)
     value.Position = UDim2.new(1, -10, 0.5, 0)
     value.Size = UDim2.fromOffset(92, 20)
     value.BackgroundTransparency = 1
-    value.Font = Enum.Font.GothamBold
+    value.Font = Enum.Font.GothamSemibold 
     value.TextSize = 10
     value.TextXAlignment = Enum.TextXAlignment.Right
     value.Text = "VISIBLE"
@@ -3903,7 +3902,7 @@ local function createESP(object)
         text.TextColor3 = Color3.fromRGB(255, 75, 75)
         text.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
         text.TextStrokeTransparency = 0.15
-        text.Font = Enum.Font.GothamBold
+        text.Font = Enum.Font.GothamSemibold 
         text.TextSize = 13
         text.Parent = gui
 
@@ -4352,3 +4351,947 @@ ENV.__SarsilmazFishAutoConnection = connection
 print("[Fish Assist] ON/OFF kontrolu aktif.")
 print("[Fish Assist] Fish Farm ON ise otomasyon calisir.")
 print("[Fish Assist] Fish Farm OFF ise yeni otomatik strike durur.")
+--========================================================
+-- SARSILMAZ HUB | FARM - AUTO GYM
+-- Money View / Invisible satir tasarimiyla uyumlu
+--========================================================
+
+do
+    local Players = game:GetService("Players")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local CoreGui = game:GetService("CoreGui")
+    local VirtualInputManager = game:GetService("VirtualInputManager")
+    local Workspace = workspace
+
+    local LocalPlayer = Players.LocalPlayer
+    if not LocalPlayer then return end
+
+    local ENV = (getgenv and getgenv()) or _G
+    local PATCH_KEY = "__SARSILMAZ_AUTO_GYM"
+
+    if ENV[PATCH_KEY] and type(ENV[PATCH_KEY].Cleanup) == "function" then
+        pcall(function()
+            ENV[PATCH_KEY]:Cleanup()
+        end)
+    end
+
+    local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+        or ReplicatedStorage:WaitForChild("Remotes", 30)
+
+    if not remotes then return end
+
+    local Gym = remotes:FindFirstChild("Gym")
+        or remotes:WaitForChild("Gym", 30)
+
+    if not Gym then return end
+
+    local FitnessConfig
+
+    do
+        local modules = ReplicatedStorage:FindFirstChild("Modules")
+        local module = modules and modules:FindFirstChild("FitnessConfig")
+
+        if module then
+            local ok, result = pcall(require, module)
+            if ok then
+                FitnessConfig = result
+            end
+        end
+    end
+
+    local REACH = 16
+    local PROMPT_COOLDOWN = 2.5
+    local REFRESH_EVERY = 15
+
+    local Controller = {
+        Enabled = false,
+        Token = {},
+        Cleaned = false,
+        Page = nil,
+        Row = nil,
+        Status = nil,
+        Machine = nil,
+        Kind = nil,
+    }
+
+    ENV[PATCH_KEY] = Controller
+
+    --====================================================
+    -- GUI BULMA
+    --====================================================
+
+    local function getGuiRoots()
+        local roots = {}
+        local seen = {}
+
+        local function add(root)
+            if root and not seen[root] then
+                seen[root] = true
+                table.insert(roots, root)
+            end
+        end
+
+        if type(gethui) == "function" then
+            local ok, hui = pcall(gethui)
+            if ok then
+                add(hui)
+            end
+        end
+
+        add(CoreGui)
+        add(LocalPlayer:FindFirstChildOfClass("PlayerGui"))
+
+        return roots
+    end
+
+    local function getText(object)
+        if object:IsA("TextButton")
+            or object:IsA("TextLabel")
+            or object:IsA("TextBox") then
+            return string.lower(tostring(object.Text or ""))
+        end
+
+        return ""
+    end
+
+    local function topChildUnder(object, ancestor)
+        local current = object
+
+        while current and current.Parent ~= ancestor do
+            current = current.Parent
+        end
+
+        return current
+    end
+
+    local function findSellFishPage()
+        for _, root in ipairs(getGuiRoots()) do
+            for _, object in ipairs(root:GetDescendants()) do
+                local text = getText(object)
+                local name = string.lower(object.Name)
+
+                local matched = text:find("auto sell fish", 1, true)
+                    or name:find("autosellfish", 1, true)
+                    or name:find("auto_sell_fish", 1, true)
+
+                if matched then
+                    local ancestor = object.Parent
+
+                    while ancestor and ancestor ~= root do
+                        if ancestor:IsA("Frame")
+                            or ancestor:IsA("ScrollingFrame") then
+
+                            local directChild = topChildUnder(object, ancestor)
+                            local layout = ancestor:FindFirstChildOfClass("UIListLayout")
+
+                            if directChild and layout then
+                                return ancestor
+                            end
+                        end
+
+                        ancestor = ancestor.Parent
+                    end
+                end
+            end
+        end
+
+        return nil
+    end
+
+    local function findNamedFarmPage()
+        for _, root in ipairs(getGuiRoots()) do
+            for _, object in ipairs(root:GetDescendants()) do
+                if object:IsA("Frame") or object:IsA("ScrollingFrame") then
+                    local name = string.lower(object.Name)
+
+                    if name == "farmpage"
+                        or name == "farmcontent" then
+                        return object
+                    end
+                end
+            end
+        end
+
+        return nil
+    end
+
+    local function findFishFarmPage()
+        for _, root in ipairs(getGuiRoots()) do
+            for _, object in ipairs(root:GetDescendants()) do
+                if object:IsA("TextLabel")
+                    and getText(object) == "fish farm" then
+
+                    local ancestor = object.Parent
+
+                    while ancestor and ancestor ~= root do
+                        if ancestor:IsA("ScrollingFrame")
+                            or ancestor:IsA("Frame") then
+
+                            if ancestor:FindFirstChildOfClass("UIListLayout") then
+                                return ancestor
+                            end
+                        end
+
+                        ancestor = ancestor.Parent
+                    end
+
+                    if object.Parent then
+                        return object.Parent
+                    end
+                end
+            end
+        end
+
+        return nil
+    end
+
+    local function findFarmPage()
+        return findSellFishPage()
+            or findNamedFarmPage()
+            or findFishFarmPage()
+    end
+
+    local function waitForFarmPage(timeout)
+        local started = os.clock()
+
+        while os.clock() - started < timeout do
+            local page = findFarmPage()
+
+            if page and page.Parent then
+                return page
+            end
+
+            task.wait(0.25)
+        end
+
+        return nil
+    end
+
+    local function getRoot()
+        local character = LocalPlayer.Character
+        return character and character:FindFirstChild("HumanoidRootPart")
+    end
+
+    --====================================================
+    -- MAKINE TESPITI
+    --====================================================
+
+    local function classify(object)
+        local names = {}
+        local cursor = object
+        local depth = 0
+
+        while cursor and cursor ~= Workspace and depth < 4 do
+            table.insert(names, string.lower(cursor.Name))
+            cursor = cursor.Parent
+            depth += 1
+        end
+
+        for _, child in ipairs(object:GetDescendants()) do
+            if child:IsA("ProximityPrompt") then
+                table.insert(names, string.lower(tostring(child.ActionText or "")))
+                table.insert(names, string.lower(tostring(child.ObjectText or "")))
+            end
+        end
+
+        local joined = table.concat(names, " ")
+
+        if joined:find("tread")
+            or joined:find("kosu")
+            or joined:find("mill")
+            or joined:find("run") then
+            return "Treadmill"
+        end
+
+        if joined:find("pull")
+            or joined:find("barfix")
+            or joined:find("hang") then
+            return "PullUp"
+        end
+
+        if joined:find("bag")
+            or joined:find("torba")
+            or joined:find("punch")
+            or joined:find("kum") then
+            return "Bag"
+        end
+
+        if joined:find("bench")
+            or joined:find("press")
+            or joined:find("barbell") then
+            return "Bench"
+        end
+
+        return nil
+    end
+
+    local function refreshMachines()
+        local found = {}
+
+        local ok, list = pcall(function()
+            return Workspace:GetDescendants()
+        end)
+
+        if not ok then
+            return found
+        end
+
+        for _, object in ipairs(list) do
+            if object:IsA("Model") then
+                if object:GetAttribute("Phase") ~= nil
+                    or object:FindFirstChildWhichIsA("ProximityPrompt", true) then
+
+                    local kind = classify(object)
+
+                    if kind then
+                        table.insert(found, {
+                            node = object,
+                            kind = kind
+                        })
+                    end
+                end
+            end
+        end
+
+        return found
+    end
+
+    local function nearestMachine(machines)
+        local hrp = getRoot()
+        if not hrp then
+            return nil, nil, nil
+        end
+
+        local origin = hrp.Position
+        local best, bestKind, bestDistance = nil, nil, REACH
+
+        for _, entry in ipairs(machines) do
+            local node = entry.node
+
+            if node and node.Parent then
+                local ok, pivot = pcall(function()
+                    return node:GetPivot().Position
+                end)
+
+                if ok and pivot then
+                    local distance = (pivot - origin).Magnitude
+
+                    if distance <= bestDistance then
+                        best = node
+                        bestKind = entry.kind
+                        bestDistance = distance
+                    end
+                end
+            end
+        end
+
+        return best, bestKind, bestDistance
+    end
+
+    local function firePrompt(machine)
+        local prompt = machine:FindFirstChildWhichIsA("ProximityPrompt", true)
+        if not prompt then
+            return false
+        end
+
+        if type(fireproximityprompt) == "function" then
+            local ok = pcall(fireproximityprompt, prompt)
+            if ok then
+                return true
+            end
+        end
+
+        return pcall(function()
+            prompt:InputHoldBegin()
+            task.wait(math.max(prompt.HoldDuration, 0.05) + 0.05)
+            prompt:InputHoldEnd()
+        end)
+    end
+
+    local function phaseOf(machine)
+        local value = machine and machine:GetAttribute("Phase")
+
+        if typeof(value) ~= "string" then
+            return ""
+        end
+
+        return value
+    end
+
+    --====================================================
+    -- INPUT
+    --====================================================
+
+    local sprinting = false
+
+    local function setSprint(state)
+        if sprinting == state then
+            return
+        end
+
+        sprinting = state
+
+        if state then
+            pcall(function()
+                VirtualInputManager:SendKeyEvent(
+                    true,
+                    Enum.KeyCode.Space,
+                    false,
+                    game
+                )
+            end)
+
+            if type(keypress) == "function" then
+                pcall(keypress, 0x20)
+            end
+
+            pcall(function()
+                Gym:FireServer("Pace", true)
+            end)
+        else
+            pcall(function()
+                VirtualInputManager:SendKeyEvent(
+                    false,
+                    Enum.KeyCode.Space,
+                    false,
+                    game
+                )
+            end)
+
+            if type(keyrelease) == "function" then
+                pcall(keyrelease, 0x20)
+            end
+
+            pcall(function()
+                Gym:FireServer("Pace", false)
+            end)
+        end
+    end
+
+    local function benchWeight()
+        if not FitnessConfig then
+            return nil
+        end
+
+        local strength = tonumber(LocalPlayer:GetAttribute("Strength")) or 0
+
+        local ok, low, high = pcall(
+            FitnessConfig.BenchRange,
+            strength
+        )
+
+        if not ok
+            or type(low) ~= "number"
+            or type(high) ~= "number" then
+            return nil
+        end
+
+        local step = 2.5
+
+        local okStep, value = pcall(function()
+            return FitnessConfig.Gym.Bench.StepKg
+        end)
+
+        if okStep and type(value) == "number" and value > 0 then
+            step = value
+        end
+
+        local target = low
+            + math.floor((((high - low) * 0.6) / step) + 0.5) * step
+
+        return math.clamp(target, low, high)
+    end
+
+    --====================================================
+    -- CALISMA
+    --====================================================
+
+    local function setStatus(value)
+        if Controller.Status and Controller.Status.Parent then
+            Controller.Status.Text = value
+        end
+    end
+
+    local function stopWork()
+        setSprint(false)
+
+        pcall(function()
+            Gym:FireServer("Stop")
+        end)
+
+        setStatus("kapali")
+    end
+
+    local function driveBench(phase)
+        if phase == "Ready" then
+            local weight = benchWeight()
+
+            if weight then
+                pcall(function()
+                    Gym:FireServer("Weight", weight)
+                end)
+            end
+
+            pcall(function()
+                Gym:FireServer("Begin")
+            end)
+
+            task.wait(0.4)
+
+        elseif phase == "Set" then
+            pcall(function()
+                Gym:FireServer("Lift", 0.02)
+            end)
+
+            task.wait(0.1)
+
+            pcall(function()
+                Gym:FireServer("Lift", 0.99)
+            end)
+
+            task.wait(0.1)
+
+        elseif phase == "Rest" then
+            task.wait(0.2)
+        else
+            task.wait(0.3)
+        end
+    end
+
+    local punchSide = "Left"
+
+    local function driveBag(phase)
+        if phase == "Round" then
+            punchSide = punchSide == "Left" and "Right" or "Left"
+
+            pcall(function()
+                Gym:FireServer("Punch", punchSide)
+            end)
+
+            task.wait(0.22)
+
+        elseif phase == "Done" then
+            pcall(function()
+                Gym:FireServer("Begin")
+            end)
+
+            task.wait(0.5)
+        else
+            task.wait(0.15)
+        end
+    end
+
+    local function programSegment(machine)
+        if not FitnessConfig then
+            return nil
+        end
+
+        local startedAt = machine:GetAttribute("Program")
+
+        if typeof(startedAt) ~= "number" then
+            return nil
+        end
+
+        local elapsed = math.max(
+            0,
+            Workspace:GetServerTimeNow() - startedAt
+        )
+
+        local ok, segment = pcall(
+            FitnessConfig.ProgramAt,
+            elapsed
+        )
+
+        if not ok then
+            return nil
+        end
+
+        return segment
+    end
+
+    local function driveTreadmill(machine, phase)
+        if phase == "Program" then
+            local segment = programSegment(machine)
+            local hard = false
+
+            if type(segment) == "table" then
+                hard = segment.Hard == true
+                    or segment.Sprint == true
+                    or segment.Depar == true
+
+                if not hard then
+                    local label = string.lower(
+                        tostring(segment.Phase or segment.Name or "")
+                    )
+
+                    hard = label:find("depar") ~= nil
+                        or label:find("sprint") ~= nil
+                        or label:find("hard") ~= nil
+                end
+            end
+
+            setSprint(hard)
+            task.wait(0.1)
+
+        elseif phase == "Done" then
+            setSprint(false)
+
+            pcall(function()
+                Gym:FireServer("Begin")
+            end)
+
+            task.wait(0.5)
+        else
+            setSprint(false)
+            task.wait(0.15)
+        end
+    end
+
+    --====================================================
+    -- ANA DONGU
+    --====================================================
+
+    local function runLoop(token)
+        local machines = {}
+        local lastRefresh = 0
+        local lastPrompt = 0
+
+        while Controller.Enabled
+            and not Controller.Cleaned
+            and Controller.Token == token do
+
+            local hrp = getRoot()
+
+            if not hrp then
+                setSprint(false)
+                setStatus("karakter yok")
+                task.wait(0.4)
+            else
+                local now = os.clock()
+
+                if now - lastRefresh > REFRESH_EVERY
+                    or #machines == 0 then
+
+                    machines = refreshMachines()
+                    lastRefresh = now
+                end
+
+                local machine, kind = nearestMachine(machines)
+
+                if not machine then
+                    setSprint(false)
+                    Controller.Machine = nil
+                    setStatus("makineye git")
+                    task.wait(0.4)
+                else
+                    if Controller.Machine ~= machine then
+                        setSprint(false)
+                        Controller.Machine = machine
+                    end
+
+                    Controller.Kind = kind
+
+                    local stat = kind == "Treadmill"
+                        and "Cardio"
+                        or "Strength"
+
+                    local cap = (FitnessConfig
+                        and tonumber(FitnessConfig.DailyCap)) or 12
+
+                    local today = tonumber(
+                        LocalPlayer:GetAttribute(stat .. "Today")
+                    ) or 0
+
+                    if today >= cap - 0.05 then
+                        setSprint(false)
+                        setStatus(kind .. " | gunluk limit")
+                        task.wait(1)
+                    else
+                        local phase = phaseOf(machine)
+
+                        if phase == "" then
+                            setSprint(false)
+
+                            if now - lastPrompt > PROMPT_COOLDOWN then
+                                lastPrompt = now
+                                setStatus(kind .. " | baslatiliyor")
+                                firePrompt(machine)
+                            end
+
+                            task.wait(0.4)
+                        else
+                            setStatus(kind .. " | " .. phase)
+
+                            if kind == "Treadmill" then
+                                driveTreadmill(machine, phase)
+                            elseif kind == "Bag" then
+                                driveBag(phase)
+                            else
+                                driveBench(phase)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        setSprint(false)
+    end
+
+    --====================================================
+    -- TOGGLE
+    --====================================================
+
+    local pillFrame
+    local stateText
+
+    local function updateToggle(state)
+        if not pillFrame or not stateText then
+            return
+        end
+
+        pillFrame.BackgroundColor3 = state
+            and Color3.fromRGB(78, 17, 24)
+            or Color3.fromRGB(60, 15, 15)
+
+        stateText.Text = state and "ON" or "OFF"
+
+        stateText.TextColor3 = state
+            and Color3.fromRGB(224, 78, 91)
+            or Color3.fromRGB(130, 135, 150)
+    end
+
+    local function setEnabled(state)
+        if Controller.Cleaned then
+            return
+        end
+
+        state = state == true
+
+        if Controller.Enabled == state then
+            return
+        end
+
+        Controller.Enabled = state
+        updateToggle(state)
+
+        if state then
+            Controller.Token = {}
+            task.spawn(runLoop, Controller.Token)
+        else
+            Controller.Token = {}
+            stopWork()
+        end
+    end
+
+    --====================================================
+    -- FARM MENU UI
+    -- Mevcut satir tasarimina dokunulmaz.
+    -- Yalnizca Auto Gym pozisyonu ayarlanir.
+    --====================================================
+
+    task.spawn(function()
+        local page = waitForFarmPage(30)
+
+        if not page or Controller.Cleaned then
+            warn("[Auto Gym] Farm sayfasi bulunamadi.")
+            return
+        end
+
+        Controller.Page = page
+
+        local existing = page:FindFirstChild("SarsilmazAutoGym")
+
+        if existing then
+            existing:Destroy()
+        end
+
+        local function findDirectRow(searchText)
+            searchText = string.lower(searchText)
+
+            for _, child in ipairs(page:GetChildren()) do
+                if child:IsA("GuiObject") then
+                    if getText(child) == searchText then
+                        return child
+                    end
+
+                    for _, descendant in ipairs(child:GetDescendants()) do
+                        if getText(descendant) == searchText then
+                            return child
+                        end
+                    end
+                end
+            end
+
+            return nil
+        end
+
+        local function nextLayoutOrder()
+            local cookRow = findDirectRow("auto cook")
+            local fishRow = findDirectRow("fish farm")
+
+            if cookRow and fishRow then
+                local insertOrder = cookRow.LayoutOrder + 1
+
+                for _, child in ipairs(page:GetChildren()) do
+                    if child:IsA("GuiObject")
+                        and child ~= cookRow
+                        and child.LayoutOrder >= insertOrder then
+
+                        child.LayoutOrder += 1
+                    end
+                end
+
+                return insertOrder
+            end
+
+            return 999
+        end
+
+        local function addTogglePill(button, initialState)
+            local pill = Instance.new("Frame")
+            pill.Name = "SarsilmazTogglePill"
+            pill.AnchorPoint = Vector2.new(1, 0.5)
+            pill.Position = UDim2.new(1, -8, 0.5, 0)
+            pill.Size = UDim2.fromOffset(36, 18)
+            pill.BackgroundColor3 = initialState
+                and Color3.fromRGB(78, 17, 24)
+                or Color3.fromRGB(60, 15, 15)
+            pill.BorderSizePixel = 0
+            pill.Active = false
+            pill.Parent = button
+
+            local corner = Instance.new("UICorner")
+            corner.CornerRadius = UDim.new(1, 0)
+            corner.Parent = pill
+
+            local label = Instance.new("TextLabel")
+            label.Name = "StateText"
+            label.BackgroundTransparency = 1
+            label.Size = UDim2.fromScale(1, 1)
+            label.Font = Enum.Font.GothamBold
+            label.TextSize = 9
+            label.Text = initialState and "ON" or "OFF"
+            label.TextColor3 = initialState
+                and Color3.fromRGB(224, 78, 91)
+                or Color3.fromRGB(130, 135, 150)
+            label.Active = false
+            label.Parent = pill
+
+            return pill, label
+        end
+
+        local row = Instance.new("TextButton")
+        row.Name = "SarsilmazAutoGym"
+        row.Size = UDim2.new(1, -10.4, 0, 32)
+        row.BackgroundColor3 = Color3.fromRGB(5, 11, 11)
+        row.TextColor3 = Color3.fromRGB(255, 255, 248)
+        row.Font = Enum.Font.GothamSemibold 
+        row.TextSize = 11
+        row.TextXAlignment = Enum.TextXAlignment.Left
+        row.TextYAlignment = Enum.TextYAlignment.Center
+        row.Text = "Auto Gym Farm"
+        row.BorderSizePixel = 0
+        row.AutoButtonColor = false
+        row.Visible = true
+        row.LayoutOrder = nextLayoutOrder()
+
+        local layout = page:FindFirstChildOfClass("UIListLayout")
+
+        if layout then
+            row.Parent = page
+        else
+            local bottom = 0
+
+            for _, child in ipairs(page:GetChildren()) do
+                if child:IsA("GuiObject") then
+                    local relativeBottom =
+                        child.AbsolutePosition.Y
+                        + child.AbsoluteSize.Y
+                        - page.AbsolutePosition.Y
+
+                    bottom = math.max(bottom, relativeBottom)
+                end
+            end
+
+            row.Position = UDim2.new(0, 6, 0, bottom + 8)
+            row.Parent = page
+        end
+
+        Controller.Row = row
+
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, 5)
+        corner.Parent = row
+
+        local padding = Instance.new("UIPadding")
+        padding.PaddingLeft = UDim.new(0, 12)
+        padding.PaddingRight = UDim.new(0, 0)
+        padding.Parent = row
+
+        pillFrame, stateText = addTogglePill(row, false)
+
+        updateToggle(false)
+
+        row.MouseButton1Click:Connect(function()
+            setEnabled(not Controller.Enabled)
+        end)
+    end)
+
+    --====================================================
+    -- CHARACTER
+    --====================================================
+
+    local characterConnection = LocalPlayer.CharacterRemoving:Connect(function()
+        setSprint(false)
+
+        pcall(function()
+            Gym:FireServer("Stop")
+        end)
+    end)
+
+    --====================================================
+    -- CLEANUP
+    --====================================================
+
+    function Controller:Cleanup()
+        if self.Cleaned then
+            return
+        end
+
+        self.Cleaned = true
+        self.Enabled = false
+        self.Token = {}
+
+        setSprint(false)
+
+        pcall(function()
+            Gym:FireServer("Stop")
+        end)
+
+        pcall(function()
+            VirtualInputManager:SendKeyEvent(
+                false,
+                Enum.KeyCode.Space,
+                false,
+                game
+            )
+        end)
+
+        if type(keyrelease) == "function" then
+            pcall(keyrelease, 0x20)
+        end
+
+        if characterConnection then
+            characterConnection:Disconnect()
+        end
+
+        if self.Row then
+            self.Row:Destroy()
+        end
+
+        if ENV[PATCH_KEY] == self then
+            ENV[PATCH_KEY] = nil
+        end
+    end
+end
