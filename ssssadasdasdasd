@@ -1,0 +1,4132 @@
+-- Script Path: game:GetService("Players").SuffleSuff.PlayerGui.MainGui.GymPanel.GymClient
+-- Took 0.07s to decompile.
+-- Executor: Real (3.4.0)
+
+-- Script path: game:GetService("Players").SuffleSuff.PlayerGui.MainGui.GymPanel.GymClient
+-- Decompile time: 73.23 ms
+
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local ContextActionService = game:GetService("ContextActionService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local LocalPlayer = v1.LocalPlayer
+local u40 = LocalPlayer:WaitForChild("PlayerGui")
+local v3 = v2:WaitForChild("Modules")
+local Gym = (v2:WaitForChild("Remotes")):WaitForChild("Gym")
+local v4 = v2:WaitForChild("Animations")
+local u61 = v4:WaitForChild("Gym")
+local Styles = (v4:WaitForChild("Combat")):WaitForChild("Styles")
+local u76 = require(v3:WaitForChild("GameText"))
+local DeviceModule = require(v3:WaitForChild("DeviceModule"))
+local Stamina = require(v3:WaitForChild("Stamina"))
+local StaminaConfig = require(v3:WaitForChild("StaminaConfig"))
+local FitnessConfig = require(v3:WaitForChild("FitnessConfig"))
+local GymPose = require(v3:WaitForChild("GymPose"))
+local GymBagSwing = require(v3:WaitForChild("GymBagSwing"))
+local KeybindsDisplay = require(v3:WaitForChild("KeybindsDisplay"))
+local KeybindsConfig = require(v3:WaitForChild("KeybindsConfig"))
+local MobileSupportModule = require(v3:WaitForChild("MobileSupportModule"))
+local CombatConfig = require(v3:WaitForChild("CombatConfig"))
+local FightingStyles = require(v3:WaitForChild("FightingStyles"))
+local AnimationService = require(v3:WaitForChild("AnimationService"))
+local Gym_2 = FitnessConfig.Gym
+local Parent = script.Parent
+local v5 = Parent:WaitForChild("Topbar")
+local Title = v5:WaitForChild("Title")
+local Count = v5:WaitForChild("Count")
+local Close = v5:WaitForChild("Close")
+local u172 = Parent:WaitForChild("BigValue")
+local BigCaption = Parent:WaitForChild("BigCaption")
+local SideValue = Parent:WaitForChild("SideValue")
+local SideCaption = Parent:WaitForChild("SideCaption")
+local v6 = Parent:WaitForChild("Meter")
+local Fill = v6:WaitForChild("Fill")
+local Segments = v6:WaitForChild("Segments")
+local u201 = Segments:WaitForChild("SegmentTemplate")
+local Cursor = Parent:WaitForChild("Cursor")
+local BreathCaption = Parent:WaitForChild("BreathCaption")
+local Fill_2 = (Parent:WaitForChild("Breath")):WaitForChild("Fill")
+local WorkoutCaption = Parent:WaitForChild("WorkoutCaption")
+local Fill_3 = (Parent:WaitForChild("Workout")):WaitForChild("Fill")
+local Hint = Parent:WaitForChild("Hint")
+local Toast = Parent:WaitForChild("Toast")
+local Pop = u172:WaitForChild("Pop")
+local TouchScale = Parent:WaitForChild("TouchScale")
+local u246 = {
+    TOUCH_ACTION = "GymAction",
+    TOUCH_LIGHTER = "GymLighter",
+    TOUCH_HEAVIER = "GymHeavier",
+    TOUCH_PUNCH = "GymPunch",
+    TOUCH_HEAVY = "GymHeavy",
+}
+u246.TOUCH_SPOT = UDim2.new(1, 12, 1, -88)
+u246.TOUCH_LEFT = UDim2.new(1, -48, 1, -92)
+u246.TOUCH_ABOVE = UDim2.new(1, 12, 1, -148)
+u246.PUNCH_SPOT = UDim2.new(1, 0, 1, -88)
+u246.HEAVY_SPOT = UDim2.new(1, -60, 1, -92)
+u246.PUNCH_ICON = "rbxassetid://137350671884855"
+u246.HEAVY_ICON = "rbxassetid://87687368232222"
+u246.GOAL_SHARE = 0.5
+u246.TEXT_EVERY = 0.1
+u246.UP_SPEED = 1
+u246.TIRED_SPEED = 0.45
+u246.DOWN_SPEED = 0.85
+u246.PULL_UP_SPEED = 0.85
+u246.PULL_DOWN_SPEED = 0.8
+u246.PUSH_MIN = 0.065
+u246.PUSH_MAX = 0.085
+u246.SINK_SPEED = 0.14
+u246.STALL_AT = 0.24
+u246.STALL_RISE = 0.35
+u246.TAP_GRACE = 0.3
+u246.GRIND_GIVE = 3
+u246.FAIL_TRY = 1.6
+u246.FAIL_WOBBLE = 0.06
+u246.PINNED_WARN = 1.5
+u246.SEND_EVERY = 0.06666666666666667
+u246.REPEAT_DELAY = 0.4
+u246.REPEAT_EVERY = 0.11
+u246.WEIGHT_EVERY = 0.12
+u246.GRAB_TIME = 0.3
+u246.GRAB_HEIGHT = 1.8
+u246.BAR_HEIGHT = 4.08
+u246.HARD_COST = 0.9
+u246.PACE_EVERY = 0.15
+u246.LIGHT_COST = 1.8
+u246.HEAVY_COST = 3.5
+u246.STRAIN_IN = 3
+u246.STRAIN_OUT = 0.9
+u246.STRAIN_BREATH = 0.35
+local u319 = Color3.fromRGB(232, 92, 128)
+local u324 = Color3.fromRGB(120, 220, 140)
+local u329 = Color3.fromRGB(236, 172, 58)
+local u334 = Color3.fromRGB(235, 85, 85)
+local u339 = Color3.fromRGB(165, 165, 165)
+local u344 = Color3.fromRGB(95, 95, 95)
+local u349 = Color3.new(1, 1, 1)
+local u354 = Color3.fromRGB(245, 205, 80)
+local u359 = Color3.fromRGB(240, 140, 80)
+local u360 = {Red = u334, Amber = u329, Green = u324, Grey = u339}
+local u361 = {
+    Treadmill = {
+        Stat = "Cardio",
+        Gauge = "BREATH",
+        Row = "Sprint (hold)",
+        Touch = "RUN",
+        Workout = "CARDIO WORKOUT %d%%",
+    },
+}
+u361.Bench = {
+    Stat = "Strength",
+    Gauge = "MUSCLE",
+    Row = "Take the bar",
+    Touch = "LIFT",
+    Workout = "STRENGTH WORKOUT %d%%",
+    Rules = Gym_2.Bench,
+}
+u361.PullUp = {
+    Stat = "Strength",
+    Gauge = "MUSCLE",
+    Row = "Grab the bar",
+    Touch = "GRAB",
+    Workout = "STRENGTH WORKOUT %d%%",
+    Rules = Gym_2.PullUp,
+}
+u361.Bag = {Stat = "Cardio", Gauge = "BREATH", Row = "Punch", Workout = "CARDIO WORKOUT %d%%"}
+local u368 = {Warmup = "WARM-UP", Sprint = "SPRINT", Jog = "JOG", Cooldown = "COOL-DOWN"}
+local u369 = false
+local u370 = 0
+local u371 = ""
+local u372 = nil
+local u373 = nil
+local u374 = false
+local u375 = 1
+local u376 = {}
+local u377 = nil
+local u378 = {}
+local u379 = nil
+local u380 = {}
+local u381 = {}
+local u382 = nil
+local u383 = nil
+local u384 = {}
+local u385 = nil
+local u386 = {}
+local u387 = {}
+local u388 = 0
+local u389 = 0
+local u390 = false
+local u391 = 0
+local u392 = 0
+local u393 = 1
+local u394 = false
+local u395 = 1
+local u396 = false
+local u397 = false
+local u398 = 0
+local u399 = 0
+local u400 = 0
+local u401 = 0
+local u402 = 0
+local u403 = 1
+local u404 = 0
+local u405 = 1
+local u406 = 1
+local u407 = 20
+local u408 = 20
+local u409 = 0
+local u410 = 0
+local u411 = 0
+local u412 = 0
+local u413 = 1
+local u414 = 0
+local u415 = 0
+local u416 = nil
+local u417 = nil
+local u418 = 0
+local u419 = 0
+local u420 = false
+local u421 = false
+local u422 = false
+local u423 = 0
+local u424 = nil
+local u425 = "Default"
+local Default = CombatConfig.Style("Default")
+local u429 = nil
+local u430 = nil
+local u431 = 0
+local u432 = 0
+local u433 = 0
+local u434 = 0
+local u435 = false
+local u436 = 0
+local u437 = 0
+local u438 = 0
+local u439 = nil
+local u440 = 0
+local u441 = {}
+local u442 = {}
+local u443 = 0
+local u444 = 0
+local u445 = nil
+Parent.Visible = false
+
+local function v7(a1, a2) -- Line: 257; upvalues: u386 (val), u76 (val); types: a1: userdata, a2: string
+    if u386[a1] == a2 then
+        return
+    end
+
+    u386[a1] = a2
+    u76.Set(a1, "Text", a2)
+end
+
+local function Show(a1, a2) -- Line: 263; upvalues: u386 (val), u76 (val); types: a1: userdata, a2: string
+    local v1 = "\000" .. a2
+
+    if u386[a1] == v1 then
+        return
+    end
+
+    u386[a1] = v1
+    u76.Verbatim(a1, "Text", a2)
+end
+
+local function SayFormat(a1, a2, ...) -- Line: 270; upvalues: u386 (val), u76 (val); types: a1: userdata, a2: string
+    local v1
+    local v2 = {a2}
+
+    for i = 1, (select("#", ...)) do
+        v1 = i + 1
+        v2[v1] = (tostring((select(i, ...))))
+    end
+
+    local v3 = "\001" .. table.concat(v2, "\002")
+
+    if u386[a1] == v3 then
+        return
+    end
+
+    u386[a1] = v3
+    u76.SetFormat(a1, "Text", a2, ...)
+end
+
+local function Clock(a1) -- Line: 279; types: a1: number
+    local v1 = math.max(0, (math.ceil(a1)))
+    return string.format("%d:%02d", v1 // 60, v1 % 60)
+end
+
+local function KeyName() -- Line: 284; upvalues: DeviceModule (val)
+    local Controls = DeviceModule.Controls
+
+    if Controls == "TouchScreen" then
+        return nil
+    end
+
+    if Controls == "Controller" then
+        return "[" .. (DeviceModule:GetStringForKeyCode(Enum.KeyCode.ButtonA)) .. "]"
+    end
+
+    return "Space"
+end
+
+local function SetHint(a1, a2, a3)
+    -- Line: 292
+    -- upvalues: DeviceModule (val), SayFormat (val), Hint (val), u386 (val), u76 (val), u339 (val)
+    -- types: a1: string, a2: string?, a3: userdata?
+    local Controls = DeviceModule.Controls
+    local v1 = if Controls == "TouchScreen" then
+        nil
+    else
+        if Controls ~= "Controller" then
+            "Space"
+        else
+            "[" .. (DeviceModule:GetStringForKeyCode(Enum.KeyCode.ButtonA)) .. "]"
+
+    if not v1 then
+        if v1 then
+            if u386[Hint] ~= a1 then
+                u386[Hint] = a1
+                u76.Set(Hint, "Text", a1)
+            end
+        elseif a2 then
+            if u386[Hint] ~= a2 then
+                u386[Hint] = a2
+                u76.Set(Hint, "Text", a2)
+            end
+        elseif u386[Hint] ~= a1 then
+            u386[Hint] = a1
+            u76.Set(Hint, "Text", a1)
+        end
+    elseif string.find(a1, "%s", 1, true) then
+        SayFormat(Hint, a1, v1)
+    elseif v1 then
+        if u386[Hint] ~= a1 then
+            u386[Hint] = a1
+            u76.Set(Hint, "Text", a1)
+        end
+    elseif a2 then
+        if u386[Hint] ~= a2 then
+            u386[Hint] = a2
+            u76.Set(Hint, "Text", a2)
+        end
+    elseif u386[Hint] ~= a1 then
+        u386[Hint] = a1
+        u76.Set(Hint, "Text", a1)
+    end
+
+    Hint.TextColor3 = a3 or u339
+end
+
+local function MakeNote(a1, a2, a3, a4, ...) -- Line: 306; types: a1: string, a2: string?, a3: userdata, a4: boolean?
+    return {
+        Keys = a1,
+        Touch = a2 or a1,
+        Args = table.pack(...),
+        Color = a3,
+        Key = a4 == true,
+    }
+end
+
+local function ShowNote(a1) -- Line: 310; upvalues: DeviceModule (val), SayFormat (val), Hint (val)
+    local Controls = DeviceModule.Controls
+    local v1 = if Controls == "TouchScreen" then
+        nil
+    else
+        if Controls ~= "Controller" then
+            "Space"
+        else
+            "[" .. (DeviceModule:GetStringForKeyCode(Enum.KeyCode.ButtonA)) .. "]"
+
+    if not v1 then
+        SayFormat(Hint, a1.Touch, table.unpack(a1.Args, 1, a1.Args.n))
+    else
+        local v2 = table.clone(a1.Args)
+
+        if a1.Key then
+            v2.n = v2.n + 1
+            v2[v2.n] = v1
+        end
+
+        SayFormat(Hint, a1.Keys, table.unpack(v2, 1, v2.n))
+    end
+
+    Hint.TextColor3 = a1.Color
+end
+
+local function Phase() -- Line: 327; upvalues: u373 (ref)
+    local Attribute = u373 and u373:GetAttribute("Phase")
+
+    if typeof(Attribute) == "string" then
+        return Attribute
+    end
+
+    return ""
+end
+
+local function SecondsLeft() -- Line: 332; upvalues: u373 (ref)
+    local Attribute = u373 and u373:GetAttribute("PhaseEnds")
+
+    if typeof(Attribute) == "number" then
+        return (math.max(0, Attribute - (workspace:GetServerTimeNow())))
+    end
+
+    return 0
+end
+
+local function ProgramElapsed() -- Line: 337; upvalues: u373 (ref)
+    local Attribute = u373 and u373:GetAttribute("Program")
+
+    if typeof(Attribute) == "number" then
+        return (math.max(0, (workspace:GetServerTimeNow()) - Attribute))
+    end
+
+    return nil
+end
+
+local function Strength() -- Line: 342; upvalues: LocalPlayer (val)
+    return tonumber((LocalPlayer:GetAttribute("Strength"))) or 0
+end
+
+local function Fresh() -- Line: 347; upvalues: Gym_2 (val), u395 (ref)
+    local Fail = Gym_2.Muscle.Fail
+    return (math.clamp((u395 - Fail) / (1 - Fail), 0, 1))
+end
+
+local function RangeWords() -- Line: 353; upvalues: FitnessConfig (val), LocalPlayer (val)
+    local v1, v2 = FitnessConfig.BenchRange(tonumber((LocalPlayer:GetAttribute("Strength"))) or 0)
+
+    if v1 == v2 then
+        return string.format("%d kg", v1)
+    end
+
+    return string.format("%d to %d kg", v1, v2)
+end
+
+local function SetGoal()
+    -- Line: 359
+    -- upvalues: u373 (ref), u371 (ref), FitnessConfig (val), LocalPlayer (val), Gym_2 (val)
+    local v1 = u373 and tonumber((u373:GetAttribute("Goal")))
+
+    if v1 then
+        return v1
+    end
+
+    if u371 == "PullUp" then
+        return (FitnessConfig.PullUpGoal(tonumber((LocalPlayer:GetAttribute("Strength"))) or 0))
+    end
+
+    return Gym_2.Bench.Reps
+end
+
+local function HangDrop() -- Line: 366; upvalues: u373 (ref), u246 (val), u375 (ref)
+    return (math.max(0, (u373 and tonumber((u373:GetAttribute("BarHeight"))) or u246.BAR_HEIGHT) - u246.GRAB_HEIGHT * u375 - (u375 - 1) * 3))
+end
+
+local function RestOver() -- Line: 371; upvalues: u373 (ref)
+    local v1 = true
+    local Attribute = u373 and u373:GetAttribute("Phase")
+
+    if (if typeof(Attribute) ~= "string" then "" else Attribute) ~= "Ready" then
+        v1 = false
+        local Attribute_2 = u373 and u373:GetAttribute("Phase")
+
+        if (if typeof(Attribute_2) ~= "string" then "" else Attribute_2) == "Rest" then
+            local Attribute_3 = u373 and u373:GetAttribute("PhaseEnds")
+            v1 = (if typeof(Attribute_3) ~= "number" then
+                0
+            else
+                math.max(0, Attribute_3 - (workspace:GetServerTimeNow())))
+                <= 0.5
+        end
+    end
+
+    return v1
+end
+
+local function Track(a1, a2, a3)
+    -- Line: 381
+    -- upvalues: LocalPlayer (val), u385 (ref), u384 (val), u61 (val)
+    -- types: a1: string, a3: boolean
+    local Character = LocalPlayer.Character
+
+    if Character ~= u385 then
+        table.clear(u384)
+
+        u385 = Character
+    end
+
+    local v1 = u384[a1]
+
+    if v1 then
+        if v1.Priority ~= a2 then
+            v1.Priority = a2
+        end
+
+        if v1.Looped ~= a3 then
+            v1.Looped = a3
+        end
+
+        return v1
+    end
+
+    local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+    local Animator = Humanoid and Humanoid:FindFirstChildOfClass("Animator")
+    local v2 = u61:FindFirstChild(a1)
+
+    if Animator and v2 then
+        local success, err = pcall(Animator.LoadAnimation, Animator, v2)
+
+        if success and err then
+            v1 = err
+            u384[a1] = err
+
+            if v1.Priority ~= a2 then
+                v1.Priority = a2
+            end
+
+            if v1.Looped ~= a3 then
+                v1.Looped = a3
+            end
+
+            return v1
+        end
+
+        return nil
+    end
+
+    return nil
+end
+
+local function StopTracks(a1) -- Line: 403; upvalues: u384 (val); types: a1: userdata?
+    for i, j in u384 do
+        if j ~= a1 and j.IsPlaying then
+            j:Stop(0.25)
+        end
+    end
+end
+
+local function TreadmillAnim(a1, a2) -- Line: 410; upvalues: Track (val), StopTracks (val); types: a1: boolean
+    local v1 = nil
+    local v2 = 1
+
+    if a2 then
+        if a1 then
+            v1 = Track("TreadmillRun", Enum.AnimationPriority.Action, true)
+            v2 = 1.1
+        elseif a2.Phase == "Jog" then
+            v1 = Track("TreadmillRun", Enum.AnimationPriority.Action, true)
+            v2 = 0.72
+        elseif a2.Phase ~= "Sprint" then
+            v1 = Track("TreadmillWalk", Enum.AnimationPriority.Action, true)
+            v2 = 0.9
+        else
+            v1 = Track("TreadmillRun", Enum.AnimationPriority.Action, true)
+            v2 = 0.72
+        end
+    end
+
+    StopTracks(v1)
+
+    if v1 then
+        if not v1.IsPlaying then
+            v1:Play(0.25)
+        end
+
+        if 0.01 < (math.abs(v1.Speed - v2)) then
+            v1:AdjustSpeed(v2)
+        end
+    end
+end
+
+local function PopFigure() -- Line: 430; upvalues: u445 (ref), Pop (val), TweenService (val)
+    if u445 then
+        u445:Cancel()
+    end
+
+    Pop.Scale = 1.18
+    u445 = TweenService:Create(
+        Pop,
+        TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+        {Scale = 1}
+    )
+
+    u445:Play()
+end
+
+local function ShowToast(a1, a2)
+    -- Line: 438
+    -- upvalues: u76 (val), LocalPlayer (val), FitnessConfig (val), u441 (val), u444 (ref), Toast (val), u349 (val)
+    -- upvalues: TweenService (val)
+    -- types: a1: string?, a2: userdata?
+    local v1
+    local v2 = {}
+
+    if a1 then
+        table.insert(v2, (u76.ForPlayer(LocalPlayer, a1)))
+    end
+
+    for i, j in FitnessConfig.Stats do
+        v1 = u441[j]
+
+        if v1 and v1 >= 0.05 then
+            table.insert(v2, (string.format("<font color=\"#78DC8C\">+%.1f %s</font>", v1, (string.upper((u76.ForPlayer(LocalPlayer, j)))))))
+        end
+    end
+
+    table.clear(u441)
+
+    if #v2 == 0 then
+        return
+    end
+
+    u444 = u444 + 1
+    local u29 = u444
+    Toast.TextColor3 = a2 or u349
+
+    u76.Verbatim(Toast, "Text", table.concat(v2, "    "))
+
+    Toast.TextTransparency = 0
+    Toast.TextStrokeTransparency = 0.55
+    Toast.Position = UDim2.new(0.5, 0, 0, -4)
+
+    TweenService:Create(
+        Toast,
+        TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+        {Position = UDim2.new(0.5, 0, 0, -14)}
+    ):Play()
+
+    task.delay(
+        2.4,
+        function() -- Line: 457; upvalues: u29 (val), u444 (upval), TweenService (upval), Toast (upval)
+            if u29 ~= u444 then
+                return
+            end
+
+            TweenService:Create(
+                Toast,
+                TweenInfo.new(0.6),
+                {TextTransparency = 1, TextStrokeTransparency = 1}
+            ):Play()
+        end
+    )
+end
+
+local function QueueToast(a1, a2) -- Line: 463; upvalues: u442 (val); types: a1: string?, a2: userdata?
+    table.insert(
+        u442,
+        {a1, a2}
+    )
+end
+
+local function ClearSegments() -- Line: 467; upvalues: u387 (val), u388 (ref)
+    for i, j in u387 do
+        j:Destroy()
+    end
+
+    table.clear(u387)
+
+    u388 = 0
+end
+
+local function BuildSegments(a1)
+    -- Line: 474
+    -- upvalues: u387 (val), u388 (ref), u201 (val), Segments (val)
+    -- types: a1: table
+    local v1
+
+    for i, j in u387 do
+        j:Destroy()
+    end
+
+    table.clear(u387)
+
+    u388 = 0
+    local v2 = 0
+
+    for k, n in a1 do
+        v1 = u201:Clone()
+        v1.Name = "Segment" .. k
+        v1.Position = UDim2.new(v2, 1, 0, 0)
+        v1.Size = UDim2.new(n, -2, 1, 0)
+        v1.Visible = true
+        v1.Parent = Segments
+        u387[k] = v1
+        v2 = v2 + n
+    end
+end
+
+local function BuildRepSegments(a1) -- Line: 490; upvalues: BuildSegments (val), u388 (ref); types: a1: number
+    local v1 = {}
+
+    for i = 1, a1 do
+        v1[i] = 1 / a1
+    end
+
+    BuildSegments(v1)
+
+    u388 = a1
+end
+
+local function MeterMode(a1, a2, a3)
+    -- Line: 497
+    -- upvalues: Segments (val), Fill (val), u319 (val)
+    -- types: a1: boolean, a2: number?, a3: userdata?
+    Segments.Visible = a1
+    Fill.Visible = not a1
+
+    if not a1 then
+        Fill.Size = UDim2.fromScale(math.clamp(a2 or 0, 0, 1), 1)
+        Fill.BackgroundColor3 = a3 or u319
+    end
+end
+
+local function Paint(a1, a2, a3) -- Line: 506; types: a1: userdata, a2: userdata, a3: number
+    if a1.BackgroundColor3 ~= a2 then
+        a1.BackgroundColor3 = a2
+    end
+
+    if a1.BackgroundTransparency ~= a3 then
+        a1.BackgroundTransparency = a3
+    end
+end
+
+local function SetRow(a1, a2, a3)
+    -- Line: 512
+    -- upvalues: u377 (ref), u378 (val)
+    -- types: a1: string, a2: string?, a3: boolean
+    if not u377 then
+        return
+    end
+
+    local v1 = (a2 or "") .. (if not a3 then "-" else "+")
+
+    if u378[a1] == v1 then
+        return
+    end
+
+    u378[a1] = v1
+    pcall(function() -- Line: 517; upvalues: u377 (upval), a1 (val), a2 (val), a3 (val)
+        u377:SetRowLabel(a1, a2)
+        u377:SetRowVisible(a1, a3)
+    end)
+end
+
+local function TouchLabel(a1, a2)
+    -- Line: 523
+    -- upvalues: u349 (val), u386 (val), u76 (val)
+    -- types: a1: userdata?, a2: string
+    if not a1 then
+        return
+    end
+
+    local GymLabel = a1:FindFirstChild("GymLabel")
+
+    if not GymLabel then
+        local TextLabel = Instance.new("TextLabel")
+        TextLabel.Name = "GymLabel"
+        TextLabel.BackgroundTransparency = 1
+        TextLabel.Size = UDim2.fromScale(1, 1)
+        TextLabel.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)
+        TextLabel.TextColor3 = u349
+        TextLabel.TextScaled = true
+        TextLabel.ZIndex = a1.ZIndex + 2
+        local UIPadding = Instance.new("UIPadding")
+        local v1 = UDim.new(0, 5)
+        local v2 = UDim.new(0, 5)
+        UIPadding.PaddingLeft = v1
+        UIPadding.PaddingRight = v2
+        UIPadding.Parent = TextLabel
+        local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
+        UITextSizeConstraint.MaxTextSize = 14
+        UITextSizeConstraint.MinTextSize = 8
+        UITextSizeConstraint.Parent = TextLabel
+        TextLabel.Parent = a1
+        GymLabel = TextLabel
+    end
+
+    if u386[GymLabel] == a2 then
+        return
+    end
+
+    u386[GymLabel] = a2
+    u76.Set(GymLabel, "Text", a2)
+end
+
+local function RefreshWorkout()
+    -- Line: 547
+    -- upvalues: u369 (ref), LocalPlayer (val), u372 (ref), FitnessConfig (val), Fill_3 (val), u246 (val), u324 (val)
+    -- upvalues: u319 (val), u390 (ref), u442 (val), WorkoutCaption (val), u386 (val), u76 (val), u329 (val)
+    -- upvalues: SayFormat (val), u339 (val)
+    if not u369 then
+        return
+    end
+
+    local v1 = tonumber((LocalPlayer:GetAttribute(u372.Stat .. "Today"))) or 0
+    local v2 = math.clamp(v1 / FitnessConfig.DailyCap, 0, 1)
+    Fill_3.Size = UDim2.fromScale(v2, 1)
+    Fill_3.BackgroundColor3 = if not (u246.GOAL_SHARE <= v2) then u319 else u324
+
+    if u246.GOAL_SHARE <= v2 and not u390 then
+        u390 = true
+        table.insert(
+            u442,
+            {"DAILY GOAL REACHED", u324}
+        )
+    end
+
+    if (tonumber((LocalPlayer:GetAttribute("Hunger"))) or 100) < FitnessConfig.HungryBelow then
+        if u386[WorkoutCaption] ~= "HUNGRY: HALF THE GAINS" then
+            u386[WorkoutCaption] = "HUNGRY: HALF THE GAINS"
+            u76.Set(WorkoutCaption, "Text", "HUNGRY: HALF THE GAINS")
+        end
+
+        WorkoutCaption.TextColor3 = u329
+
+        return
+    end
+
+    if FitnessConfig.DailyCap - 0.05 <= v1 then
+        if u386[WorkoutCaption] ~= "DAILY LIMIT REACHED" then
+            u386[WorkoutCaption] = "DAILY LIMIT REACHED"
+            u76.Set(WorkoutCaption, "Text", "DAILY LIMIT REACHED")
+        end
+
+        WorkoutCaption.TextColor3 = u329
+
+        return
+    end
+
+    if not (u246.GOAL_SHARE <= v2) then
+        SayFormat(WorkoutCaption, u372.Workout, (math.floor(v2 / u246.GOAL_SHARE * 100)))
+
+        WorkoutCaption.TextColor3 = u339
+
+        return
+    end
+
+    if u386[WorkoutCaption] ~= "DAILY GOAL REACHED" then
+        u386[WorkoutCaption] = "DAILY GOAL REACHED"
+        u76.Set(WorkoutCaption, "Text", "DAILY GOAL REACHED")
+    end
+
+    WorkoutCaption.TextColor3 = u324
+end
+
+local function RefreshGauge()
+    -- Line: 572
+    -- upvalues: u371 (ref), Gym_2 (val), u395 (ref), Fill_2 (val), u334 (val), u359 (val), Stamina (val), u354 (val)
+    local v1
+
+    if u371 ~= "Bench" and u371 ~= "PullUp" then
+        local v2
+        v1, v2 = Stamina.Get()
+        Fill_2.Size = UDim2.fromScale(math.clamp(v1 / math.max(v2, 1), 0, 1), 1)
+        Fill_2.BackgroundColor3 = u354
+
+        return
+    end
+
+    local Fail = Gym_2.Muscle.Fail
+    v1 = math.clamp((u395 - Fail) / (1 - Fail), 0, 1)
+    Fill_2.Size = UDim2.fromScale(v1, 1)
+    Fill_2.BackgroundColor3 = if not (v1 <= 0.02) then u359 else u334
+end
+
+local function UpdateStrain(a1, a2)
+    -- Line: 587
+    -- upvalues: u371 (ref), u373 (ref), Gym_2 (val), u395 (ref), u396 (ref), u397 (ref), Stamina (val), u246 (val)
+    -- upvalues: u391 (ref), u392 (ref), LocalPlayer (val)
+    -- types: a1: number, a2: number
+    local Attribute, Fail, v1, v2
+    local v3 = 0
+
+    if u371 == "Bench" then
+        Attribute = u373 and u373:GetAttribute("Phase")
+
+        if (if typeof(Attribute) ~= "string" then "" else Attribute) == "Set" then
+            Fail = Gym_2.Muscle.Fail
+            v3 = (1 - math.clamp((u395 - Fail) / (1 - Fail), 0, 1)) ^ 1.5 * 0.55
+
+            if u396 then
+                v3 = v3 + 0.35
+            end
+
+            if u397 then
+                v3 = v3 + 0.45
+            end
+        end
+    elseif u371 ~= "PullUp" then
+        local v4
+        v1, v4 = Stamina.Get()
+        v2 = math.clamp(v1 / math.max(v4, 1), 0, 1)
+
+        if v2 < u246.STRAIN_BREATH then
+            v3 = 0.8 * (1 - v2 / u246.STRAIN_BREATH)
+        end
+
+        if a2 - u391 < 1.5 then
+            v3 = v3 + 0.2
+        end
+    else
+        Attribute = u373 and u373:GetAttribute("Phase")
+
+        if (if typeof(Attribute) ~= "string" then "" else Attribute) == "Set" then
+            Fail = Gym_2.Muscle.Fail
+            v3 = (1 - math.clamp((u395 - Fail) / (1 - Fail), 0, 1)) ^ 1.5 * 0.55
+
+            if u396 then
+                v3 = v3 + 0.35
+            end
+
+            if u397 then
+                v3 = v3 + 0.45
+            end
+        end
+    end
+
+    v3 = math.clamp(v3, 0, 1)
+    v1 = u392
+    v2 = v3 - u392
+    local STRAIN_IN = if not (u392 < v3) then u246.STRAIN_OUT else u246.STRAIN_IN
+    u392 = v1 + v2 * math.min(1, a1 * STRAIN_IN)
+
+    if u392 < 0.005 then
+        u392 = 0
+    end
+
+    local Attribute_2 = LocalPlayer:GetAttribute("GymStrain")
+
+    if typeof(Attribute_2) ~= "number"
+        or 0.01 <= (math.abs(Attribute_2 - u392))
+        or u392 == 0 and Attribute_2 ~= 0 then
+        LocalPlayer:SetAttribute("GymStrain", u392)
+    end
+end
+
+local function FlushWeight() -- Line: 612; upvalues: u371 (ref), u407 (ref), u408 (ref), u409 (ref), Gym (val)
+    if u371 == "Bench" and u407 ~= u408 then
+        local v1 = u407
+        local v2 = os.clock()
+        u408 = v1
+        u409 = v2
+
+        Gym:FireServer("Weight", u407)
+    end
+end
+
+local function ChangeWeight(a1)
+    -- Line: 619
+    -- upvalues: u371 (ref), u373 (ref), Gym_2 (val), u407 (ref), u389 (ref)
+    -- types: a1: number
+    if u371 ~= "Bench" then
+        return
+    end
+
+    local Attribute = u373 and u373:GetAttribute("Phase")
+    local v1 = if typeof(Attribute) ~= "string" then "" else Attribute
+
+    if v1 ~= "Ready" and v1 ~= "Rest" then
+        return
+    end
+
+    local Bench = Gym_2.Bench
+    local v2 = math.clamp(u407 + a1 * Bench.StepKg, Bench.BarKg, Bench.MaxKg)
+
+    if v2 == u407 then
+        return
+    end
+
+    u407 = v2
+    u389 = 0
+end
+
+local function StartRepeat(a1)
+    -- Line: 630
+    -- upvalues: u371 (ref), u373 (ref), Gym_2 (val), u407 (ref), u389 (ref), u410 (ref), u411 (ref), u246 (val)
+    -- types: a1: number
+    local v1
+
+    if u371 == "Bench" then
+        local Attribute = u373 and u373:GetAttribute("Phase")
+        v1 = if typeof(Attribute) ~= "string" then "" else Attribute
+
+        if v1 == "Ready" or v1 == "Rest" then
+            local Bench = Gym_2.Bench
+            local v2 = math.clamp(u407 + a1 * Bench.StepKg, Bench.BarKg, Bench.MaxKg)
+
+            if v2 ~= u407 then
+                u407 = v2
+                u389 = 0
+            end
+        end
+    end
+
+    v1 = (os.clock()) + u246.REPEAT_DELAY
+    u410 = a1
+    u411 = v1
+end
+
+local function StopRepeat(a1) -- Line: 635; upvalues: u410 (ref); types: a1: number
+    if u410 == a1 then
+        u410 = 0
+    end
+end
+
+local function TakeBar()
+    -- Line: 639
+    -- upvalues: u371 (ref), u407 (ref), u408 (ref), u409 (ref), Gym (val), LocalPlayer (val), u416 (ref), u417 (ref)
+    -- upvalues: u413 (ref), u395 (ref), u396 (ref), u397 (ref), u398 (ref), u402 (ref), u399 (ref), u414 (ref)
+    -- upvalues: FitnessConfig (val), u393 (ref), u394 (ref), u415 (ref), u403 (ref), u404 (ref), u405 (ref), u406 (ref)
+    local v1, v2
+
+    if u371 == "Bench" and u407 ~= u408 then
+        v1 = u407
+        v2 = os.clock()
+        u408 = v1
+        u409 = v2
+
+        Gym:FireServer("Weight", u407)
+    end
+
+    Gym:FireServer("Begin")
+
+    v1 = tonumber((LocalPlayer:GetAttribute("Strength"))) or 0
+    u416 = nil
+    u417 = nil
+    u413 = u395
+    u396 = false
+    u397 = false
+    u398 = 0
+    u402 = 0
+    u399 = 0
+
+    if u371 ~= "Bench" then
+        u414 = FitnessConfig.PullUpMax(v1)
+        u393 = 0
+        u394 = true
+    else
+        u414 = FitnessConfig.RepsToFailure(u407, v1)
+        u393 = 1
+        u394 = false
+    end
+
+    u415 = FitnessConfig.RepCost((math.max(u414, 0.25)))
+    v2 = u393
+    local v3 = os.clock()
+    local v4 = u393
+    local v5 = u393
+    u403 = v2
+    u404 = v3
+    u405 = v4
+    u406 = v5
+end
+
+local function LoseSet(a1)
+    -- Line: 658
+    -- upvalues: u416 (ref), u373 (ref), u371 (ref), FitnessConfig (val), LocalPlayer (val), Gym_2 (val), u414 (ref)
+    -- upvalues: u417 (ref), MakeNote (val), u329 (val), u334 (val), u407 (ref), RangeWords (val), Gym (val)
+    -- types: a1: string?
+    if u416 then
+        return
+    end
+
+    local v1 = tonumber(u373 and u373:GetAttribute("Reps")) or 0
+    local v2 = u373 and tonumber((u373:GetAttribute("Goal")))
+    local Reps = if v2 then
+        v2
+    else
+        if u371 ~= "PullUp" then
+            Gym_2.Bench.Reps
+        else
+            FitnessConfig.PullUpGoal(tonumber((LocalPlayer:GetAttribute("Strength"))) or 0)
+    v2 = a1
+        or (if not (u414 < 1) then
+            if not (Reps <= math.floor(u414 + 1e-06)) then "Spent" else "Tired"
+        else
+            "Heavy")
+    u416 = v2
+    u417 = if v2 == "Grind" then
+        if u371 ~= "Bench" then
+            MakeNote("You held on but didn't pull through. When your arms burn, tap %s fast.", "You held on but didn't pull through. When your arms burn, tap PULL fast.", u329, true)
+        else
+            MakeNote("You held the bar but didn't push it through. When your arms burn, tap %s fast.", "You held the bar but didn't push it through. When your arms burn, tap LIFT fast.", u329, true)
+    else
+        if u371 ~= "Bench" then
+            if v2 ~= "Tired" then
+                MakeNote("Your arms gave out at rep %d of %d. Rest, then go again.", nil, u329, false, v1 + 1, Reps)
+            else
+                MakeNote("Your arms gave out at rep %d of %d: you started this set tired. Rest longer between sets.", nil, u329, false, v1 + 1, Reps)
+        else
+            if v2 == "Heavy" then
+                MakeNote("You can't press %d kg yet. Lower the weight: %s suits you now.", nil, u334, false, u407, RangeWords())
+            else
+                if v2 ~= "Tired" then
+                    MakeNote("Your muscles gave out at rep %d of %d: %d kg is about %d reps for you. Take %s.", nil, u329, false, v1 + 1, Reps, u407, math.max(1, (math.floor(u414 + 1e-06))), RangeWords())
+                else
+                    MakeNote("Your muscles gave out at rep %d of %d: you started this set tired. Rest longer between sets.", nil, u329, false, v1 + 1, Reps)
+
+    Gym:FireServer("Fail")
+end
+
+local function SendLift(a1)
+    -- Line: 693
+    -- upvalues: u372 (ref), u405 (ref), u406 (ref), u393 (ref), u404 (ref), u246 (val), u403 (ref), Gym (val)
+    -- types: a1: number
+    local Rules = u372.Rules
+    local v1 = math.min(u405, u393)
+    local v2 = math.max(u406, u393)
+    u405 = v1
+    u406 = v2
+
+    if a1 - u404 < u246.SEND_EVERY then
+        return
+    end
+
+    v1 = u393
+
+    if not (u405 <= Rules.Bottom) then
+        if Rules.Top <= u406 and u403 < Rules.Top then
+            v1 = u406
+        end
+    elseif Rules.Bottom < u403 then
+        v1 = u405
+    elseif Rules.Top <= u406 and u403 < Rules.Top then
+        v1 = u406
+    end
+
+    if 0.01 <= (math.abs(v1 - u403)) then
+        u403 = v1
+        u404 = a1
+
+        Gym:FireServer("Lift", v1)
+    end
+
+    local v3 = u393
+    u405 = u393
+    u406 = v3
+end
+
+local function LiftStep(a1, a2)
+    -- Line: 710
+    -- upvalues: u373 (ref), u395 (ref), Gym_2 (val), u396 (ref), u397 (ref), u398 (ref), u402 (ref), u399 (ref)
+    -- upvalues: u372 (ref), u371 (ref), u246 (val), u394 (ref), u414 (ref), FitnessConfig (val), u415 (ref), u374 (ref)
+    -- upvalues: u393 (ref), LoseSet (val), u401 (ref), u400 (ref), u416 (ref), LocalPlayer (val), u417 (ref)
+    -- upvalues: MakeNote (val), u329 (val), Gym (val), SendLift (val)
+    -- types: a1: number, a2: number
+    local Attribute = u373 and u373:GetAttribute("Phase")
+
+    if (if typeof(Attribute) ~= "string" then "" else Attribute) ~= "Set" then
+        u395 = math.min(1, u395 + Gym_2.Muscle.Recovery * a1)
+        u396 = false
+        u397 = false
+        u398 = 0
+        u402 = 0
+        u399 = 0
+
+        return
+    end
+
+    local Rules = u372.Rules
+    local PULL_DOWN_SPEED = if not (u371 == "PullUp") then u246.DOWN_SPEED else u246.PULL_DOWN_SPEED
+    local v1 = "Easy"
+
+    if u394 then
+        v1 = if not (u414 < 1) then FitnessConfig.RepState(u395, u415) else "Fail"
+    end
+
+    u396 = v1 == "Grind"
+    u397 = v1 == "Fail"
+
+    if u397 then
+        if not u374 then
+            u393 = math.max(0, u393 - PULL_DOWN_SPEED * a1)
+        else
+            if u398 == 0 then
+                u398 = a2
+            end
+
+            v1 = Rules.Bottom * 0.5
+                + u246.FAIL_WOBBLE * (math.sin(a2 * 23) * 0.5 + 0.5)
+            u393 = u393 + (v1 - u393) * math.min(1, a1 * 12)
+        end
+
+        if u398 > 0 and u246.FAIL_TRY <= a2 - u398 then
+            LoseSet()
+        end
+    elseif not u396 then
+        u398 = 0
+
+        if not u374 then
+            u393 = math.max(0, u393 - PULL_DOWN_SPEED * a1)
+        else
+            local v2
+            local PULL_UP_SPEED = if not v2 then u246.UP_SPEED else u246.PULL_UP_SPEED
+            local TIRED_SPEED = u246.TIRED_SPEED
+            local v3 = 1 - u246.TIRED_SPEED
+            local Fail = Gym_2.Muscle.Fail
+            local v4 = PULL_UP_SPEED
+                * (TIRED_SPEED + v3 * math.clamp((u395 - Fail) / (1 - Fail), 0, 1))
+            u393 = math.min(1, u393 + v4 * a1)
+        end
+    else
+        local Reps
+        u398 = 0
+
+        if u374 then
+            u393 = if not (u393 < u246.STALL_AT) then
+                math.max(u246.STALL_AT, u393 - u246.SINK_SPEED * a1)
+            else
+                math.min(u246.STALL_AT, u393 + u246.STALL_RISE * a1)
+
+            if u399 == 0 then
+                u399 = a2
+            end
+
+            if u246.GRIND_GIVE <= a2 - u399
+                and u246.GRIND_GIVE <= a2 - u400
+                and not u416 then
+                tonumber(u373 and u373:GetAttribute("Reps"))
+
+                if not (u373 and tonumber((u373:GetAttribute("Goal")))) then
+                    if u371 ~= "PullUp" then
+                        Reps = Gym_2.Bench.Reps
+                    else
+                        FitnessConfig.PullUpGoal((tonumber((LocalPlayer:GetAttribute("Strength")))) or 0)
+                    end
+                end
+
+                u416 = "Grind"
+                u417 = if u371 ~= "Bench" then
+                    MakeNote("You held on but didn't pull through. When your arms burn, tap %s fast.", "You held on but didn't pull through. When your arms burn, tap PULL fast.", u329, true)
+                else
+                    MakeNote("You held the bar but didn't push it through. When your arms burn, tap %s fast.", "You held the bar but didn't push it through. When your arms burn, tap LIFT fast.", u329, true)
+
+                Gym:FireServer("Fail")
+            end
+        elseif not (a2 - u401 < u246.TAP_GRACE) then
+            u399 = 0
+            u393 = math.max(0, u393 - PULL_DOWN_SPEED * a1)
+        else
+            u393 = if not (u393 < u246.STALL_AT) then
+                math.max(u246.STALL_AT, u393 - u246.SINK_SPEED * a1)
+            else
+                math.min(u246.STALL_AT, u393 + u246.STALL_RISE * a1)
+
+            if u399 == 0 then
+                u399 = a2
+            end
+
+            if u246.GRIND_GIVE <= a2 - u399
+                and u246.GRIND_GIVE <= a2 - u400
+                and not u416 then
+                tonumber(u373 and u373:GetAttribute("Reps"))
+
+                if not (u373 and tonumber((u373:GetAttribute("Goal")))) then
+                    if u371 ~= "PullUp" then
+                        Reps = Gym_2.Bench.Reps
+                    else
+                        FitnessConfig.PullUpGoal((tonumber((LocalPlayer:GetAttribute("Strength")))) or 0)
+                    end
+                end
+
+                u416 = "Grind"
+                u417 = if u371 ~= "Bench" then
+                    MakeNote("You held on but didn't pull through. When your arms burn, tap %s fast.", "You held on but didn't pull through. When your arms burn, tap PULL fast.", u329, true)
+                else
+                    MakeNote("You held the bar but didn't push it through. When your arms burn, tap %s fast.", "You held the bar but didn't push it through. When your arms burn, tap LIFT fast.", u329, true)
+
+                Gym:FireServer("Fail")
+            end
+        end
+    end
+
+    if not (u393 <= Rules.Bottom) then
+        u402 = 0
+    else
+        u394 = true
+
+        if u402 == 0 then
+            u402 = a2
+        end
+    end
+
+    if u394 and Rules.Top <= u393 then
+        u394 = false
+        u396 = false
+        u399 = 0
+        u395 = math.max(0, u395 - u415)
+    end
+
+    SendLift(a2)
+end
+
+local function StrengthCard(a1)
+    -- Line: 773
+    -- upvalues: u373 (ref), u371 (ref), FitnessConfig (val), LocalPlayer (val), Gym_2 (val), u388 (ref)
+    -- upvalues: BuildSegments (val), SayFormat (val), Count (val), u412 (ref), SideValue (val), u407 (ref), u386 (val)
+    -- upvalues: u76 (val), SideCaption (val), u360 (val), u339 (val), u377 (ref), u378 (val), u381 (val), u172 (val)
+    -- upvalues: BigCaption (val), Segments (val), Fill (val), u387 (val), u319 (val), u344 (val), u416 (ref)
+    -- upvalues: u397 (ref), Hint (val), u334 (val), u396 (ref), SetHint (val), u329 (val), u402 (ref), u246 (val)
+    -- upvalues: u372 (ref), TouchLabel (val), u379 (ref), u417 (ref), ShowNote (val), DeviceModule (val)
+    -- upvalues: RangeWords (val)
+    -- types: a1: number
+    local v1, v2, v3, v4
+    local Attribute = u373 and u373:GetAttribute("Phase")
+    local v5 = if typeof(Attribute) ~= "string" then "" else Attribute
+    local v6 = u371 == "Bench"
+    local v7 = tonumber(u373 and u373:GetAttribute("Reps")) or 0
+    local v8 = u373 and tonumber((u373:GetAttribute("Goal")))
+    local Reps = if v8 then
+        v8
+    else
+        if u371 ~= "PullUp" then
+            Gym_2.Bench.Reps
+        else
+            FitnessConfig.PullUpGoal(tonumber((LocalPlayer:GetAttribute("Strength"))) or 0)
+
+    if Reps ~= u388 then
+        v8 = {}
+
+        for i = 1, Reps do
+            v8[i] = 1 / Reps
+        end
+
+        BuildSegments(v8)
+
+        u388 = Reps
+    end
+
+    SayFormat(Count, "SET %d", u412 + 1)
+
+    if not v6 then
+        v2 = tostring((math.floor((FitnessConfig.PullUpMax((tonumber((LocalPlayer:GetAttribute("Strength")))) or 0)) + 1e-06)))
+        v3 = "\000" .. v2
+
+        if u386[SideValue] ~= v3 then
+            u386[SideValue] = v3
+            u76.Verbatim(SideValue, "Text", v2)
+        end
+
+        if u386[SideCaption] ~= "YOUR MAX IN A ROW" then
+            u386[SideCaption] = "YOUR MAX IN A ROW"
+            u76.Set(SideCaption, "Text", "YOUR MAX IN A ROW")
+        end
+
+        SideCaption.TextColor3 = u339
+    else
+        v2 = string.format("%d KG", u407)
+        v3 = "\000" .. v2
+
+        if u386[SideValue] ~= v3 then
+            u386[SideValue] = v3
+            u76.Verbatim(SideValue, "Text", v2)
+        end
+
+        v8, v2 = FitnessConfig.BenchRating(u407, tonumber((LocalPlayer:GetAttribute("Strength"))) or 0)
+
+        if u386[SideCaption] ~= v8 then
+            u386[SideCaption] = v8
+            u76.Set(SideCaption, "Text", v8)
+        end
+
+        v4 = u360[v2] or u339
+        SideCaption.TextColor3 = v4
+    end
+
+    local u198 = v6
+
+    if u198 then
+        u198 = true
+
+        if v5 ~= "Ready" then
+            u198 = v5 == "Rest"
+        end
+    end
+
+    if u377 then
+        v2 = "" .. (if not u198 then "-" else "+")
+
+        if u378.Lighter ~= v2 then
+            u378.Lighter = v2
+            local u210 = "Lighter"
+            local u211 = nil
+
+            pcall(function() -- Line: 517; upvalues: u377 (upval), u210 (val), u211 (val), u198 (val)
+                u377:SetRowLabel(u210, u211)
+                u377:SetRowVisible(u210, u198)
+            end)
+        end
+    end
+
+    if u377 then
+        v2 = "" .. (if not u198 then "-" else "+")
+
+        if u378.Heavier ~= v2 then
+            u378.Heavier = v2
+            local u227 = "Heavier"
+            local u228 = nil
+
+            pcall(function() -- Line: 517; upvalues: u377 (upval), u227 (val), u228 (val), u198 (val)
+                u377:SetRowLabel(u227, u228)
+                u377:SetRowVisible(u227, u198)
+            end)
+        end
+    end
+
+    v2 = u381
+    v3 = nil
+    v4 = nil
+
+    for j, k in v2, v3, v4 do
+        k.Visible = u198
+    end
+
+    if v5 == "Set" then
+        local v9
+        v3 = string.format("%d/%d", v7, Reps)
+        v8 = "\000" .. v3
+
+        if u386[u172] ~= v8 then
+            u386[u172] = v8
+            u76.Verbatim(u172, "Text", v3)
+        end
+
+        if u386[BigCaption] ~= "REPS" then
+            u386[BigCaption] = "REPS"
+            u76.Set(BigCaption, "Text", "REPS")
+        end
+
+        Segments.Visible = true
+        Fill.Visible = false
+        v2 = u387
+        v3 = nil
+        v4 = nil
+
+        for i5, i6 in v2, v3, v4 do
+            v9 = if not (i5 <= v7) then u344 else u319
+            v1 = if not (i5 <= v7) then 0.2 else 0.05
+
+            if i6.BackgroundColor3 ~= v9 then
+                i6.BackgroundColor3 = v9
+            end
+
+            if i6.BackgroundTransparency ~= v1 then
+                i6.BackgroundTransparency = v1
+            end
+        end
+
+        if u416 or u397 then
+            v2 = Hint
+            v3 = if not v6 then "Your arms can't pull any more." else "Your arms can't push it any more."
+
+            if u386[v2] ~= v3 then
+                u386[v2] = v3
+                u76.Set(v2, "Text", v3)
+            end
+
+            Hint.TextColor3 = u334
+        elseif not u396 then
+            if not (u402 > 0) or not (u246.PINNED_WARN <= a1 - u402) then
+                if not v6 then
+                    SetHint("Hold %s to pull your chin over the bar. Let go to lower yourself.", "Hold PULL to pull your chin over the bar. Let go to lower yourself.")
+                else
+                    SetHint("Hold %s to push the bar up. Let go to lower it to your chest.", "Hold LIFT to push the bar up. Let go to lower it to your chest.")
+                end
+            elseif not v6 then
+                SetHint("Hold %s to pull yourself up or you drop.", "Hold PULL to pull yourself up or you drop.", u329)
+            else
+                SetHint("Hold %s to push the bar up or the set ends.", "Hold LIFT to push the bar up or the set ends.", u329)
+            end
+        elseif not v6 then
+            SetHint("Your arms are burning. Tap %s fast to pull up!", "Your arms are burning. Tap PULL fast to pull up!", u329)
+        else
+            SetHint("Your arms are burning. Tap %s fast to push it up!", "Your arms are burning. Tap LIFT fast to push it up!", u329)
+        end
+
+        local Row = u372.Row
+        local u352 = if not v6 then "Pull (hold)" else "Push (hold)"
+
+        if u377 then
+            v4 = (u352 or "") .. "+"
+
+            if u378[Row] ~= v4 then
+                u378[Row] = v4
+                local u362 = true
+
+                pcall(function() -- Line: 517; upvalues: u377 (upval), Row (val), u352 (val), u362 (val)
+                    u377:SetRowLabel(Row, u352)
+                    u377:SetRowVisible(Row, u362)
+                end)
+            end
+        end
+
+        TouchLabel(u379, if not v6 then "PULL" else "LIFT")
+
+        return
+    end
+
+    if v5 == "Rest" then
+        v2 = true
+        local Attribute_7 = u373 and u373:GetAttribute("Phase")
+
+        if (if typeof(Attribute_7) ~= "string" then "" else Attribute_7) ~= "Ready" then
+            v2 = false
+            local Attribute_8 = u373 and u373:GetAttribute("Phase")
+
+            if (if typeof(Attribute_8) ~= "string" then "" else Attribute_8) == "Rest" then
+                local Attribute_9 = u373 and u373:GetAttribute("PhaseEnds")
+                v2 = (if typeof(Attribute_9) ~= "number" then
+                    0
+                else
+                    math.max(0, Attribute_9 - (workspace:GetServerTimeNow())))
+                    <= 0.5
+            end
+        end
+
+        if not v2 then
+            local Attribute_10 = u373 and u373:GetAttribute("PhaseEnds")
+            local v10 = math.max(0, (math.ceil(if typeof(Attribute_10) ~= "number" then 0 else math.max(0, Attribute_10 - (workspace:GetServerTimeNow())))))
+            v4 = string.format("%d:%02d", v10 // 60, v10 % 60)
+            v10 = "\000" .. v4
+
+            if u386[u172] ~= v10 then
+                u386[u172] = v10
+                u76.Verbatim(u172, "Text", v4)
+            end
+
+            if u386[BigCaption] ~= "REST" then
+                u386[BigCaption] = "REST"
+                u76.Set(BigCaption, "Text", "REST")
+            end
+
+            v3 = v2 / u372.Rules.Rest
+            Segments.Visible = false
+            Fill.Visible = true
+            Fill.Size = UDim2.fromScale(math.clamp(v3 or 0, 0, 1), 1)
+            Fill.BackgroundColor3 = u344 or u319
+
+            if not u417 then
+                if u386[Hint] ~= "Rest. Your muscles come back between sets." then
+                    u386[Hint] = "Rest. Your muscles come back between sets."
+                    u76.Set(Hint, "Text", "Rest. Your muscles come back between sets.")
+                end
+
+                Hint.TextColor3 = u339
+            else
+                ShowNote(u417)
+            end
+
+            local Row_2 = u372.Row
+            local Row_3 = u372.Row
+
+            if u377 then
+                v2 = (Row_3 or "") .. "-"
+
+                if u378[Row_2] ~= v2 then
+                    u378[Row_2] = v2
+                    local u584 = false
+
+                    pcall(function() -- Line: 517; upvalues: u377 (upval), Row_2 (val), Row_3 (val), u584 (val)
+                        u377:SetRowLabel(Row_2, Row_3)
+                        u377:SetRowVisible(Row_2, u584)
+                    end)
+                end
+            end
+
+            TouchLabel(u379, "WAIT")
+
+            return
+        end
+    end
+
+    v3 = string.format("0/%d", Reps)
+    v4 = "\000" .. v3
+
+    if u386[u172] ~= v4 then
+        u386[u172] = v4
+        u76.Verbatim(u172, "Text", v3)
+    end
+
+    v2 = BigCaption
+    v3 = if v5 ~= "Rest" then "REPS" else "READY"
+
+    if u386[v2] ~= v3 then
+        u386[v2] = v3
+        u76.Set(v2, "Text", v3)
+    end
+
+    Segments.Visible = true
+    Fill.Visible = false
+    v3 = nil
+    v4 = nil
+
+    for n, m in u387, v3, v4 do
+        if m.BackgroundColor3 ~= u344 then
+            m.BackgroundColor3 = u344
+        end
+
+        if m.BackgroundTransparency ~= 0.2 then
+            m.BackgroundTransparency = 0.2
+        end
+    end
+
+    local Controls = DeviceModule.Controls
+    v2 = if Controls == "TouchScreen" then
+        nil
+    else
+        if Controls ~= "Controller" then
+            "Space"
+        else
+            "[" .. (DeviceModule:GetStringForKeyCode(Enum.KeyCode.ButtonA)) .. "]"
+
+    if u417 then
+        ShowNote(u417)
+    else
+        if not v6 then
+            if not v2 then
+                SayFormat(Hint, "Goal: %d pull-ups in a row. Tap GRAB to take the bar.", Reps)
+            else
+                SayFormat(Hint, "Goal: %d pull-ups in a row. Press %s to grab the bar.", Reps, v2)
+            end
+        elseif not v2 then
+            SayFormat(Hint, "Pick a weight you can lift %d times: %s suits you now. Tap LIFT to take the bar.", Gym_2.Bench.Reps, RangeWords())
+        else
+            local v11
+            local Reps_2 = Gym_2.Bench.Reps
+            v1, v11 = FitnessConfig.BenchRange(tonumber((LocalPlayer:GetAttribute("Strength"))) or 0)
+
+            SayFormat(Hint, "Pick a weight you can lift %d times: %s suits you now. Press %s to take the bar.", Reps_2, if v1 ~= v11 then string.format("%d to %d kg", v1, v11) else string.format("%d kg", v1), v2)
+        end
+
+        Hint.TextColor3 = u339
+    end
+
+    local Row_4 = u372.Row
+    local Row_5 = u372.Row
+
+    if u377 then
+        v2 = (Row_5 or "") .. "+"
+
+        if u378[Row_4] ~= v2 then
+            u378[Row_4] = v2
+            local u747 = true
+
+            pcall(function() -- Line: 517; upvalues: u377 (upval), Row_4 (val), Row_5 (val), u747 (val)
+                u377:SetRowLabel(Row_4, Row_5)
+                u377:SetRowVisible(Row_4, u747)
+            end)
+        end
+    end
+
+    TouchLabel(u379, if not v6 then "GRAB" else "LIFT")
+end
+
+local function TreadmillStep(a1, a2)
+    -- Line: 866
+    -- upvalues: u373 (ref), FitnessConfig (val), Stamina (val), u374 (ref), u391 (ref), StaminaConfig (val), u246 (val)
+    -- upvalues: LocalPlayer (val), u421 (ref), u422 (ref), u423 (ref), Gym (val), TreadmillAnim (val)
+    -- types: a1: number, a2: number
+    local v1 = nil
+    local v2 = false
+    local Attribute = u373 and u373:GetAttribute("Phase")
+    local v3 = if typeof(Attribute) ~= "string" then "" else Attribute
+
+    if v3 == "Program" then
+        local v4, v5
+        local Attribute_2 = u373 and u373:GetAttribute("Program")
+        v3 = if typeof(Attribute_2) ~= "number" then
+            nil
+        else
+            math.max(0, (workspace:GetServerTimeNow()) - Attribute_2)
+        v1 = v3 and FitnessConfig.ProgramAt(v3) or nil
+        _, _, v4, v5 = Stamina.Get()
+
+        if u374 and v4 and not v5 then
+            u391 = a2
+        end
+
+        v2 = u374 and (v5 or not v4)
+
+        if v2 and not v5 then
+            local v6
+            Stamina.Spend(StaminaConfig.Drain * u246.HARD_COST * FitnessConfig.DrainFactor(LocalPlayer:GetAttribute("Cardio")) * a1)
+
+            _, _, v6 = Stamina.Get()
+
+            if v6 then
+                v2 = false
+                u391 = a2
+            end
+        end
+    end
+
+    u421 = v2
+
+    if u421 ~= u422 and u246.PACE_EVERY <= a2 - u423 then
+        u422 = u421
+        u423 = a2
+
+        Gym:FireServer("Pace", u421)
+    end
+
+    TreadmillAnim(v2, v1)
+end
+
+local function TreadmillCard(a1)
+    -- Line: 893
+    -- upvalues: u373 (ref), FitnessConfig (val), Count (val), u386 (val), u76 (val), u172 (val), u368 (val), u319 (val)
+    -- upvalues: u349 (val), Gym_2 (val), SayFormat (val), BigCaption (val), Clock (val), u339 (val), u421 (ref)
+    -- upvalues: SideValue (val), SideCaption (val), Segments (val), Fill (val), u387 (val), u344 (val), Cursor (val)
+    -- upvalues: u391 (ref), SetHint (val), u329 (val), u372 (ref), u377 (ref), u378 (val), TouchLabel (val), u379 (ref)
+    -- upvalues: u424 (ref), u324 (val)
+    -- types: a1: number
+    local v1, v2, v3, v4, v5, v6, v7
+    local Attribute = u373 and u373:GetAttribute("Phase")
+
+    if (if typeof(Attribute) ~= "string" then "" else Attribute) ~= "Program" then
+        Cursor.Visible = false
+
+        if u386[Count] ~= "\000" then
+            u386[Count] = "\000"
+            u76.Verbatim(Count, "Text", "")
+        end
+
+        v3 = u172
+        v5 = "\000"
+            .. (if not u424 then
+                ""
+            else
+                string.format("%d%%", (math.floor(u424 * 100 + 0.5))))
+
+        if u386[v3] ~= v5 then
+            u386[v3] = v5
+            u76.Verbatim(v3, "Text", v4)
+        end
+
+        u172.TextColor3 = u349
+
+        if u386[BigCaption] ~= "PROGRAM SCORE" then
+            u386[BigCaption] = "PROGRAM SCORE"
+            u76.Set(BigCaption, "Text", "PROGRAM SCORE")
+        end
+
+        BigCaption.TextColor3 = u339
+
+        if u386[SideValue] ~= "\000" then
+            u386[SideValue] = "\000"
+            u76.Verbatim(SideValue, "Text", "")
+        end
+
+        if u386[SideCaption] ~= "" then
+            u386[SideCaption] = ""
+            u76.Set(SideCaption, "Text", "")
+        end
+
+        Segments.Visible = false
+        Fill.Visible = true
+        Fill.Size = UDim2.fromScale(1, 1)
+        Fill.BackgroundColor3 = u324 or u319
+
+        SetHint("Program complete. Press %s to run it again.", "Program complete. Tap RUN to run it again.")
+
+        local Row_3 = u372.Row
+
+        if u377 and u378[Row_3] ~= "Run again+" then
+            u378[Row_3] = "Run again+"
+            local u443 = "Run again"
+            local u444 = true
+
+            pcall(function() -- Line: 517; upvalues: u377 (upval), Row_3 (val), u443 (val), u444 (val)
+                u377:SetRowLabel(Row_3, u443)
+                u377:SetRowVisible(Row_3, u444)
+            end)
+        end
+
+        TouchLabel(u379, "RUN")
+
+        return
+    end
+
+    local Attribute_2 = u373 and u373:GetAttribute("Program")
+    v3 = (if typeof(Attribute_2) ~= "number" then
+        nil
+    else
+        math.max(0, (workspace:GetServerTimeNow()) - Attribute_2))
+        or 0
+    v4 = FitnessConfig.ProgramLength()
+    v5, v6, v7 = FitnessConfig.ProgramAt(v3)
+
+    if not v5 then
+        return
+    end
+
+    local v8 = math.max(0, (math.ceil(v4 - v3)))
+    local v9 = string.format("%d:%02d", v8 // 60, v8 % 60)
+    local v10 = "\000" .. v9
+
+    if u386[Count] ~= v10 then
+        u386[Count] = v10
+        u76.Verbatim(Count, "Text", v9)
+    end
+
+    local v11 = u172
+    v9 = u368[v5.Phase] or string.upper(v5.Phase)
+
+    if u386[v11] ~= v9 then
+        u386[v11] = v9
+        u76.Set(v11, "Text", v9)
+    end
+
+    u172.TextColor3 = if not v5.Hard then u349 else u319
+    v11 = Gym_2.Program[v6 + 1]
+
+    if not v11 or not v11.Hard or v5.Hard or not (v7 <= 3.5) then
+        SayFormat(BigCaption, "%s LEFT", Clock(v7))
+
+        BigCaption.TextColor3 = u339
+    else
+        SayFormat(BigCaption, "SPRINT IN %d", (math.max(1, (math.ceil(v7 - 0.5)))))
+
+        BigCaption.TextColor3 = u319
+    end
+
+    v10 = string.format("%.1f KM/H", if not u421 then not v5.Hard and Gym_2.Speeds[v5.Phase] or Gym_2.Speeds.Jog else Gym_2.Speeds.Sprint)
+    v7 = "\000" .. v10
+
+    if u386[SideValue] ~= v7 then
+        u386[SideValue] = v7
+        u76.Verbatim(SideValue, "Text", v10)
+    end
+
+    if u386[SideCaption] ~= "SPEED" then
+        u386[SideCaption] = "SPEED"
+        u76.Set(SideCaption, "Text", "SPEED")
+    end
+
+    Segments.Visible = true
+    Fill.Visible = false
+    v10 = nil
+    v8 = nil
+
+    for i, j in u387, v10, v8 do
+        v1 = if not Gym_2.Program[i].Hard then u344 else u319
+        v2 = if not (i < v6) then if i ~= v6 then 0.25 else 0 else 0.6
+
+        if j.BackgroundColor3 ~= v1 then
+            j.BackgroundColor3 = v1
+        end
+
+        if j.BackgroundTransparency ~= v2 then
+            j.BackgroundTransparency = v2
+        end
+    end
+
+    v6 = math.clamp(v3 / v4, 0, 1)
+    Cursor.Visible = true
+    Cursor.Position = UDim2.new(v6, 16 - v6 * 32, 0, 102)
+
+    if a1 - u391 < 1.5 then
+        SetHint("Out of breath. Ease off until it comes back.", nil, u329)
+    elseif v5.Hard then
+        SetHint("Sprint! Hold %s.", "Sprint! Hold RUN.")
+    elseif v5.Phase == "Jog" then
+        SetHint("Jog: let go and catch your breath.")
+    elseif v5.Phase ~= "Warmup" then
+        SetHint("Cool-down: walk it off.")
+    else
+        SetHint("Warm-up: walk. The sprints come next.")
+    end
+
+    local Row = u372.Row
+    local Row_2 = u372.Row
+
+    if u377 then
+        v6 = (Row_2 or "") .. "+"
+
+        if u378[Row] ~= v6 then
+            u378[Row] = v6
+            local u251 = true
+
+            pcall(function() -- Line: 517; upvalues: u377 (upval), Row (val), Row_2 (val), u251 (val)
+                u377:SetRowLabel(Row, Row_2)
+                u377:SetRowVisible(Row, u251)
+            end)
+        end
+    end
+
+    TouchLabel(u379, "RUN")
+end
+
+local function LoadStyle()
+    -- Line: 954
+    -- upvalues: LocalPlayer (val), Styles (val), u430 (ref), u425 (ref), u429 (ref), Default (ref), CombatConfig (val)
+    -- upvalues: AnimationService (val), u431 (ref)
+    local Character = LocalPlayer.Character
+    local Attribute = Character and Character:GetAttribute("FightingStyle")
+    local v1 = not (typeof(Attribute) ~= "string") and Styles:FindFirstChild(Attribute) or nil
+
+    if not v1 then
+        Attribute = "Default"
+        v1 = Styles:FindFirstChild("Default")
+    end
+
+    if u430 and u430.IsPlaying then
+        u430:Stop(0.2)
+    end
+
+    local v2 = CombatConfig.Style(Attribute)
+    u425 = Attribute
+    u429 = v1
+    Default = v2
+    u430 = nil
+    local v3 = v1 and v1:FindFirstChild("Idle")
+
+    if Character and v3 and v3:IsA("Animation") then
+        u430 = AnimationService:LoadAnimation(Character, v3, Enum.AnimationPriority.Action, true)
+    end
+
+    u431 = 0
+
+    if v1 then
+        local u98 = {}
+
+        for i, j in v1:GetChildren() do
+            if j:IsA("Animation") then
+                if string.match(j.Name, "^LMB%d") ~= nil or j.Name == "Heavy" then
+                    table.insert(u98, j)
+                end
+            end
+        end
+
+        task.spawn(function() -- Line: 978; upvalues: u98 (val)
+            local ContentProvider = game:GetService("ContentProvider")
+            pcall(ContentProvider.PreloadAsync, ContentProvider, u98)
+        end)
+    end
+end
+
+local function StyleName() -- Line: 985; upvalues: FightingStyles (val), u425 (ref)
+    local v1 = FightingStyles.List[u425]
+    return v1 and v1.Name or "Street"
+end
+
+local function StopStrikes() -- Line: 990; upvalues: LocalPlayer (val), u429 (ref), AnimationService (val)
+    local Character = LocalPlayer.Character
+
+    if Character and u429 then
+        local Animation
+        local v1 = AnimationService:GetPlayingAnimations(Character) or {}
+        local v2 = nil
+        local v3 = nil
+
+        for i, j in v1, v2, v3 do
+            Animation = j.Animation
+
+            if Animation and Animation.Parent == u429 then
+                if string.match(Animation.Name, "^LMB%d") ~= nil or Animation.Name == "Heavy" then
+                    j:Stop()
+                end
+            end
+        end
+    end
+end
+
+local function Breathe(a1)
+    -- Line: 1002
+    -- upvalues: Stamina (val), FitnessConfig (val), LocalPlayer (val), u391 (ref)
+    -- types: a1: number
+    local v1, v2, v3
+    v1, _, v2, v3 = Stamina.Get()
+
+    if v3 then
+        return true
+    end
+
+    v3 = a1 * FitnessConfig.DrainFactor(LocalPlayer:GetAttribute("Cardio"))
+
+    if not v2 and not (v1 < v3) then
+        Stamina.Spend(v3)
+        return true
+    end
+
+    u391 = os.clock()
+
+    return false
+end
+
+local function Land(a1, a2)
+    -- Line: 1015
+    -- upvalues: u370 (ref), u369 (ref), u373 (ref), Gym (val), u437 (ref), u438 (ref), Gym_2 (val), u440 (ref)
+    -- upvalues: PopFigure (val), LocalPlayer (val), GymBagSwing (val)
+    -- types: a1: number, a2: boolean
+    if a1 == u370 and u369 and u373 then
+        local Attribute = u373 and u373:GetAttribute("Phase")
+        local v1 = if typeof(Attribute) ~= "string" then "" else Attribute
+
+        if v1 == "Round" then
+            Gym:FireServer("Punch", a2)
+
+            u437 = u437 + 1
+            v1 = u438
+            local Heavy = if not a2 then Gym_2.Bag.Light else Gym_2.Bag.Heavy
+            u438 = v1 + Heavy
+            u440 = u440 + 1
+
+            PopFigure()
+
+            local Bag = u373:FindFirstChild("Bag")
+            local Character = LocalPlayer.Character
+
+            if Bag and Bag:IsA("BasePart") and Character then
+                GymBagSwing.HitOnContact(Bag, Character, a2)
+            end
+        end
+    end
+end
+
+local function Light()
+    -- Line: 1028
+    -- upvalues: u373 (ref), u433 (ref), LocalPlayer (val), Breathe (val), u246 (val), u432 (ref), CombatConfig (val)
+    -- upvalues: u431 (ref), Default (ref), StopStrikes (val), u429 (ref), AnimationService (val), Land (val)
+    -- upvalues: u370 (ref)
+    local v1 = os.clock()
+    local Attribute = u373 and u373:GetAttribute("Phase")
+
+    if (if typeof(Attribute) ~= "string" then "" else Attribute) == "Round" and not (v1 < u433) then
+        local Character = LocalPlayer.Character
+
+        if Character and Breathe(u246.LIGHT_COST) then
+            if CombatConfig.COMBO_RESET < v1 - u432 then
+                u431 = 0
+            end
+
+            u431 = u431 % Default.ComboLength + 1
+            u432 = v1
+            local v2 = Default.Lights["LMB" .. u431]
+            local Hit = v2 and v2.Hit or 0.35
+            local v3 = v1 + Hit
+            local LightRecover = Default.LightRecover or CombatConfig.LIGHT_RECOVER
+            local v4 = v3 + LightRecover
+            local v5 = u431
+            u433 = v4
+                + (if not (Default.ComboLength <= v5) then 0 else CombatConfig.COMBO_COOLDOWN)
+
+            StopStrikes()
+
+            v2 = u429 and u429:FindFirstChild("LMB" .. u431)
+
+            if v2 and v2:IsA("Animation") then
+                AnimationService:PlayAnimation(Character, v2, nil, false)
+            end
+
+            task.delay(Hit, Land, u370, false)
+        end
+    end
+end
+
+local function HeavyStrike()
+    -- Line: 1046
+    -- upvalues: u373 (ref), u433 (ref), u434 (ref), LocalPlayer (val), Breathe (val), u246 (val), Default (ref)
+    -- upvalues: CombatConfig (val), u377 (ref), u431 (ref), StopStrikes (val), u429 (ref), AnimationService (val)
+    -- upvalues: Land (val), u370 (ref)
+    local v1 = os.clock()
+    local Attribute = u373 and u373:GetAttribute("Phase")
+
+    if (if typeof(Attribute) ~= "string" then "" else Attribute) == "Round"
+        and not (v1 < u433)
+        and not (v1 < u434) then
+        local Character = LocalPlayer.Character
+
+        if Character and Breathe(u246.HEAVY_COST) then
+            local Heavy = Default.Heavy or {}
+            local v2 = Heavy.Hit or 0.5
+            local HeavyCooldown = Default.HeavyCooldown or CombatConfig.HEAVY_COOLDOWN
+            local v3 = v1 + v2
+            local HeavyRecover = Default.HeavyRecover or CombatConfig.HEAVY_RECOVER
+            u433 = v3 + HeavyRecover
+            u434 = v1 + HeavyCooldown
+
+            if u377 then
+                local v4 = u377
+                pcall(u377.StartCooldown, v4, "HeavyAttack", HeavyCooldown)
+            end
+
+            u431 = 0
+            StopStrikes()
+
+            local v5 = u429 and u429:FindFirstChild("Heavy")
+
+            if v5 and v5:IsA("Animation") then
+                AnimationService:PlayAnimation(Character, v5, nil, false)
+            end
+
+            task.delay(v2, Land, u370, true)
+        end
+    end
+end
+
+local function LightInput(a1)
+    -- Line: 1065
+    -- upvalues: u369 (ref), u371 (ref), u373 (ref), u435 (ref), u440 (ref), Gym (val), Light (val)
+    -- types: a1: boolean
+    if u369 and u371 == "Bag" then
+        if a1 then
+            local Attribute = u373 and u373:GetAttribute("Phase")
+
+            if (if typeof(Attribute) ~= "string" then "" else Attribute) == "Done" then
+                u435 = false
+                u440 = 0
+
+                Gym:FireServer("Begin")
+
+                return
+            end
+        end
+
+        u435 = a1
+
+        if a1 then
+            Light()
+        end
+    end
+end
+
+local function HeavyInput() -- Line: 1077; upvalues: u369 (ref), u371 (ref), HeavyStrike (val)
+    if u369 and u371 == "Bag" then
+        HeavyStrike()
+    end
+end
+
+local function BagStep()
+    -- Line: 1081
+    -- upvalues: u435 (ref), Light (val), u373 (ref), u436 (ref), u437 (ref), u438 (ref), u430 (ref)
+    if u435 then
+        Light()
+    end
+
+    local v1 = tonumber(u373 and u373:GetAttribute("Round")) or 0
+
+    if v1 ~= u436 then
+        u436 = v1
+        u437 = 0
+        u438 = 0
+    end
+
+    if u430 and not u430.IsPlaying then
+        u430:Play(0.25)
+    end
+end
+
+local function BagCard(a1)
+    -- Line: 1091
+    -- upvalues: u373 (ref), Gym_2 (val), DeviceModule (val), SayFormat (val), Count (val), u172 (val), u386 (val)
+    -- upvalues: u76 (val), BigCaption (val), SideValue (val), SideCaption (val), Segments (val), Fill (val), u319 (val)
+    -- upvalues: Hint (val), FightingStyles (val), u425 (ref), u339 (val), u437 (ref), u438 (ref), u324 (val)
+    -- upvalues: u391 (ref), u329 (val), KeybindsConfig (val), u439 (ref), u344 (val), u440 (ref), u377 (ref)
+    -- upvalues: u378 (val)
+    -- types: a1: number
+    local v1, v2, v3, v4
+    local Attribute = u373 and u373:GetAttribute("Phase")
+    local v5 = if typeof(Attribute) ~= "string" then "" else Attribute
+    local v6 = tonumber(u373 and u373:GetAttribute("Round")) or 0
+    local Rounds = Gym_2.Bag.Rounds
+    local v7 = tonumber(u373 and u373:GetAttribute("Target")) or 30
+    local Controls = DeviceModule.Controls
+
+    if v5 == "Ready" then
+        SayFormat(Count, "ROUND %d/%d", math.min(v6 + 1, Rounds), Rounds)
+
+        v1 = u172
+        local Attribute_4 = u373 and u373:GetAttribute("PhaseEnds")
+        v2 = tostring((math.max(1, (math.ceil(if typeof(Attribute_4) ~= "number" then 0 else math.max(0, Attribute_4 - (workspace:GetServerTimeNow())))))))
+        v3 = "\000" .. v2
+
+        if u386[v1] ~= v3 then
+            u386[v1] = v3
+            u76.Verbatim(v1, "Text", v2)
+        end
+
+        if u386[BigCaption] ~= "GET READY" then
+            u386[BigCaption] = "GET READY"
+            u76.Set(BigCaption, "Text", "GET READY")
+        end
+
+        v4 = math.max(0, (math.ceil(Gym_2.Bag.Round)))
+        v2 = string.format("%d:%02d", v4 // 60, v4 % 60)
+        v3 = "\000" .. v2
+
+        if u386[SideValue] ~= v3 then
+            u386[SideValue] = v3
+            u76.Verbatim(SideValue, "Text", v2)
+        end
+
+        if u386[SideCaption] ~= "ROUND TIME" then
+            u386[SideCaption] = "ROUND TIME"
+            u76.Set(SideCaption, "Text", "ROUND TIME")
+        end
+
+        Segments.Visible = false
+        Fill.Visible = true
+        Fill.Size = UDim2.fromScale(0, 1)
+        Fill.BackgroundColor3 = u319
+        local v8 = FightingStyles.List[u425]
+
+        SayFormat(Hint, "Your style: %s. Hands up, the bell is coming.", v8 and v8.Name or "Street")
+
+        Hint.TextColor3 = u339
+    elseif v5 == "Round" then
+        SayFormat(Count, "ROUND %d/%d", v6, Rounds)
+
+        v2 = tostring(u437)
+        v3 = "\000" .. v2
+
+        if u386[u172] ~= v3 then
+            u386[u172] = v3
+            u76.Verbatim(u172, "Text", v2)
+        end
+
+        if u386[BigCaption] ~= "STRIKES" then
+            u386[BigCaption] = "STRIKES"
+            u76.Set(BigCaption, "Text", "STRIKES")
+        end
+
+        v1 = SideValue
+        local Attribute_5 = u373 and u373:GetAttribute("PhaseEnds")
+        v4 = math.max(0, (math.ceil(if typeof(Attribute_5) ~= "number" then 0 else math.max(0, Attribute_5 - (workspace:GetServerTimeNow())))))
+        v2 = string.format("%d:%02d", v4 // 60, v4 % 60)
+        v3 = "\000" .. v2
+
+        if u386[v1] ~= v3 then
+            u386[v1] = v3
+            u76.Verbatim(v1, "Text", v2)
+        end
+
+        if u386[SideCaption] ~= "ROUND TIME" then
+            u386[SideCaption] = "ROUND TIME"
+            u76.Set(SideCaption, "Text", "ROUND TIME")
+        end
+
+        v1 = u438 / math.max(v7, 1)
+        v2 = if not (v1 >= 1) then u319 else u324
+        Segments.Visible = false
+        Fill.Visible = true
+        Fill.Size = UDim2.fromScale(math.clamp(v1 or 0, 0, 1), 1)
+        Fill.BackgroundColor3 = v2 or u319
+
+        if a1 - u391 < 1.5 then
+            if u386[Hint] ~= "Out of breath. Wait a second." then
+                u386[Hint] = "Out of breath. Wait a second."
+                u76.Set(Hint, "Text", "Out of breath. Wait a second.")
+            end
+
+            Hint.TextColor3 = u329
+        else
+            if Controls ~= "KeyboardAndMouse" then
+                local v9 = FightingStyles.List[u425]
+                SayFormat(Hint, "Throw your %s combo and its heavy. Fill the bar before the bell.", v9 and v9.Name or "Street")
+            else
+                v1 = FightingStyles.List[u425]
+                SayFormat(Hint, "Click to throw your %s combo, %s for a heavy. Fill the bar before the bell.", v1 and v1.Name or "Street", KeybindsConfig.GetKeyName("HeavyAttack"))
+            end
+
+            Hint.TextColor3 = u339
+        end
+    else
+        if v5 ~= "Rest" then
+            if u386[Count] ~= "\000" then
+                u386[Count] = "\000"
+                u76.Verbatim(Count, "Text", "")
+            end
+
+            v2 = tostring(u440)
+            v3 = "\000" .. v2
+
+            if u386[u172] ~= v3 then
+                u386[u172] = v3
+                u76.Verbatim(u172, "Text", v2)
+            end
+
+            if u386[BigCaption] ~= "STRIKES THROWN" then
+                u386[BigCaption] = "STRIKES THROWN"
+                u76.Set(BigCaption, "Text", "STRIKES THROWN")
+            end
+
+            if u386[SideValue] ~= "\000" then
+                u386[SideValue] = "\000"
+                u76.Verbatim(SideValue, "Text", "")
+            end
+
+            if u386[SideCaption] ~= "" then
+                u386[SideCaption] = ""
+                u76.Set(SideCaption, "Text", "")
+            end
+
+            Segments.Visible = false
+            Fill.Visible = true
+            Fill.Size = UDim2.fromScale(1, 1)
+            Fill.BackgroundColor3 = u324 or u319
+
+            if Controls ~= "KeyboardAndMouse" then
+                if Controls == "Controller" then
+                    SayFormat(Hint, "Workout complete. Press %s to go again.", "[" .. (DeviceModule:GetStringForKeyCode(Enum.KeyCode.ButtonR2)) .. "]")
+                elseif u386[Hint] ~= "Workout complete. Tap the punch button to go again." then
+                    u386[Hint] = "Workout complete. Tap the punch button to go again."
+                    u76.Set(Hint, "Text", "Workout complete. Tap the punch button to go again.")
+                end
+            elseif u386[Hint] ~= "Workout complete. Click to go again." then
+                u386[Hint] = "Workout complete. Click to go again."
+                u76.Set(Hint, "Text", "Workout complete. Click to go again.")
+            end
+        else
+            SayFormat(Count, "ROUND %d/%d", v6, Rounds)
+
+            v1 = u172
+            local Attribute_6 = u373 and u373:GetAttribute("PhaseEnds")
+            v4 = math.max(0, (math.ceil(if typeof(Attribute_6) ~= "number" then 0 else math.max(0, Attribute_6 - (workspace:GetServerTimeNow())))))
+            v2 = string.format("%d:%02d", v4 // 60, v4 % 60)
+            v3 = "\000" .. v2
+
+            if u386[v1] ~= v3 then
+                u386[v1] = v3
+                u76.Verbatim(v1, "Text", v2)
+            end
+
+            if u386[BigCaption] ~= "REST" then
+                u386[BigCaption] = "REST"
+                u76.Set(BigCaption, "Text", "REST")
+            end
+
+            v1 = SideValue
+            v3 = "\000"
+                .. (if not u439 then
+                    ""
+                else
+                    string.format("%d%%", (math.floor(u439 * 100 + 0.5))))
+
+            if u386[v1] ~= v3 then
+                u386[v1] = v3
+                u76.Verbatim(v1, "Text", v2)
+            end
+
+            if u386[SideCaption] ~= "LAST ROUND" then
+                u386[SideCaption] = "LAST ROUND"
+                u76.Set(SideCaption, "Text", "LAST ROUND")
+            end
+
+            local Attribute_7 = u373 and u373:GetAttribute("PhaseEnds")
+            v1 = (if typeof(Attribute_7) ~= "number" then
+                0
+            else
+                math.max(0, Attribute_7 - (workspace:GetServerTimeNow())))
+                / Gym_2.Bag.Rest
+            Segments.Visible = false
+            Fill.Visible = true
+            Fill.Size = UDim2.fromScale(math.clamp(v1 or 0, 0, 1), 1)
+            Fill.BackgroundColor3 = u344 or u319
+
+            if u386[Hint] ~= "Rest. Catch your breath." then
+                u386[Hint] = "Rest. Catch your breath."
+                u76.Set(Hint, "Text", "Rest. Catch your breath.")
+            end
+        end
+
+        Hint.TextColor3 = u339
+    end
+
+    local v10 = false
+
+    if v5 ~= "Ready" then
+        v10 = false
+
+        if v5 ~= "Round" then
+            v10 = v5 ~= "Rest"
+        end
+    end
+
+    local u703 = if not v10 then "Punch" else "Go again"
+
+    if u377 then
+        v7 = (u703 or "") .. "+"
+
+        if u378.Punch ~= v7 then
+            u378.Punch = v7
+            local u712 = "Punch"
+            local u713 = true
+
+            pcall(function() -- Line: 517; upvalues: u377 (upval), u712 (val), u703 (val), u713 (val)
+                u377:SetRowLabel(u712, u703)
+                u377:SetRowVisible(u712, u713)
+            end)
+        end
+    end
+
+    local u719 = not v10
+
+    if not u377 then
+        return
+    end
+
+    local v11 = "" .. (if not u719 then "-" else "+")
+
+    if u378.HeavyAttack == v11 then
+        return
+    end
+
+    u378.HeavyAttack = v11
+    local u730 = "HeavyAttack"
+    local u731 = nil
+
+    pcall(function() -- Line: 517; upvalues: u377 (upval), u730 (val), u731 (val), u719 (val)
+        u377:SetRowLabel(u730, u731)
+        u377:SetRowVisible(u730, u719)
+    end)
+end
+
+local function Act(a1)
+    -- Line: 1156
+    -- upvalues: u369 (ref), u374 (ref), u373 (ref), u371 (ref), TakeBar (val), u396 (ref), u393 (ref), u246 (val)
+    -- upvalues: u400 (ref), u401 (ref), Gym (val)
+    -- types: a1: boolean
+    if not u369 then
+        return
+    end
+
+    local v1 = u374
+    u374 = a1
+    local Attribute = u373 and u373:GetAttribute("Phase")
+    local v2 = if typeof(Attribute) ~= "string" then "" else Attribute
+
+    if u371 ~= "Bench" and u371 ~= "PullUp" then
+        if u371 == "Treadmill" and a1 and not v1 and v2 == "Done" then
+            Gym:FireServer("Begin")
+        end
+
+        return
+    end
+
+    if a1 and not v1 then
+        local v3 = true
+        local Attribute_2 = u373 and u373:GetAttribute("Phase")
+
+        if (if typeof(Attribute_2) ~= "string" then "" else Attribute_2) ~= "Ready" then
+            v3 = false
+            local Attribute_3 = u373 and u373:GetAttribute("Phase")
+
+            if (if typeof(Attribute_3) ~= "string" then "" else Attribute_3) == "Rest" then
+                local Attribute_4 = u373 and u373:GetAttribute("PhaseEnds")
+                v3 = (if typeof(Attribute_4) ~= "number" then
+                    0
+                else
+                    math.max(0, Attribute_4 - (workspace:GetServerTimeNow())))
+                    <= 0.5
+            end
+        end
+
+        if v3 then
+            TakeBar()
+            return
+        end
+
+        if v2 == "Set" and u396 then
+            u393 = math.min(1, u393 + u246.PUSH_MIN + (math.random()) * (u246.PUSH_MAX - u246.PUSH_MIN))
+            u400 = os.clock()
+
+            return
+        end
+
+        return
+    end
+
+    if not a1 and v1 then
+        u401 = os.clock()
+    end
+end
+
+local function Stop() -- Line: 1177; upvalues: u369 (ref), Gym (val)
+    if u369 then
+        Gym:FireServer("Stop")
+    end
+end
+
+;(function()
+    -- Line: 1183
+    -- upvalues: u377 (ref), u378 (val), u40 (val), u371 (ref), KeybindsDisplay (val), MobileSupportModule (val)
+    -- upvalues: u380 (val), u376 (val), UserInputService (val), u246 (val), u369 (ref), u373 (ref), u435 (ref)
+    -- upvalues: u440 (ref), Gym (val), Light (val), HeavyInput (val), Act (val), u374 (ref), u401 (ref), u379 (ref)
+    -- upvalues: TouchLabel (val), u372 (ref), Gym_2 (val), u407 (ref), u389 (ref), u410 (ref), u411 (ref), u381 (val)
+    -- upvalues: u382 (ref), u383 (ref), ProximityPromptService (val), Parent (val), DeviceModule (val)
+    -- upvalues: TouchScale (val), LocalPlayer (val), ContextActionService (val), KeybindsConfig (val), u370 (ref)
+    -- upvalues: StopTracks (val), GymPose (val), StopStrikes (val), u430 (ref), u387 (val), u388 (ref), u421 (ref)
+    -- upvalues: u396 (ref), u397 (ref), u420 (ref), Cursor (val), u392 (ref), u361 (val), u422 (ref), u423 (ref)
+    -- upvalues: u424 (ref), u391 (ref), u393 (ref), u394 (ref), u395 (ref), u398 (ref), u402 (ref), u403 (ref)
+    -- upvalues: u404 (ref), u405 (ref), u406 (ref), u412 (ref), u413 (ref), u414 (ref), u415 (ref), u416 (ref)
+    -- upvalues: u417 (ref), u418 (ref), u419 (ref), u408 (ref), u409 (ref), u431 (ref), u432 (ref), u433 (ref)
+    -- upvalues: u434 (ref), u436 (ref), u437 (ref), u438 (ref), u439 (ref), u441 (val), u442 (val), u390 (ref)
+    -- upvalues: FitnessConfig (val), u375 (ref), Title (val), u386 (val), u76 (val), BreathCaption (val), u172 (val)
+    -- upvalues: BigCaption (val), SideCaption (val), u349 (val), u339 (val), Toast (val), BuildSegments (val)
+    -- upvalues: LoadStyle (val), RefreshWorkout (val), RefreshGauge (val), HeavyStrike (val), Close (val), Stop (val)
+    -- upvalues: PopFigure (val), RunService (val), LiftStep (val), TreadmillStep (val), UpdateStrain (val)
+    -- upvalues: TreadmillCard (val), BagCard (val), StrengthCard (val), u443 (ref), ShowToast (val), MakeNote (val)
+    -- upvalues: u324 (val), u329 (val), u334 (val)
+    local function ShowKeys()
+        -- Line: 1184
+        -- upvalues: u377 (upval), u378 (upval), u40 (upval), u371 (upval), KeybindsDisplay (upval)
+        local v1
+
+        if u377 then
+            u377:Destroy()
+
+            u377 = nil
+        end
+
+        table.clear(u378)
+
+        local MainGui = u40:FindFirstChild("MainGui")
+        local Left = MainGui and MainGui:FindFirstChild("Left")
+
+        if not Left then
+            return
+        end
+
+        local v2 = {
+            Label = "Stop",
+            Key = Enum.KeyCode.Backspace,
+            Gamepad = Enum.KeyCode.ButtonB,
+        }
+
+        if u371 == "Bench" then
+            v1 = {
+                {
+                    Label = "Take the bar",
+                    Key = Enum.KeyCode.Space,
+                    Gamepad = Enum.KeyCode.ButtonA,
+                },
+                {
+                    Label = "Lighter",
+                    Key = Enum.KeyCode.Q,
+                    Gamepad = Enum.KeyCode.DPadLeft,
+                },
+                {
+                    Label = "Heavier",
+                    Key = Enum.KeyCode.E,
+                    Gamepad = Enum.KeyCode.DPadRight,
+                },
+                v2,
+            }
+        else
+            v1 = if u371 == "PullUp" then
+                {
+                    {
+                        Label = "Grab the bar",
+                        Key = Enum.KeyCode.Space,
+                        Gamepad = Enum.KeyCode.ButtonA,
+                    },
+                    v2,
+                }
+            else
+                if u371 ~= "Treadmill" then
+                    {
+                        {
+                            Label = "Punch",
+                            Mouse = Enum.UserInputType.MouseButton1,
+                            Gamepad = Enum.KeyCode.ButtonR2,
+                        },
+                        "HeavyAttack",
+                        v2,
+                    }
+                else
+                    {
+                        {
+                            Label = "Sprint (hold)",
+                            Key = Enum.KeyCode.Space,
+                            Gamepad = Enum.KeyCode.ButtonA,
+                        },
+                        v2,
+                    }
+        end
+
+        local success, err = pcall(
+            KeybindsDisplay.new,
+            {Name = "GymKeys", Actions = v1, Parent = Left}
+        )
+
+        if success then
+            u377 = err
+        end
+    end
+
+    local function AddTouch(a1, a2, a3)
+        -- Line: 1218
+        -- upvalues: MobileSupportModule (upval), u380 (upval)
+        -- types: a1: string
+        local success, err = pcall(function()
+            -- Line: 1219
+            -- upvalues: MobileSupportModule (upval), a1 (val), a2 (val), a3 (val)
+            return MobileSupportModule:AddButton(a1, a2, a3)
+        end)
+
+        if success and err then
+            table.insert(u380, err)
+            return err
+        end
+
+        return nil
+    end
+
+    local function ReleaseOnLift(a1, a2)
+        -- Line: 1230
+        -- upvalues: u376 (upval), UserInputService (upval)
+        -- types: a1: userdata, a2: function
+        local u2 = nil
+        table.insert(
+            u376,
+            (a1.InputBegan:Connect(function(a1) -- Line: 1232; upvalues: u2 (ref); types: a1: userdata
+                if a1.UserInputType == Enum.UserInputType.Touch then
+                    u2 = a1
+                end
+            end))
+        )
+
+        table.insert(
+            u376,
+            (UserInputService.TouchEnded:Connect(function(a1)
+                -- Line: 1235
+                -- upvalues: u2 (ref), a2 (val)
+                -- types: a1: userdata
+                if a1 == u2 then
+                    u2 = nil
+                    a2()
+                end
+            end))
+        )
+    end
+
+    local function ShowTouchButtons()
+        -- Line: 1243
+        -- upvalues: u371 (upval), u246 (upval), u369 (upval), u373 (upval), u435 (upval), u440 (upval), Gym (upval)
+        -- upvalues: Light (upval), MobileSupportModule (upval), u380 (upval), ReleaseOnLift (val), HeavyInput (upval)
+        -- upvalues: Act (upval), u374 (upval), u401 (upval), u379 (upval), TouchLabel (upval), u372 (upval)
+        -- upvalues: Gym_2 (upval), u407 (upval), u389 (upval), u410 (upval), u411 (upval), u381 (upval)
+        local v1
+
+        if u371 == "Bag" then
+            local TOUCH_PUNCH = u246.TOUCH_PUNCH
+            local u3 = {Visible = true, Animate = true}
+            u3.Icon = u246.PUNCH_ICON
+            u3.Position = u246.PUNCH_SPOT
+            local u8 = {}
+
+            function u8.Down()
+                -- Line: 1246
+                -- upvalues: u369 (upval), u371 (upval), u373 (upval), u435 (upval), u440 (upval), Gym (upval)
+                -- upvalues: Light (upval)
+                if u369 then
+                    if u371 ~= "Bag" then
+                        return
+                    end
+
+                    local Attribute = u373 and u373:GetAttribute("Phase")
+
+                    if (if typeof(Attribute) ~= "string" then "" else Attribute) == "Done" then
+                        u435 = false
+                        u440 = 0
+
+                        Gym:FireServer("Begin")
+
+                        return
+                    end
+
+                    u435 = true
+                    Light()
+                end
+            end
+
+            function u8.Up() -- Line: 1247; upvalues: u369 (upval), u371 (upval), u435 (upval)
+                if u369 then
+                    if u371 ~= "Bag" then
+                        return
+                    end
+
+                    u435 = false
+                end
+            end
+
+            local success, err = pcall(function()
+                -- Line: 1219
+                -- upvalues: MobileSupportModule (upval), TOUCH_PUNCH (val), u3 (val), u8 (val)
+                return MobileSupportModule:AddButton(TOUCH_PUNCH, u3, u8)
+            end)
+
+            if not success or not err then
+                v1 = nil
+            else
+                table.insert(u380, err)
+
+                v1 = err
+            end
+
+            if v1 then
+                ReleaseOnLift(
+                    v1,
+                    function() -- Line: 1249; upvalues: u435 (upval)
+                        u435 = false
+                    end
+                )
+            end
+
+            local TOUCH_HEAVY = u246.TOUCH_HEAVY
+            local u28 = {Visible = true, Animate = true}
+            u28.Icon = u246.HEAVY_ICON
+            u28.Position = u246.HEAVY_SPOT
+            local u33 = HeavyInput
+            local success_2, err_2 = pcall(function()
+                -- Line: 1219
+                -- upvalues: MobileSupportModule (upval), TOUCH_HEAVY (val), u28 (val), u33 (val)
+                return MobileSupportModule:AddButton(TOUCH_HEAVY, u28, u33)
+            end)
+
+            if success_2 and err_2 then
+                table.insert(u380, err_2)
+                return
+            end
+
+            return
+        end
+
+        local TOUCH_ACTION = u246.TOUCH_ACTION
+        local u44 = {Icon = "", Visible = true, Animate = true}
+        u44.Position = u246.TOUCH_SPOT
+        local u47 = {}
+
+        function u47.Down() -- Line: 1254; upvalues: Act (upval)
+            Act(true)
+        end
+
+        function u47.Up()
+            -- Line: 1255
+            -- upvalues: u369 (upval), u374 (upval), u373 (upval), u371 (upval), u401 (upval)
+            if not u369 then
+                return
+            end
+
+            local v1 = u374
+            u374 = false
+
+            if typeof(u373 and u373:GetAttribute("Phase")) ~= "string" then end
+
+            if u371 ~= "Bench" and u371 ~= "PullUp" then
+                return
+            end
+
+            if not v1 then
+                return
+            end
+
+            u401 = os.clock()
+        end
+
+        local success_3, err_3 = pcall(function()
+            -- Line: 1219
+            -- upvalues: MobileSupportModule (upval), TOUCH_ACTION (val), u44 (val), u47 (val)
+            return MobileSupportModule:AddButton(TOUCH_ACTION, u44, u47)
+        end)
+
+        if not success_3 or not err_3 then
+            v1 = nil
+        else
+            table.insert(u380, err_3)
+
+            v1 = err_3
+        end
+
+        if v1 then
+            u379 = v1
+            TouchLabel(v1, u372.Touch)
+
+            ReleaseOnLift(
+                v1,
+                function()
+                    -- Line: 1260
+                    -- upvalues: u374 (upval), u369 (upval), u373 (upval), u371 (upval), u401 (upval)
+                    if u374 then
+                        if not u369 then
+                            return
+                        end
+
+                        local v1 = u374
+                        u374 = false
+
+                        if typeof(u373 and u373:GetAttribute("Phase")) ~= "string" then end
+
+                        if u371 ~= "Bench" and u371 ~= "PullUp" then
+                            return
+                        end
+
+                        if v1 then
+                            u401 = os.clock()
+                        end
+                    end
+                end
+            )
+        end
+
+        if u371 == "Bench" then
+            local err_4, success_4, v2
+            local v3 = {
+                {u246.TOUCH_LIGHTER, u246.TOUCH_LEFT, -1, "-5 KG"},
+                {u246.TOUCH_HEAVIER, u246.TOUCH_ABOVE, 1, "+5 KG"},
+            }
+            local v4 = nil
+            local v5 = nil
+
+            for i, j in v3, v4, v5 do
+                local u95 = j[3]
+                local u96 = j[1]
+                local u97 = {Icon = "", Visible = true, Animate = true}
+                u97.Position = j[2]
+                local u99 = {}
+
+                function u99.Down()
+                    -- Line: 1266
+                    -- upvalues: u95 (val), u371 (upval), u373 (upval), Gym_2 (upval), u407 (upval), u389 (upval)
+                    -- upvalues: u410 (upval), u411 (upval), u246 (upval)
+                    local v1
+                    local v2 = u95
+
+                    if u371 == "Bench" then
+                        local Attribute = u373 and u373:GetAttribute("Phase")
+                        v1 = if typeof(Attribute) ~= "string" then "" else Attribute
+
+                        if v1 == "Ready" or v1 == "Rest" then
+                            local Bench = Gym_2.Bench
+                            local v3 = math.clamp(u407 + v2 * Bench.StepKg, Bench.BarKg, Bench.MaxKg)
+
+                            if v3 ~= u407 then
+                                u407 = v3
+                                u389 = 0
+                            end
+                        end
+                    end
+
+                    v1 = (os.clock()) + u246.REPEAT_DELAY
+                    u410 = v2
+                    u411 = v1
+                end
+
+                function u99.Up() -- Line: 1267; upvalues: u95 (val), u410 (upval)
+                    if u410 == u95 then
+                        u410 = 0
+                    end
+                end
+
+                success_4, err_4 = pcall(function()
+                    -- Line: 1219
+                    -- upvalues: MobileSupportModule (upval), u96 (val), u97 (val), u99 (val)
+                    return MobileSupportModule:AddButton(u96, u97, u99)
+                end)
+
+                if not success_4 or not err_4 then
+                    v2 = nil
+                else
+                    table.insert(u380, err_4)
+
+                    v2 = err_4
+                end
+
+                if v2 then
+                    TouchLabel(v2, j[4])
+
+                    ReleaseOnLift(
+                        v2,
+                        function() -- Line: 1271; upvalues: u95 (val), u410 (upval)
+                            if u410 == u95 then
+                                u410 = 0
+                            end
+                        end
+                    )
+
+                    table.insert(u381, v2)
+                end
+            end
+        end
+    end
+
+    local function SetToolbar(a1)
+        -- Line: 1281
+        -- upvalues: u382 (upval), u40 (upval), u369 (upval)
+        -- types: a1: boolean
+        if u382 then
+            u382:Disconnect()
+
+            u382 = nil
+        end
+
+        local ToolbarGui = u40:FindFirstChild("ToolbarGui")
+
+        if ToolbarGui and ToolbarGui:IsA("ScreenGui") then
+            if not a1 then
+                if ToolbarGui:GetAttribute("GymHidden") then
+                    ToolbarGui:SetAttribute("GymHidden", nil)
+
+                    ToolbarGui.Enabled = true
+                end
+
+                return
+            end
+
+            if ToolbarGui.Enabled and u369 then
+                ToolbarGui:SetAttribute("GymHidden", true)
+
+                ToolbarGui.Enabled = false
+            end
+
+            u382 = (ToolbarGui:GetPropertyChangedSignal("Enabled")):Connect(function()
+                -- Line: 1289
+                -- upvalues: ToolbarGui (val), u369 (upval)
+                if ToolbarGui.Enabled and u369 then
+                    ToolbarGui:SetAttribute("GymHidden", true)
+
+                    ToolbarGui.Enabled = false
+                end
+            end)
+        end
+    end
+
+    local function SetPrompts(a1)
+        -- Line: 1305
+        -- upvalues: u383 (upval), ProximityPromptService (upval)
+        -- types: a1: boolean
+        if a1 then
+            if u383 == nil then
+                u383 = ProximityPromptService.Enabled
+            end
+
+            ProximityPromptService.Enabled = false
+
+            return
+        end
+
+        if u383 ~= nil then
+            if ProximityPromptService.Enabled == false then
+                ProximityPromptService.Enabled = u383
+            end
+
+            u383 = nil
+        end
+    end
+
+    local function ApplyTouchScale() -- Line: 1317; upvalues: Parent (upval), DeviceModule (upval), TouchScale (upval)
+        local v1 = Parent:FindFirstAncestorOfClass("ScreenGui")
+        local Attribute = v1 and v1:GetAttribute("TouchMenuScale")
+        local GuiScale = v1 and v1:FindFirstChild("GuiScale")
+        local Scale = GuiScale and GuiScale:IsA("UIScale") and GuiScale.Scale or 1
+        local AbsoluteSize = v1 and v1.AbsoluteSize
+
+        if DeviceModule.Device == "Mobile" and typeof(Attribute) == "number" then
+            v1 = math.max(Scale, Attribute)
+
+            if AbsoluteSize
+                and AbsoluteSize.Y < AbsoluteSize.X
+                and 0 < AbsoluteSize.Y
+                and AbsoluteSize.Y < 500 then
+                local v2 = math.clamp(AbsoluteSize.X / 1030, 0.56, 0.72)
+                v1 = math.clamp(Attribute * 0.94, 0.5, v2)
+            end
+
+            TouchScale.Scale = v1 / math.max(Scale, 0.1)
+
+            return
+        end
+
+        TouchScale.Scale = 1
+    end
+
+    local u7 = {Anchored = false, SINK = "GymSinkMoves", Touch = {}, TOUCH = {"Jump", "Sprint", "Crouch"}}
+    u7.GYM_KEYS = {
+        [Enum.KeyCode.Space] = true,
+        [Enum.KeyCode.ButtonA] = true,
+        [Enum.KeyCode.ButtonB] = true,
+        [Enum.KeyCode.Backspace] = true,
+        [Enum.KeyCode.Q] = true,
+        [Enum.KeyCode.E] = true,
+        [Enum.KeyCode.R] = true,
+        [Enum.KeyCode.DPadLeft] = true,
+        [Enum.KeyCode.DPadRight] = true,
+        [Enum.KeyCode.ButtonR2] = true,
+        [Enum.KeyCode.ButtonL2] = true,
+    }
+
+    local function HoldBody(a1)
+        -- Line: 1365
+        -- upvalues: LocalPlayer (upval), ContextActionService (upval), u7 (val), u40 (upval), KeybindsConfig (upval)
+        -- types: a1: boolean
+        local PlayerScripts = LocalPlayer:FindFirstChild("PlayerScripts")
+        local ControlsLock = PlayerScripts and PlayerScripts:FindFirstChild("ControlsLock")
+        local v1 = ControlsLock and ControlsLock:FindFirstChild("Event")
+
+        if v1 and v1:IsA("BindableEvent") then
+            v1:Fire("Gym", a1)
+        end
+
+        if not a1 then
+            ContextActionService:UnbindAction(u7.SINK)
+
+            for i, j in u7.Touch do
+                if j.Parent then
+                    j.Visible = true
+                end
+            end
+
+            table.clear(u7.Touch)
+
+            if u7.Crouch then
+                u7.Crouch:Destroy()
+
+                u7.Crouch = nil
+            end
+        end
+
+        local Character = LocalPlayer.Character
+        v1 = Character and Character:FindFirstChildOfClass("Humanoid")
+
+        if Character and v1 then
+            if not a1 then
+                if u7.Anchored then
+                    u7.Anchored = false
+                    local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+
+                    if HumanoidRootPart
+                        and HumanoidRootPart:IsA("BasePart")
+                        and HumanoidRootPart.Anchored
+                        and Character:GetAttribute("GymRoot") == nil then
+                        HumanoidRootPart.Anchored = false
+                    end
+                end
+
+                if not Character:GetAttribute("ShiftLocked")
+                    and not Character:GetAttribute("AutoRotateLocked")
+                    and not Character:GetAttribute("Ragdolled") then
+                    v1.AutoRotate = true
+                end
+
+                return
+            end
+
+            v1.AutoRotate = false
+            local Values = Character:FindFirstChild("Values")
+
+            if Values and not u7.Crouch then
+                local Configuration = Instance.new("Configuration")
+                Configuration.Name = "CrouchLocked"
+                Configuration.Parent = Values
+                u7.Crouch = Configuration
+            end
+
+            local TouchGui = u40:FindFirstChild("TouchGui")
+            local TouchControlFrame = TouchGui and TouchGui:FindFirstChild("TouchControlFrame")
+            local v2 = TouchControlFrame and TouchControlFrame:FindFirstChild("Container")
+
+            if v2 then
+                local v3
+
+                for k, n in u7.TOUCH do
+                    v3 = v2:FindFirstChild(n)
+
+                    if v3 and v3:IsA("GuiObject") and v3.Visible then
+                        v3.Visible = false
+                        table.insert(u7.Touch, v3)
+                    end
+                end
+            end
+
+            local u134 = {}
+
+            local function Take(a1) -- Line: 1406; upvalues: u7 (upval), u134 (val)
+                if typeof(a1) == "EnumItem"
+                    and a1.EnumType == Enum.KeyCode
+                    and not u7.GYM_KEYS[a1]
+                    and not table.find(u134, a1) then
+                    table.insert(u134, a1)
+                end
+            end
+
+            local DPadDown = Enum.KeyCode.DPadDown
+
+            if typeof(DPadDown) == "EnumItem"
+                and DPadDown.EnumType == Enum.KeyCode
+                and not u7.GYM_KEYS[DPadDown]
+                and not table.find(u134, DPadDown) then
+                table.insert(u134, DPadDown)
+            end
+
+            local ButtonL3 = Enum.KeyCode.ButtonL3
+
+            if typeof(ButtonL3) == "EnumItem"
+                and ButtonL3.EnumType == Enum.KeyCode
+                and not u7.GYM_KEYS[ButtonL3]
+                and not table.find(u134, ButtonL3) then
+                table.insert(u134, ButtonL3)
+            end
+
+            for m, i5 in {"Run", "Crouch"} do
+                pcall(function() -- Line: 1415; upvalues: KeybindsConfig (upval), i5 (val), u7 (upval), u134 (val)
+                    local v1 = KeybindsConfig.GetKey(i5)
+
+                    if typeof(v1) == "EnumItem"
+                        and v1.EnumType == Enum.KeyCode
+                        and not u7.GYM_KEYS[v1]
+                        and not table.find(u134, v1) then
+                        table.insert(u134, v1)
+                    end
+
+                    v1 = KeybindsConfig.GetGamepadButton(i5)
+
+                    if typeof(v1) == "EnumItem"
+                        and v1.EnumType == Enum.KeyCode
+                        and not u7.GYM_KEYS[v1]
+                        and not table.find(u134, v1) then
+                        table.insert(u134, v1)
+                    end
+                end)
+            end
+
+            local v4 = ContextActionService
+            local SINK_2 = u7.SINK
+            local v5 = table.unpack(u134)
+
+            v4:BindActionAtPriority(
+                SINK_2,
+                function() -- Line: 1420
+                    return Enum.ContextActionResult.Sink
+                end,
+                false,
+                3000,
+                v5
+            )
+        end
+    end
+
+    local function Cleanup()
+        -- Line: 1436
+        -- upvalues: u369 (upval), u370 (upval), HoldBody (val), u376 (upval), u382 (upval), u40 (upval), u383 (upval)
+        -- upvalues: ProximityPromptService (upval), ContextActionService (upval), u377 (upval), u380 (upval)
+        -- upvalues: u381 (upval), u379 (upval), StopTracks (upval), LocalPlayer (upval), u371 (upval), GymPose (upval)
+        -- upvalues: StopStrikes (upval), u430 (upval), u387 (upval), u388 (upval), u374 (upval), u421 (upval)
+        -- upvalues: u396 (upval), u397 (upval), u435 (upval), u420 (upval), u410 (upval), Cursor (upval)
+        -- upvalues: Parent (upval), u373 (upval), u392 (upval)
+        if not u369 then
+            return
+        end
+
+        u369 = false
+        u370 = u370 + 1
+
+        HoldBody(false)
+
+        for i, j in u376 do
+            j:Disconnect()
+        end
+
+        table.clear(u376)
+
+        if u382 then
+            u382:Disconnect()
+
+            u382 = nil
+        end
+
+        local ToolbarGui = u40:FindFirstChild("ToolbarGui")
+
+        if ToolbarGui and ToolbarGui:IsA("ScreenGui") and ToolbarGui:GetAttribute("GymHidden") then
+            ToolbarGui:SetAttribute("GymHidden", nil)
+
+            ToolbarGui.Enabled = true
+        end
+
+        if u383 ~= nil then
+            if ProximityPromptService.Enabled == false then
+                ProximityPromptService.Enabled = u383
+            end
+
+            u383 = nil
+        end
+
+        for k, n in {"GymAction", "GymStop", "GymLighter", "GymHeavier"} do
+            ContextActionService:UnbindAction(n)
+        end
+
+        if u377 then
+            u377:Destroy()
+
+            u377 = nil
+        end
+
+        for m, i5 in u380 do
+            i5:Destroy()
+        end
+
+        table.clear(u380)
+        table.clear(u381)
+
+        u379 = nil
+        StopTracks()
+
+        local Character = LocalPlayer.Character
+
+        if Character then
+            if u371 == "Bench" or u371 == "PullUp" then
+                GymPose.Reset(Character)
+            end
+
+            if u371 == "Bag" then
+                StopStrikes()
+            end
+        end
+
+        if u430 and u430.IsPlaying then
+            u430:Stop(0.25)
+        end
+
+        u430 = nil
+
+        for i6, i7 in u387 do
+            i7:Destroy()
+        end
+
+        table.clear(u387)
+
+        u388 = 0
+        u374 = false
+        u421 = false
+        u396 = false
+        u397 = false
+        u435 = false
+        u420 = false
+        u410 = 0
+        Cursor.Visible = false
+        Parent.Visible = false
+        u373 = nil
+        u392 = 0
+
+        LocalPlayer:SetAttribute("GymStrain", 0)
+    end
+
+    local function Begin(a1, a2)
+        -- Line: 1473
+        -- upvalues: u369 (upval), Cleanup (val), u372 (upval), u361 (upval), Gym (upval), u370 (upval), u371 (upval)
+        -- upvalues: u373 (upval), HoldBody (val), u374 (upval), u421 (upval), u422 (upval), u423 (upval), u424 (upval)
+        -- upvalues: u391 (upval), u393 (upval), u394 (upval), u395 (upval), u396 (upval), u397 (upval), u398 (upval)
+        -- upvalues: u402 (upval), u403 (upval), u404 (upval), u405 (upval), u406 (upval), u412 (upval), u413 (upval)
+        -- upvalues: u414 (upval), u415 (upval), u416 (upval), u417 (upval), u418 (upval), u419 (upval), u420 (upval)
+        -- upvalues: u407 (upval), Gym_2 (upval), u408 (upval), u409 (upval), u410 (upval), u431 (upval), u432 (upval)
+        -- upvalues: u433 (upval), u434 (upval), u435 (upval), u436 (upval), u437 (upval), u438 (upval), u439 (upval)
+        -- upvalues: u440 (upval), u441 (upval), u442 (upval), LocalPlayer (upval), u390 (upval), FitnessConfig (upval)
+        -- upvalues: u246 (upval), u375 (upval), GymPose (upval), Title (upval), u386 (upval), u76 (upval)
+        -- upvalues: BreathCaption (upval), u172 (upval), BigCaption (upval), SideCaption (upval), u349 (upval)
+        -- upvalues: u339 (upval), Toast (upval), Cursor (upval), BuildSegments (upval), u388 (upval), u387 (upval)
+        -- upvalues: LoadStyle (upval), ApplyTouchScale (val), ShowKeys (val), ShowTouchButtons (val), SetToolbar (val)
+        -- upvalues: u383 (upval), ProximityPromptService (upval), RefreshWorkout (upval), RefreshGauge (upval)
+        -- upvalues: u389 (upval), Parent (upval), u376 (upval), u40 (upval), ContextActionService (upval), Act (upval)
+        -- upvalues: u401 (upval), u411 (upval), UserInputService (upval), Light (upval), HeavyStrike (upval)
+        -- upvalues: KeybindsConfig (upval), Close (upval), Stop (upval), DeviceModule (upval), PopFigure (upval)
+        -- upvalues: RunService (upval), u7 (val), LiftStep (upval), TreadmillStep (upval), u430 (upval)
+        -- upvalues: UpdateStrain (upval), TreadmillCard (upval), BagCard (upval), StrengthCard (upval), u443 (upval)
+        -- upvalues: ShowToast (upval)
+        -- types: a1: userdata?, a2: string
+        if u369 then
+            Cleanup()
+        end
+
+        u372 = u361[a2]
+
+        if u372 and a1 and a1:IsA("Model") then
+            local Reps
+            u369 = true
+            u370 = u370 + 1
+            u371 = a2
+            u373 = a1
+
+            HoldBody(true)
+
+            u374 = false
+            u421 = false
+            u422 = false
+            u423 = 0
+            u424 = nil
+            u391 = 0
+            u393 = 1
+            u394 = false
+            u395 = 1
+            u396 = false
+            u397 = false
+            u398 = 0
+            u402 = 0
+            u403 = 1
+            u404 = 0
+            u405 = 1
+            u406 = 1
+            u412 = 0
+            u413 = 1
+            u414 = 0
+            u415 = 0
+            u416 = nil
+            u417 = nil
+            u418 = 0
+            u419 = 0
+            u420 = false
+            u407 = tonumber((a1:GetAttribute("Weight"))) or Gym_2.Bench.BarKg
+            u408 = u407
+            u409 = 0
+            u410 = 0
+            u431 = 0
+            u432 = 0
+            u433 = 0
+            u434 = 0
+            u435 = false
+            u436 = tonumber((a1:GetAttribute("Round"))) or 0
+            u437 = 0
+            u438 = 0
+            u439 = nil
+            u440 = 0
+
+            table.clear(u441)
+            table.clear(u442)
+
+            local v1 = (tonumber((LocalPlayer:GetAttribute(u372.Stat .. "Today"))) or 0)
+                / FitnessConfig.DailyCap
+            u390 = u246.GOAL_SHARE <= v1
+            local Character = LocalPlayer.Character
+            u375 = if not Character then 1 else GymPose.Scale(Character)
+            local v2 = Title
+            v1 = tostring(a1:GetAttribute("Label") or u371)
+
+            if u386[v2] ~= v1 then
+                u386[v2] = v1
+                u76.Set(v2, "Text", v1)
+            end
+
+            v2 = BreathCaption
+            local Gauge = u372.Gauge
+
+            if u386[v2] ~= Gauge then
+                u386[v2] = Gauge
+                u76.Set(v2, "Text", Gauge)
+            end
+
+            v1 = BigCaption
+            local v3 = SideCaption
+            local v4 = u339
+            local v5 = u339
+            u172.TextColor3 = u349
+            v1.TextColor3 = v4
+            v3.TextColor3 = v5
+            v1 = Toast
+            Toast.TextTransparency = 1
+            v1.TextStrokeTransparency = 1
+            Cursor.Visible = false
+
+            if u371 == "Bench" then
+                v1 = u373 and tonumber((u373:GetAttribute("Goal")))
+                Reps = if v1 then
+                    v1
+                else
+                    if u371 ~= "PullUp" then
+                        Gym_2.Bench.Reps
+                    else
+                        FitnessConfig.PullUpGoal(tonumber((LocalPlayer:GetAttribute("Strength"))) or 0)
+                v1 = {}
+
+                for i = 1, Reps do
+                    v1[i] = 1 / Reps
+                end
+
+                BuildSegments(v1)
+
+                u388 = Reps
+            elseif u371 == "PullUp" then
+                v1 = u373 and tonumber((u373:GetAttribute("Goal")))
+                Reps = if v1 then
+                    v1
+                else
+                    if u371 ~= "PullUp" then
+                        Gym_2.Bench.Reps
+                    else
+                        FitnessConfig.PullUpGoal(tonumber((LocalPlayer:GetAttribute("Strength"))) or 0)
+                v1 = {}
+
+                for i5 = 1, Reps do
+                    v1[i5] = 1 / Reps
+                end
+
+                BuildSegments(v1)
+
+                u388 = Reps
+            elseif u371 ~= "Treadmill" then
+                for j, k in u387 do
+                    k:Destroy()
+                end
+
+                table.clear(u387)
+
+                u388 = 0
+                LoadStyle()
+            else
+                v2 = FitnessConfig.ProgramLength()
+                v1 = {}
+
+                for n, m in Gym_2.Program do
+                    v1[n] = m.Time / v2
+                end
+
+                BuildSegments(v1)
+            end
+
+            ApplyTouchScale()
+            ShowKeys()
+            ShowTouchButtons()
+            SetToolbar(true)
+
+            if u383 == nil then
+                u383 = ProximityPromptService.Enabled
+            end
+
+            ProximityPromptService.Enabled = false
+            RefreshWorkout()
+            RefreshGauge()
+
+            u389 = 0
+            Parent.Visible = true
+
+            table.insert(
+                u376,
+                (u40.ChildAdded:Connect(function(a1) -- Line: 1527; upvalues: u369 (upval), SetToolbar (upval)
+                    if a1.Name == "ToolbarGui" and u369 then
+                        task.defer(SetToolbar, true)
+                    end
+                end))
+            )
+
+            if Character then
+                table.insert(
+                    u376,
+                    (Character.ChildAdded:Connect(function(a1) -- Line: 1531; upvalues: u369 (upval), Character (val)
+                        if a1:IsA("Tool") and u369 then
+                            local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+
+                            if Humanoid then
+                                Humanoid:UnequipTools()
+                            end
+                        end
+                    end))
+                )
+            end
+
+            v2 = ContextActionService
+            local Space = Enum.KeyCode.Space
+            local ButtonA = Enum.KeyCode.ButtonA
+
+            v2:BindActionAtPriority(
+                "GymAction",
+                function(a1, a2)
+                    -- Line: 1539
+                    -- upvalues: u371 (upval), Act (upval), u369 (upval), u374 (upval), u373 (upval), u401 (upval)
+                    if u371 ~= "Bag" then
+                        if a2 == Enum.UserInputState.Begin then
+                            Act(true)
+                        else
+                            local v1
+
+                            if a2 == Enum.UserInputState.End then
+                                if u369 then
+                                    v1 = u374
+                                    u374 = false
+
+                                    if typeof(u373 and u373:GetAttribute("Phase")) ~= "string" then end
+
+                                    if u371 == "Bench" then
+                                        if v1 then
+                                            u401 = os.clock()
+                                        end
+                                    elseif u371 == "PullUp" and v1 then
+                                        u401 = os.clock()
+                                    end
+                                end
+                            elseif a2 == Enum.UserInputState.Cancel and u369 then
+                                v1 = u374
+                                u374 = false
+
+                                if typeof(u373 and u373:GetAttribute("Phase")) ~= "string" then end
+
+                                if u371 == "Bench" then
+                                    if v1 then
+                                        u401 = os.clock()
+                                    end
+                                elseif u371 == "PullUp" and v1 then
+                                    u401 = os.clock()
+                                end
+                            end
+                        end
+                    end
+
+                    return Enum.ContextActionResult.Sink
+                end,
+                false,
+                3000,
+                Space,
+                ButtonA
+            )
+
+            v2 = ContextActionService
+            local ButtonB = Enum.KeyCode.ButtonB
+            local Backspace = Enum.KeyCode.Backspace
+
+            v2:BindActionAtPriority(
+                "GymStop",
+                function(a1, a2) -- Line: 1546; upvalues: u369 (upval), Gym (upval)
+                    if a2 == Enum.UserInputState.Begin and u369 then
+                        Gym:FireServer("Stop")
+                    end
+
+                    return Enum.ContextActionResult.Sink
+                end,
+                false,
+                3000,
+                ButtonB,
+                Backspace
+            )
+
+            if u371 == "Bench" then
+                v2 = ContextActionService
+                local Q = Enum.KeyCode.Q
+                local DPadLeft = Enum.KeyCode.DPadLeft
+
+                v2:BindActionAtPriority(
+                    "GymLighter",
+                    function(a1, a2)
+                        -- Line: 1551
+                        -- upvalues: u371 (upval), u373 (upval), Gym_2 (upval), u407 (upval), u389 (upval), u410 (upval)
+                        -- upvalues: u411 (upval), u246 (upval)
+                        if a2 == Enum.UserInputState.Begin then
+                            local v1
+
+                            if u371 == "Bench" then
+                                local Attribute = u373 and u373:GetAttribute("Phase")
+                                local v2 = if typeof(Attribute) ~= "string" then "" else Attribute
+
+                                if v2 == "Ready" or v2 == "Rest" then
+                                    local Bench = Gym_2.Bench
+                                    v1 = math.clamp(u407 + -1 * Bench.StepKg, Bench.BarKg, Bench.MaxKg)
+
+                                    if v1 ~= u407 then
+                                        u407 = v1
+                                        u389 = 0
+                                    end
+                                end
+                            end
+
+                            v1 = (os.clock()) + u246.REPEAT_DELAY
+                            u410 = -1
+                            u411 = v1
+                        elseif a2 == Enum.UserInputState.End then
+                            if u410 == -1 then
+                                u410 = 0
+                            end
+                        elseif a2 == Enum.UserInputState.Cancel and u410 == -1 then
+                            u410 = 0
+                        end
+
+                        return Enum.ContextActionResult.Sink
+                    end,
+                    false,
+                    3000,
+                    Q,
+                    DPadLeft
+                )
+
+                v2 = ContextActionService
+                local E = Enum.KeyCode.E
+                local DPadRight = Enum.KeyCode.DPadRight
+
+                v2:BindActionAtPriority(
+                    "GymHeavier",
+                    function(a1, a2)
+                        -- Line: 1556
+                        -- upvalues: u371 (upval), u373 (upval), Gym_2 (upval), u407 (upval), u389 (upval), u410 (upval)
+                        -- upvalues: u411 (upval), u246 (upval)
+                        if a2 == Enum.UserInputState.Begin then
+                            local v1
+
+                            if u371 == "Bench" then
+                                local Attribute = u373 and u373:GetAttribute("Phase")
+                                local v2 = if typeof(Attribute) ~= "string" then "" else Attribute
+
+                                if v2 == "Ready" or v2 == "Rest" then
+                                    local Bench = Gym_2.Bench
+                                    v1 = math.clamp(u407 + 1 * Bench.StepKg, Bench.BarKg, Bench.MaxKg)
+
+                                    if v1 ~= u407 then
+                                        u407 = v1
+                                        u389 = 0
+                                    end
+                                end
+                            end
+
+                            v1 = (os.clock()) + u246.REPEAT_DELAY
+                            u410 = 1
+                            u411 = v1
+                        elseif a2 == Enum.UserInputState.End then
+                            if u410 == 1 then
+                                u410 = 0
+                            end
+                        elseif a2 == Enum.UserInputState.Cancel and u410 == 1 then
+                            u410 = 0
+                        end
+
+                        return Enum.ContextActionResult.Sink
+                    end,
+                    false,
+                    3000,
+                    E,
+                    DPadRight
+                )
+            elseif u371 == "Bag" then
+                table.insert(
+                    u376,
+                    (UserInputService.InputBegan:Connect(function(a1, a2)
+                        -- Line: 1563
+                        -- upvalues: u369 (upval), u371 (upval), u373 (upval), u435 (upval), u440 (upval), Gym (upval)
+                        -- upvalues: Light (upval), HeavyStrike (upval), KeybindsConfig (upval)
+                        -- types: a1: userdata, a2: boolean
+                        if a1.UserInputType == Enum.UserInputType.MouseButton1 then
+                            if not a2 and u369 then
+                                if u371 ~= "Bag" then
+                                    return
+                                end
+
+                                local Attribute = u373 and u373:GetAttribute("Phase")
+
+                                if (if typeof(Attribute) ~= "string" then "" else Attribute) ~= "Done" then
+                                    u435 = true
+                                    Light()
+
+                                    return
+                                end
+
+                                u435 = false
+                                u440 = 0
+
+                                Gym:FireServer("Begin")
+
+                                return
+                            end
+
+                            return
+                        end
+
+                        if a1.KeyCode ~= Enum.KeyCode.ButtonR2 then
+                            if a1.KeyCode == Enum.KeyCode.ButtonL2 then
+                                if u369 and u371 == "Bag" then
+                                    HeavyStrike()
+                                    return
+                                end
+
+                                return
+                            end
+
+                            if not a2
+                                and KeybindsConfig.Matches("HeavyAttack", a1)
+                                and u369
+                                and u371 == "Bag" then
+                                HeavyStrike()
+                            end
+
+                            return
+                        end
+
+                        if not u369 or u371 ~= "Bag" then
+                            return
+                        end
+
+                        local Attribute_2 = u373 and u373:GetAttribute("Phase")
+
+                        if (if typeof(Attribute_2) ~= "string" then "" else Attribute_2) ~= "Done" then
+                            u435 = true
+                            Light()
+
+                            return
+                        end
+
+                        u435 = false
+                        u440 = 0
+
+                        Gym:FireServer("Begin")
+                    end))
+                )
+
+                table.insert(
+                    u376,
+                    (UserInputService.InputEnded:Connect(function(a1)
+                        -- Line: 1574
+                        -- upvalues: u435 (upval)
+                        -- types: a1: userdata
+                        if a1.UserInputType == Enum.UserInputType.MouseButton1
+                            or a1.KeyCode == Enum.KeyCode.ButtonR2 then
+                            u435 = false
+                        end
+                    end))
+                )
+
+                if Character then
+                    table.insert(u376, ((Character:GetAttributeChangedSignal("FightingStyle")):Connect(LoadStyle)))
+                end
+            end
+
+            v4 = Stop
+            table.insert(u376, (Close.MouseButton1Click:Connect(v4)))
+            table.insert(u376, ((LocalPlayer:GetAttributeChangedSignal(u372.Stat .. "Today")):Connect(RefreshWorkout)))
+            table.insert(u376, ((LocalPlayer:GetAttributeChangedSignal("Hunger")):Connect(RefreshWorkout)))
+
+            table.insert(
+                u376,
+                (DeviceModule.ControlsChanged:Connect(function() -- Line: 1587; upvalues: u386 (upval), u389 (upval)
+                    table.clear(u386)
+
+                    u389 = 0
+                end))
+            )
+
+            v2 = Parent:FindFirstAncestorOfClass("ScreenGui")
+
+            if v2 then
+                table.insert(u376, ((v2:GetAttributeChangedSignal("TouchMenuScale")):Connect(ApplyTouchScale)))
+                table.insert(u376, ((v2:GetPropertyChangedSignal("AbsoluteSize")):Connect(ApplyTouchScale)))
+
+                local GuiScale = v2:FindFirstChild("GuiScale")
+
+                if GuiScale and GuiScale:IsA("UIScale") then
+                    table.insert(u376, ((GuiScale:GetPropertyChangedSignal("Scale")):Connect(ApplyTouchScale)))
+                end
+            end
+
+            table.insert(u376, (LocalPlayer.CharacterRemoving:Connect(Cleanup)))
+
+            table.insert(
+                u376,
+                ((a1:GetAttributeChangedSignal("Reps")):Connect(function()
+                    -- Line: 1601
+                    -- upvalues: u371 (upval), a1 (val), PopFigure (upval)
+                    if u371 == "Bench" then
+                        if 0 < (tonumber((a1:GetAttribute("Reps"))) or 0) then
+                            PopFigure()
+                        end
+                    elseif u371 == "PullUp" and 0 < (tonumber((a1:GetAttribute("Reps"))) or 0) then
+                        PopFigure()
+                    end
+                end))
+            )
+
+            local u498 = a1:GetAttribute("Phase") == "Set"
+            table.insert(
+                u376,
+                ((a1:GetAttributeChangedSignal("Phase")):Connect(function()
+                    -- Line: 1606
+                    -- upvalues: a1 (val), u498 (ref), u418 (upval), u419 (upval)
+                    local v1 = a1:GetAttribute("Phase") == "Set"
+
+                    if v1 ~= u498 then
+                        if not v1 then
+                            u419 = os.clock()
+                        else
+                            u418 = os.clock()
+                        end
+
+                        u498 = v1
+                    end
+                end))
+            )
+
+            if Character then
+                table.insert(
+                    u376,
+                    (RunService.PreSimulation:Connect(function()
+                        -- Line: 1618
+                        -- upvalues: u369 (upval), Character (val), u7 (upval)
+                        if not u369 then
+                            return
+                        end
+
+                        local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+
+                        if Humanoid and Humanoid.AutoRotate then
+                            Humanoid.AutoRotate = false
+                        end
+
+                        local Attribute = Character:GetAttribute("GymRoot")
+                        local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+
+                        if typeof(Attribute) == "CFrame"
+                            and HumanoidRootPart
+                            and HumanoidRootPart:IsA("BasePart") then
+                            if not HumanoidRootPart.Anchored then
+                                HumanoidRootPart.Anchored = true
+                                u7.Anchored = true
+                            end
+
+                            local CFrame = HumanoidRootPart.CFrame
+
+                            if 0.01 < (CFrame.Position - Attribute.Position).Magnitude
+                                or (CFrame.LookVector:Dot(Attribute.LookVector)) < 0.9999
+                                or (CFrame.UpVector:Dot(Attribute.UpVector)) < 0.9999 then
+                                HumanoidRootPart.CFrame = Attribute
+                            end
+                        end
+                    end))
+                )
+            end
+
+            if u371 == "Bench" then
+                if Character then
+                    table.insert(
+                        u376,
+                        (RunService.PreSimulation:Connect(function()
+                            -- Line: 1640
+                            -- upvalues: u369 (upval), Character (val), u371 (upval), GymPose (upval), u373 (upval)
+                            -- upvalues: u393 (upval), u375 (upval), u418 (upval), u246 (upval), u420 (upval)
+                            -- upvalues: u419 (upval)
+                            if u369 and Character.Parent then
+                                if u371 == "Bench" then
+                                    local Bench = GymPose.Bench
+                                    local Attribute = u373 and u373:GetAttribute("Phase")
+
+                                    Bench(Character, if (if typeof(Attribute) ~= "string" then "" else Attribute) ~= "Set" then nil else u393, u375)
+
+                                    return
+                                end
+
+                                local v1 = os.clock()
+                                local Attribute_2 = u373 and u373:GetAttribute("Phase")
+                                local v2 = if typeof(Attribute_2) ~= "string" then "" else Attribute_2
+
+                                if v2 == "Set" then
+                                    local v3
+                                    v2 = (v1 - u418) / u246.GRAB_TIME
+                                    local PullUp = GymPose.PullUp
+
+                                    if not (v2 < 1) then
+                                        v3 = 0
+                                    else
+                                        local BAR_HEIGHT = u373 and tonumber((u373:GetAttribute("BarHeight")))
+                                            or u246.BAR_HEIGHT
+                                        v3 = (math.max(0, BAR_HEIGHT - u246.GRAB_HEIGHT * u375 - (u375 - 1) * 3))
+                                            * (1 - v2) ^ 2
+                                    end
+
+                                    PullUp(Character, u393, u375, v3)
+
+                                    u420 = true
+
+                                    return
+                                end
+
+                                if not (v1 - u419 < u246.GRAB_TIME) then
+                                    if u420 then
+                                        GymPose.Reset(Character)
+
+                                        u420 = false
+                                    end
+
+                                    return
+                                end
+
+                                v2 = (v1 - u419) / u246.GRAB_TIME
+                                local PullUp_2 = GymPose.PullUp
+                                local BAR_HEIGHT_2 = u373 and tonumber((u373:GetAttribute("BarHeight")))
+                                    or u246.BAR_HEIGHT
+                                local v4 = -math.max(0, BAR_HEIGHT_2 - u246.GRAB_HEIGHT * u375 - (u375 - 1) * 3)
+
+                                PullUp_2(Character, 0, u375, v4 * (1 - v2 * v2))
+
+                                u420 = true
+                            end
+                        end))
+                    )
+                end
+            elseif u371 == "PullUp" and Character then
+                table.insert(
+                    u376,
+                    (RunService.PreSimulation:Connect(function()
+                        -- Line: 1640
+                        -- upvalues: u369 (upval), Character (val), u371 (upval), GymPose (upval), u373 (upval)
+                        -- upvalues: u393 (upval), u375 (upval), u418 (upval), u246 (upval), u420 (upval), u419 (upval)
+                        if u369 and Character.Parent then
+                            if u371 == "Bench" then
+                                local Bench = GymPose.Bench
+                                local Attribute = u373 and u373:GetAttribute("Phase")
+
+                                Bench(Character, if (if typeof(Attribute) ~= "string" then "" else Attribute) ~= "Set" then nil else u393, u375)
+
+                                return
+                            end
+
+                            local v1 = os.clock()
+                            local Attribute_2 = u373 and u373:GetAttribute("Phase")
+                            local v2 = if typeof(Attribute_2) ~= "string" then "" else Attribute_2
+
+                            if v2 == "Set" then
+                                local v3
+                                v2 = (v1 - u418) / u246.GRAB_TIME
+                                local PullUp = GymPose.PullUp
+
+                                if not (v2 < 1) then
+                                    v3 = 0
+                                else
+                                    local BAR_HEIGHT = u373 and tonumber((u373:GetAttribute("BarHeight")))
+                                        or u246.BAR_HEIGHT
+                                    v3 = (math.max(0, BAR_HEIGHT - u246.GRAB_HEIGHT * u375 - (u375 - 1) * 3))
+                                        * (1 - v2) ^ 2
+                                end
+
+                                PullUp(Character, u393, u375, v3)
+
+                                u420 = true
+
+                                return
+                            end
+
+                            if not (v1 - u419 < u246.GRAB_TIME) then
+                                if u420 then
+                                    GymPose.Reset(Character)
+
+                                    u420 = false
+                                end
+
+                                return
+                            end
+
+                            v2 = (v1 - u419) / u246.GRAB_TIME
+                            local PullUp_2 = GymPose.PullUp
+                            local BAR_HEIGHT_2 = u373 and tonumber((u373:GetAttribute("BarHeight")))
+                                or u246.BAR_HEIGHT
+                            local v4 = -math.max(0, BAR_HEIGHT_2 - u246.GRAB_HEIGHT * u375 - (u375 - 1) * 3)
+
+                            PullUp_2(Character, 0, u375, v4 * (1 - v2 * v2))
+
+                            u420 = true
+                        end
+                    end))
+                )
+            end
+
+            table.insert(
+                u376,
+                (RunService.Heartbeat:Connect(function(a1)
+                    -- Line: 1662
+                    -- upvalues: u369 (upval), u373 (upval), u371 (upval), u410 (upval), u411 (upval), Gym_2 (upval)
+                    -- upvalues: u407 (upval), u389 (upval), u246 (upval), u408 (upval), u409 (upval), Gym (upval)
+                    -- upvalues: LiftStep (upval), TreadmillStep (upval), u435 (upval), Light (upval), u436 (upval)
+                    -- upvalues: u437 (upval), u438 (upval), u430 (upval), RefreshGauge (upval), UpdateStrain (upval)
+                    -- upvalues: TreadmillCard (upval), BagCard (upval), StrengthCard (upval), u442 (upval)
+                    -- upvalues: u443 (upval), ShowToast (upval)
+                    if u369 and u373 then
+                        local v1
+                        local v2 = os.clock()
+
+                        if u371 == "Bench" or u371 == "PullUp" then
+                            local v3
+
+                            if u410 ~= 0 and u411 <= v2 then
+                                v1 = u410
+
+                                if u371 == "Bench" then
+                                    local Attribute_2 = u373 and u373:GetAttribute("Phase")
+                                    v3 = if typeof(Attribute_2) ~= "string" then "" else Attribute_2
+
+                                    if v3 == "Ready" or v3 == "Rest" then
+                                        local Bench = Gym_2.Bench
+                                        local v4 = math.clamp(u407 + v1 * Bench.StepKg, Bench.BarKg, Bench.MaxKg)
+
+                                        if v4 ~= u407 then
+                                            u407 = v4
+                                            u389 = 0
+                                        end
+                                    end
+                                end
+
+                                u411 = v2 + u246.REPEAT_EVERY
+                            end
+
+                            if u407 ~= u408 then
+                                v1 = v2 - u409
+
+                                if u246.WEIGHT_EVERY <= v1 and u371 == "Bench" and u407 ~= u408 then
+                                    v1 = u407
+                                    v3 = os.clock()
+                                    u408 = v1
+                                    u409 = v3
+
+                                    Gym:FireServer("Weight", u407)
+                                end
+                            end
+
+                            LiftStep(a1, v2)
+                        elseif u371 ~= "Treadmill" then
+                            if u435 then
+                                Light()
+                            end
+
+                            v1 = tonumber(u373 and u373:GetAttribute("Round")) or 0
+
+                            if v1 ~= u436 then
+                                u436 = v1
+                                u437 = 0
+                                u438 = 0
+                            end
+
+                            if u430 and not u430.IsPlaying then
+                                u430:Play(0.25)
+                            end
+                        else
+                            TreadmillStep(a1, v2)
+                        end
+
+                        RefreshGauge()
+                        UpdateStrain(a1, v2)
+
+                        v1 = v2 - u389
+
+                        if u246.TEXT_EVERY <= v1 then
+                            u389 = v2
+
+                            if u371 == "Treadmill" then
+                                TreadmillCard(v2)
+                            elseif u371 ~= "Bag" then
+                                StrengthCard(v2)
+                            else
+                                BagCard(v2)
+                            end
+                        end
+
+                        v1 = #u442
+
+                        if v1 > 0 and u443 <= v2 then
+                            v1 = table.remove(u442, 1)
+                            ShowToast(v1[1], v1[2])
+
+                            u443 = v2 + 1.8
+                        end
+                    end
+                end))
+            )
+
+            return
+        end
+
+        Gym:FireServer("Stop")
+    end
+
+    Gym.OnClientEvent:Connect(function(a1, a2, a3)
+        -- Line: 1693
+        -- upvalues: Begin (val), Cleanup (val), u369 (upval), u441 (upval), u412 (upval), u396 (upval), u397 (upval)
+        -- upvalues: u371 (upval), FitnessConfig (upval), u407 (upval), LocalPlayer (upval), u417 (upval)
+        -- upvalues: MakeNote (upval), u339 (upval), u324 (upval), u349 (upval), u442 (upval), u416 (upval)
+        -- upvalues: u329 (upval), u334 (upval), u424 (upval), u439 (upval), u373 (upval), Gym_2 (upval)
+        -- types: a1: string
+        if a1 == "Start" and typeof(a3) == "string" then
+            Begin(a2, a3)
+            return
+        end
+
+        if a1 == "End" then
+            Cleanup()
+            return
+        end
+
+        if not u369 then
+            return
+        end
+
+        if a1 == "Gained" and typeof(a2) == "table" then
+            for i, j in a2 do
+                if typeof(j) == "number" then
+                    u441[i] = (u441[i] or 0) + j
+                end
+            end
+
+            return
+        end
+
+        if a1 == "SetDone" then
+            u412 = u412 + 1
+            u396 = false
+            u397 = false
+
+            if u371 ~= "Bench" then
+                u417 = MakeNote("Good set. Rest, then grab the bar again.", nil, u324)
+            else
+                local v1
+                _, _, v1 = FitnessConfig.BenchRating(u407, tonumber((LocalPlayer:GetAttribute("Strength"))) or 0)
+                u417 = if not (v1 < 1) then
+                    MakeNote("Good set. Rest, then take the bar again.", nil, u324)
+                else
+                    MakeNote("Easy set: %d kg is light for you now. Add weight to build more strength.", nil, u339, false, u407)
+            end
+
+            table.insert(
+                u442,
+                {"SET COMPLETE", u349}
+            )
+
+            return
+        end
+
+        if a1 == "SetFailed" then
+            local v2 = u396
+            u396 = false
+            u397 = false
+
+            if not u416 then
+                u417 = if u371 ~= "Bench" then
+                    if not v2 then
+                        MakeNote("You hung without pulling, so you dropped. Hold %s to pull yourself up.", "You hung without pulling, so you dropped. Hold PULL to pull yourself up.", u329, true)
+                    else
+                        MakeNote("Your arms were burning and you stopped pulling, so you dropped. Tap %s fast to pull through.", "Your arms were burning and you stopped pulling, so you dropped. Tap PULL fast to pull through.", u329, true)
+                else
+                    if not v2 then
+                        MakeNote("You left the bar on your chest, so the set ended. Hold %s to push it up.", "You left the bar on your chest, so the set ended. Hold LIFT to push it up.", u329, true)
+                    else
+                        MakeNote("Your arms were burning and the bar sank to your chest, so the set ended. Tap %s fast to push through.", "Your arms were burning and the bar sank to your chest, so the set ended. Tap LIFT fast to push through.", u329, true)
+            end
+
+            table.insert(
+                u442,
+                {"SET FAILED", u334}
+            )
+
+            return
+        end
+
+        if a1 == "ProgramDone" then
+            u424 = if typeof(a2) ~= "number" then 0 else a2
+            table.insert(
+                u442,
+                {"WORKOUT COMPLETE", u349}
+            )
+
+            return
+        end
+
+        if a1 == "RoundDone" then
+            u439 = if typeof(a3) ~= "number" then nil else a3
+            local v3 = tonumber(u373 and u373:GetAttribute("Round"))
+            v3 = if not (Gym_2.Bag.Rounds <= (v3 or 0)) then "ROUND OVER" else "WORKOUT COMPLETE"
+
+            table.insert(
+                u442,
+                {v3, u349}
+            )
+        end
+    end)
+end)()
