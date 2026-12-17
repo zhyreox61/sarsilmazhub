@@ -707,13 +707,7 @@ do
     local STAFF_GROUP_ID = 304256484
     local MIN_STAFF_RANK = 200 -- Only ranks 200 and above are displayed
 
-    local legacyUserIds = {
-        [616437365] = true, [616991309] = true, [616937284] = true,
-        [556964175] = true, [619803001] = true, [617179396] = true,
-        [616849364] = true, [673879028] = true, [668615019] = true,
-        [732513005] = true, [740501056] = true, [556052113] = true,
-        [556780032] = true, [558880049] = true,
-    }
+    local legacyUserIds = false
 
     local function getRoots()
         local roots, seen = {}, {}
