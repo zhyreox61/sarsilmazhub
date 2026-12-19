@@ -5289,3 +5289,353 @@ do
         end
     end
 end
+
+--========================================================
+-- SARSILMAZ HUB - INFINITE STAMINA
+-- Extra Menu Integration
+--========================================================
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CoreGui = game:GetService("CoreGui")
+local LocalPlayer = Players.LocalPlayer
+
+local ENV = (getgenv and getgenv()) or _G
+local FEATURE_KEY = "__SARSILMAZ_INFINITE_STAMINA"
+
+-- Önceki bağlantıyı temizle
+if ENV[FEATURE_KEY] and ENV[FEATURE_KEY].Cleanup then
+    pcall(ENV[FEATURE_KEY].Cleanup)
+end
+
+local Controller = {
+    Enabled = false,
+    Connections = {},
+    Original = {},
+}
+
+ENV[FEATURE_KEY] = Controller
+
+--========================================================
+-- STAMINA MODULE
+--========================================================
+
+local staminaModule
+
+local function loadStamina()
+    local modules = ReplicatedStorage:WaitForChild("Modules", 10)
+    if not modules then return false end
+
+    local stamina = modules:FindFirstChild("Stamina")
+    if not stamina then return false end
+
+    local ok, result = pcall(require, stamina)
+    if not ok or type(result) ~= "table" then
+        warn("[Sarsilmaz Stamina] Module could not load:", result)
+        return false
+    end
+
+    staminaModule = result
+
+    for _, name in ipairs({
+        "Get",
+        "Spend",
+        "Step",
+        "CanRun",
+        "RunFactor",
+        "MaxFactor"
+    }) do
+        if type(staminaModule[name]) == "function" then
+            Controller.Original[name] = staminaModule[name]
+        end
+    end
+
+    return Controller.Original.Get ~= nil
+end
+
+if not loadStamina() then
+    warn("[Sarsilmaz Stamina] Stamina module was not found.")
+    return
+end
+
+local function restoreMethods()
+    for name, original in pairs(Controller.Original) do
+        staminaModule[name] = original
+    end
+end
+
+local function enableStamina()
+    if Controller.Enabled then return end
+    Controller.Enabled = true
+
+    local original = Controller.Original
+
+    staminaModule.Get = function(...)
+        local current, maximum, tired, disabled =
+            original.Get(...)
+
+        if disabled then
+            return current, maximum, tired, disabled
+        end
+
+        maximum = maximum or 100
+        return maximum, maximum, false, disabled
+    end
+
+    if original.Spend then
+        staminaModule.Spend = function(...)
+            if Controller.Enabled then
+                return
+            end
+            return original.Spend(...)
+        end
+    end
+
+    if original.Step then
+        staminaModule.Step = function(...)
+            if Controller.Enabled then
+                return
+            end
+            return original.Step(...)
+        end
+    end
+
+    if original.CanRun then
+        staminaModule.CanRun = function(...)
+            if Controller.Enabled then
+                local _, _, _, disabled =
+                    original.Get(...)
+                return not disabled
+            end
+            return original.CanRun(...)
+        end
+    end
+
+    if original.RunFactor then
+        staminaModule.RunFactor = function(...)
+            if Controller.Enabled then
+                return 1
+            end
+            return original.RunFactor(...)
+        end
+    end
+
+    if original.MaxFactor then
+        staminaModule.MaxFactor = function(...)
+            if Controller.Enabled then
+                return 1
+            end
+            return original.MaxFactor(...)
+        end
+    end
+end
+
+local function disableStamina()
+    if not Controller.Enabled then return end
+    Controller.Enabled = false
+    restoreMethods()
+end
+
+--========================================================
+-- EXTRA PAGE FINDER
+--========================================================
+
+local function getRoots()
+    local roots = {}
+
+    if type(gethui) == "function" then
+        local ok, root = pcall(gethui)
+        if ok and root then
+            table.insert(roots, root)
+        end
+    end
+
+    table.insert(roots, CoreGui)
+
+    local playerGui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+    if playerGui then
+        table.insert(roots, playerGui)
+    end
+
+    return roots
+end
+
+local function findExtraPage()
+    for _, root in ipairs(getRoots()) do
+        for _, object in ipairs(root:GetDescendants()) do
+            if object.Name == "SarsilmazMoneyViewButton"
+                and object.Parent then
+                return object.Parent
+            end
+        end
+    end
+
+    for _, root in ipairs(getRoots()) do
+        for _, object in ipairs(root:GetDescendants()) do
+            if object:IsA("TextButton")
+                or object:IsA("TextLabel") then
+
+                local text = string.lower(tostring(object.Text or ""))
+
+                if string.find(
+                    text,
+                    "teleport to black market",
+                    1,
+                    true
+                ) then
+                    return object.Parent
+                end
+            end
+        end
+    end
+
+    return nil
+end
+
+--========================================================
+-- BUTTON
+--========================================================
+
+local function createButton(page)
+    local old = page:FindFirstChild(
+        "SarsilmazInfiniteStaminaButton"
+    )
+
+    if old then
+        old:Destroy()
+    end
+
+    local maximum = 0
+    for _, child in ipairs(page:GetChildren()) do
+        if child:IsA("GuiObject") then
+            maximum = math.max(
+                maximum,
+                child.LayoutOrder or 0
+            )
+        end
+    end
+
+    local button = Instance.new("TextButton")
+    button.Name = "SarsilmazInfiniteStaminaButton"
+    button.Size = UDim2.new(1, -12, 0, 32)
+    button.BackgroundColor3 = Color3.fromRGB(8, 10, 11)
+    button.TextColor3 = Color3.fromRGB(245, 246, 248)
+    button.Font = Enum.Font.Gotham
+    button.TextSize = 11
+    button.TextXAlignment = Enum.TextXAlignment.Left
+    button.Text = "Infinite Stamina"
+    button.BorderSizePixel = 0
+    button.AutoButtonColor = false
+    button.LayoutOrder = maximum + 1
+    button.Parent = page
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 5)
+    corner.Parent = button
+
+    local padding = Instance.new("UIPadding")
+    padding.PaddingLeft = UDim.new(0, 12)
+    padding.Parent = button
+
+    local pill = Instance.new("Frame")
+    pill.Name = "SarsilmazTogglePill"
+    pill.AnchorPoint = Vector2.new(1, 0.5)
+    pill.Position = UDim2.new(1, -8, 0.5, 0)
+    pill.Size = UDim2.fromOffset(42, 18)
+    pill.BackgroundColor3 = Color3.fromRGB(60, 15, 15)
+    pill.BorderSizePixel = 0
+    pill.Parent = button
+
+    local pillCorner = Instance.new("UICorner")
+    pillCorner.CornerRadius = UDim.new(1, 0)
+    pillCorner.Parent = pill
+
+    local stateText = Instance.new("TextLabel")
+    stateText.Name = "StateText"
+    stateText.BackgroundTransparency = 1
+    stateText.Size = UDim2.fromScale(1, 1)
+    stateText.Font = Enum.Font.GothamBold
+    stateText.TextSize = 9
+    stateText.Text = "OFF"
+    stateText.TextColor3 = Color3.fromRGB(130, 135, 150)
+    stateText.Parent = pill
+
+    local function updateUI()
+        pill.BackgroundColor3 = Controller.Enabled
+            and Color3.fromRGB(78, 17, 24)
+            or Color3.fromRGB(60, 15, 15)
+
+        stateText.Text = Controller.Enabled and "ON" or "OFF"
+
+        stateText.TextColor3 = Controller.Enabled
+            and Color3.fromRGB(224, 78, 91)
+            or Color3.fromRGB(130, 135, 150)
+    end
+
+    table.insert(
+        Controller.Connections,
+        button.MouseButton1Click:Connect(function()
+            if Controller.Enabled then
+                disableStamina()
+            else
+                enableStamina()
+            end
+
+            updateUI()
+        end)
+    )
+
+    updateUI()
+    return button
+end
+
+--========================================================
+-- INITIALIZE
+--========================================================
+
+task.spawn(function()
+    local started = os.clock()
+    local page
+
+    repeat
+        page = findExtraPage()
+        if page then break end
+        task.wait(0.25)
+    until os.clock() - started > 60
+
+    if not page then
+        warn("[Sarsilmaz Stamina] Extra page not found.")
+        return
+    end
+
+    createButton(page)
+
+    print("[Sarsilmaz Stamina] Extra toggle loaded.")
+end)
+
+--========================================================
+-- CLEANUP
+--========================================================
+
+function Controller.Cleanup()
+    disableStamina()
+
+    for _, connection in ipairs(Controller.Connections) do
+        pcall(function()
+            connection:Disconnect()
+        end)
+    end
+
+    table.clear(Controller.Connections)
+
+    local page = findExtraPage()
+    if page then
+        local button = page:FindFirstChild(
+            "SarsilmazInfiniteStaminaButton"
+        )
+
+        if button then
+            button:Destroy()
+        end
+    end
+end
