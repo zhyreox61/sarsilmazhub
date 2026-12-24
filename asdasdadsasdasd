@@ -1,0 +1,3045 @@
+-- Script Path: game:GetService("ReplicatedStorage").Modules.GameText
+-- Took 0.03s to decompile.
+-- Executor: Real (3.4.4)
+
+-- Script path: game:GetService("ReplicatedStorage").Modules.GameText
+-- Decompile time: 34.00 ms
+
+local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
+local TicketLocale = require(script.Parent:WaitForChild("TicketLocale"))
+local LangPacks = require(script.Parent:WaitForChild("LangPacks"))
+
+LangPacks.Ready()
+
+local English = require(script:WaitForChild("English"))
+local Packs = script:WaitForChild("Packs")
+local u40 = {}
+
+for i, j in English do
+    u40[j] = i
+end
+
+for k, n in require(script.EnglishAliases) do
+    u40[k] = n
+end
+
+local u64 = {
+    [61] = "Sit at Table",
+    [74] = "You have the flu. Rest or get help at the Infirmary.",
+    [76] = "Procedure complete.",
+    [79] = "The patient left the operating table.",
+    [83] = "%s is waiting in the doctor’s office at the Infirmary, next to the psychologist’s office. Follow the marker.",
+    [85] = "Stand next to the patient and hold “Perform CPR”.",
+    [87] = "Cured: %s.",
+    [93] = "You’re recovering faster while resting in bed.",
+    [94] = "The patient is already under anesthesia.",
+    [105] = "Something went wrong. Try again.",
+    [109] = "No medical staff are on duty. Rest in bed or go to the Infirmary.",
+    [112] = "You feel worse. Get treatment at the Infirmary.",
+    [119] = "Connection problem. Try again.",
+    [125] = "This call is unavailable right now.",
+    [128] = "Resting in bed helps you recover faster.",
+    [130] = "In the game, medical staff can treat this with rehydration salts. Resting in bed also helps.",
+    [137] = "The flu is spreading through the prison. Medical staff are needed at the Infirmary.",
+    [138] = "You’ve already called for medical help.",
+    [139] = "You’re under anesthesia for surgery.",
+    [140] = "The patient is under anesthesia, so the operation is faster.",
+    [143] = "%s treated you. You’re cured.",
+    [146] = "Medical staff notified (%d on duty). Stay where you are or go to the Infirmary.",
+    [154] = "All lines are busy. Try again in a moment.",
+    [156] = "You need to be in the Infirmary to see a patient in your office.",
+    [157] = "You regained consciousness on your own. See a medic.",
+    [159] = "Equip your thermometer to examine the patient.",
+    [161] = "Someone collapsed. Their heart has stopped. Go and perform CPR!",
+    [165] = "Your wound is infected. See the medical staff at the infirmary.",
+    [166] = "Only a Surgeon can give anesthesia.",
+    [168] = "The patient has been asked to come to your office.",
+    [171] = "%s is no longer available. Someone else on the medical team can answer your call.",
+    [179] = "See the medical staff at the infirmary or rest in bed until you feel better.",
+    [183] = "Medical help is on the way: %s.",
+    [185] = "You’re feeling better. You’ve recovered.",
+    [192] = "Go inside and warm up. In the cold, you’re more likely to catch the flu.",
+    [195] = "In the game, medical staff can treat this with paracetamol. Resting in bed also helps.",
+    [196] = "Bandage the bleeding wound or see the medical staff.",
+    [198] = "A member of the medical team has arrived.",
+    [201] = "Hunger or thirst has weakened you. You’re more likely to get sick.",
+    [202] = "Treatment complete. The patient is waking up in the recovery room.",
+    [204] = "Giving anesthesia...",
+    [207] = "A broken bone can be set on the operating table at the Infirmary.",
+    [208] = "Eat and drink. Hunger and thirst weaken you.",
+    [212] = "No one arrived in time. You can call again.",
+    [213] = "In the game, medical staff can treat this with eye drops. Resting in bed also helps.",
+    [215] = "Your eyes are red and itchy from conjunctivitis. See the medical staff at the infirmary.",
+    [218] = "You’re bleeding. A bandage will stop the bleeding.",
+    [221] = "No effect. The patient isn’t ill.",
+    [222] = "You have food poisoning. See the medical staff at the infirmary.",
+    [223] = "In the game, medical staff can treat this with antibiotics. Resting in bed also helps.",
+    [226] = "You’ve recovered. Immunity lasts another %d min.",
+    [230] = "Eating your <h>own</h> cooking fills you up.\n\nA meal counts only if another player takes the last bite.",
+    [231] = "Requires <h>Level 60</h> · Every 5 min you earn <h>$5</h> in salary and $35 in duty pay · <h>25 XP</h> per minute. Duty pay and XP can double when guards are in short supply.\n\nAt level 105 you can become a <h>Captain</h>.",
+    [232] = "• From <h>21:00 to 21:45</h>, use the same button to start the <h>EVENING COUNT</h> once per night. Inmates have 90 seconds to return. Those still outside are fined only if <h>you spend at least half that time in the cell block</h>.\n• The block closes at <h>22:00</h>. At <h>00:00</h> the cell doors lock. Inmates must stay in a cell until 06:00 and in the block until 07:00. An officer can let a latecomer in.\n• Send a <h>summons</h> from your tablet. The office door opens for the person you call. Wait <h>in your office</h>. After 2 minutes, an inmate who ignores the summons gets a fine and Suspect status. An officer can lose their job.",
+    [233] = "Requires <h>Level 160</h> · Salary of <h>$8</h> every 5 min. You can also earn money for running roll call and the evening count.\n\nEach prison has room for one Warden.",
+    [234] = "How to Do Your Job",
+    [235] = "Role Limits",
+    [236] = "Firing at a fellow officer or a player who isn’t <h>Hostile</h> goes on your record if a <h>camera</h> or an <h>officer outside the incident</h> sees it.\n\nThe higher your rank, the more your demerits <h>stand out</h>.",
+    [238] = "Requires <h>Level 90</h> · Salary of <h>$4</h> every 5 min, or <h>$5</h> while the Warden is on your server.\n\nIf the Warden summons you, you have 2 minutes to reach the office. Ignoring the summons can cost you your job.",
+    [240] = "At the isolation panel, choose a reason and then a <h>sentence</h>.\n• Choose <h>isolation</h> or community service. Tasks include <h>cleaning the yard</h>, <h>mopping the floors</h> and <h>mining rocks</h>.\n• Longer sentences mean more work. Inmates work without cuffs. If they miss the deadline, they get a fine and become <h>Wanted</h> again.\n• Both options follow the same arrest and bounty rules. An unjustified sentence earns you a demerit.",
+    [243] = "• With the patient on the <h>operating table</h>, open their file on the clipboard, go to <h>Medical</h> and choose <h>Anesthetize</h>. After 4 seconds the patient falls asleep and procedures take <h>about 40% less time</h>.\n• The patient wakes up when they leave the table or after 4 minutes, whichever comes first.",
+    [244] = "Requires <h>Level 15</h> · Salary of <h>$4</h> every 5 min.\n\nTreat patients to earn the <h>Hippocratic Oath</h> distinction.\n\nYou can become a <h>Medic</h> at level 45 and a <h>Surgeon</h> at level 90.",
+    [245] = "• Prepare <h>meals</h> in the kitchen and put the trays on the rack. Players take them to tables in the <h>canteen</h>.\n• Every bite <h>reduces hunger</h>. If a player stops eating for 10 seconds, you can <h>collect the plate</h> and throw away the leftovers.\n• A meal goes on your service record when <h>another player takes the last bite</h>.",
+    [246] = "Arrest Rewards and Sentences",
+    [247] = "• Arrest a Wanted or Hostile inmate <h>2</h> pts · Seizure <h>2</h> · Help a downed officer 2 · Roll call <h>2</h> · Evening count <h>1</h> · 15 min on duty 1. Up to <h>60</h> points a day. Repeating an action with the same person only scores once every 20 min.\n\n• Every Thursday the top 3 eligible officers in your server’s language group with at least 20 points earn <h>$15,000</h>, <h>$8,000</h> and <h>$4,000</h>. First place gets the title for a week. A demerit rules you out for the week. Winners can still score the following week but can’t win a prize that week.",
+    [249] = "You have the duties of a Guard and the authority to order <h>isolation</h>. Guards bring detainees to you. <h>You decide</h> the sentence.\n\nYour kit: <h>Radio</h>, <h>Baton</h>, <h>Taser</h>, <h>Pepper Spray</h>, <h>Handcuffs</h>, Zip Ties, and a flashlight.",
+    [250] = "Requires <h>Level 25</h> · Every 5 min you earn <h>$4</h> in salary and $35 in duty pay. When guards are in short supply, duty pay and XP can reach twice the usual amount.\n\nEarn <h>Exemplary Service</h> for time on duty without a demerit and <h>Long Arm of the Law</h> for arrests.\n\nAt level 60 you can become a <h>Sergeant</h>.",
+    [251] = "None.\n\nThis is the only job in the prison where doing your work <h>can’t get you in trouble</h>. Take pride in it.",
+    [254] = "• When the <h>Warden</h> or a Captain filling in announces a <h>roll call</h>, you have 75–150 seconds to stand on a <h>marked spot</h> in the cell block. Stay for the search and briefing until dismissed. Miss it or leave early and you risk a <h>fine</h> and <h>Suspect</h> status.\n• From <h>21:00 to 21:45</h> they can start the <h>evening count</h>. Return to the block within 90 seconds or risk a <h>fine</h> and <h>Suspect</h> status.\n• The block closes at <h>22:00</h>. At <h>00:00</h> the cell doors lock. Stay <h>in a cell</h> until 06:00 and in the block until 07:00. A first violation brings a warning and <h>Suspect</h> status. A recent fine for missing the evening count can count as the first violation. If a guard catches you again at least 90 seconds later that night, you can become <h>Wanted</h>.",
+    [255] = "An officer can order <h>community service</h> instead of isolation. You might have to clean the yard, mop floors or mine rocks.\n• Check your task and time limit on the card. Finish in time and your sentence ends. Miss the deadline and you get a <h>fine</h> and become <h>Wanted</h> again.\n• You can’t switch roles. You can only use food, drinks, your phone, your fists and the tools you need for the job. Hitting someone extends your sentence. Keep fighting and your service is canceled. You get a fine and become Wanted again.",
+    [256] = "• At the operating table, use <h>Transfuse Blood</h> to restore blood volume, <h>Treat Trauma</h> for head and torso injuries and <h>Treat Limbs</h> to fully heal arms and legs.\n• <h>Coma</h> from blood loss or a heavy blow usually calls for a Medic or Surgeon at the table. You usually have 60 seconds to <h>save</h> the patient before they respawn.\n• When the patient is discharged, base pay is <h>$70 + 10 XP</h> for a single type of treatment or <h>$100 + 20 XP</h> for two or more types or a fracture repair.",
+    [258] = "• Teach during <h>Learning</h> (14:00–16:00) or a classroom event the Warden adds. Hold E at the middle <h>whiteboard</h> to announce class and give inmates time to arrive.\n• Start early once 2 students are in the room, or wait for the countdown. Stay in the classroom and teach for at least <h>5 minutes</h> before ending the lesson. The bell ends it automatically.\n• Open <h>CLASS PANEL</h> on your card to see raised hands, let a student speak over the speakers, run quizzes with 3 choices or remove a disruptive student.",
+    [259] = "Teaching a Class",
+    [260] = "Roll Call and Curfew",
+    [263] = "• <h>Learning</h> runs from 14:00 to 16:00. When a <h>Teacher</h> announces a lesson, head to the <h>Classroom</h>. The <h>CLASS</h> card shows a countdown and can guide you there.\n• Attendance is mandatory. Arrive within 90 seconds of the scheduled start, even if class begins early, or risk a fine. Attend at least 60% of a class lasting 5 minutes or more to earn <h>$75</h>, <h>150 XP</h> and a credit, up to 3 times an hour. Raise your hand to speak. Each correct quiz answer earns 50 XP. Complete <h>50 classes</h> to earn <h>[ Graduate ]</h>.\n• Level titles include <h>Veteran</h> (100), <h>Old Timer</h> (250), <h>Lifer</h> (400) and <h>Legend of the Block</h> (500). Choose one in <h>Achievements</h> or Settings > Nametag > Displayed Title.",
+    [264] = "• A justified arrest can earn a <h>bounty</h> if the inmate has reached level 5 and played 1 hour on this character. Wanted or approved warrant $200, Hostile $400. Split with the cuffing officer if still present. Daily caps of 6 per officer and 2 per inmate. Wait 2 hours for the same pair.\n• If an inmate is cuffed while <h>surrendering</h>, a sentence issued within 5 minutes is <h>halved</h> unless they’re <h>Hostile</h>. A justified sentence within 10 minutes of <h>breaking free of cuffs</h> adds <h>1 minute</h>.\n• Both adjustments appear on the inmate’s sentence card. It also flags unjustified isolation.",
+    [265] = "Riot Response",
+    [268] = "• If the <h>Warden</h> or a <h>Captain</h> assigns you a <h>post</h>, stay there to earn a bonus every 5 minutes. An unexcused absence of 3 minutes can earn you a <h>demerit</h>. The <h>GUARD POST</h> card shows the time until your bonus or, if you leave, the time to get back.\n• At <h>roll call</h> or <h>the evening count</h>, bring inmates back. Your card lists who’s missing. From <h>00:00</h> to 06:00, inmates must be inside a cell.",
+    [270] = "• Cuffing takes <h>2 seconds</h>. It’s instant if the inmate is stunned, down or has their <h>hands up</h>.\n• An inmate you leave alone may slip out of the cuffs. They can’t while you hold them. If you get an escape warning, select them again to <h>tighten the cuffs</h>. On a compliant inmate with no warrant, cuffs loosen after <h>30 seconds</h>.\n• <h>Hands up</h> means surrender. Cuff the inmate without hitting them. Using force after surrender earns a <h>demerit</h>.\n• A justified isolation can earn a <h>bounty</h> ($200 for Wanted or an approved warrant, $400 for Hostile). If the officer who cuffed the inmate is still on duty here, they split it with the booking officer.",
+    [271] = "If an inmate is <h>neither Wanted nor Hostile</h> and has no approved warrant, putting them in isolation is unjustified. You get an <h>immediate demerit</h> in your name.\n\nThe tablet remembers.",
+    [274] = "Requires <h>Level 10</h> · Salary of <h>$4</h> every 5 min.\n\nEarn <h>Kitchen Legacy</h> when other players finish the meals you prepare.",
+    [275] = "• Inmates and staff can get sick. Look for coughing fits, shivering, stomach cramps, sore eyes or a headache. Your screen marks sick patients waiting in the Infirmary.\n• When a patient asks for help in <h>Health</h>, your pager shows <h>SICK CALL</h>. Choose <h>On my way</h> to go to them. If you’re in the Infirmary, choose <h>Office</h> to invite them to the <h>doctor’s office</h>. The doors open for them.\n• Point your <h>Thermometer</h> at the patient. The display shows their temperature. Their pulse and diagnosis go in their chart. Open the <h>Clipboard</h> and choose the <h>Medical</h> tab. In the game, select <h>Paracetamol</h> for flu, <h>Rehydration Salts</h> for food poisoning, <h>Eye Drops</h> for conjunctivitis, <h>Antibiotics</h> for a wound infection or Vitamins for a deficiency. Other choices have no effect.\n• Use the <h>Clipboard</h> for all care except the exam and the <h>Bandage</h> tool. At the <h>operating table</h>, the <h>Medical</h> tab also covers dressings, transfusions, trauma, limbs and fractures. Moving the patient onto the table puts away the <h>Stretcher</h> and opens their chart. Select <h>Operate</h> to reopen it.\n• Treating an illness earns <h>$20 + 25 XP</h> once per patient every 15 minutes.\n• Very rarely, a seriously ill patient clutches their chest and collapses in cardiac arrest. Stand next to them and hold <h>Perform CPR</h> for 5 seconds before the 75-second timer runs out to earn <h>$40 + 40 XP</h>.",
+    [276] = "Levels <h>5–24</h> · Up to <h>3</h> Cadets per server. Every 5 min you earn <h>$4</h> in salary and $35 for active duty. Duty pay and XP can double when guards are in short supply.\n\nHelp make a justified arrest to earn a share of the <h>bounty</h>.\n\nAt level 25 you can become a <h>Guard</h>.",
+    [277] = "Reach <h>Level 30</h> or do <h>10 push-ups</h> in the gym to unlock <h>Fists</h> and punch other players.",
+    [278] = "• <h>Search</h> inmates with suspicious behavior. You can <h>cuff</h> anyone with Suspect status or higher and <h>escort</h> them to a Sergeant or a higher-ranking officer.\n• Cadets <h>can’t order isolation</h>. A Guard can take over if the inmate is <h>Wanted</h> or <h>Hostile</h> or if there’s an approved warrant for their arrest.\n• Check the <h>status</h> above the inmate’s head before acting.",
+    [279] = "• When medical staff are available, inmates who respawn instead of waiting for treatment may be charged up to <h>$100</h>.\n• While medical staff are on duty, fractures won’t heal on their own. Take the patient to the <h>operating table</h>. If no Surgeon is available, a Nurse or Medic can treat the fracture.\n• Earn $35 and 15 XP every 5 min of active on-call duty. If patients are waiting and you help no one, you can lose <h>on-call pay</h> for 15 minutes.",
+    [280] = "Teach <h>classes</h> for the inmates. The game tracks attendance. How you teach is up to you. Explain a topic, write on the board or run a quiz.\n\nYou have a <h>Radio</h>, a <h>Book</h> and a classroom <h>whiteboard</h>. Stand at the <h>microphone</h> on the lectern so the whole class can hear you.",
+    [281] = "Wash your dirty clothes in any <h>washing machine</h> in the <h>Basement</h> below the cells.",
+    [282] = "Requires <h>Level 25</h> · Salary of <h>$4</h> every 5 min. Most of your income comes from teaching.",
+    [285] = "Requires <h>Level 105</h> · Every 5 min you earn <h>$6</h> in salary and $35 for active duty. You also earn <h>25 XP</h> per minute. Duty pay and XP can double when guards are in short supply.\n\nAt level 160 you can become the <h>Warden</h>.",
+    [286] = "During roll call, your <h>Bodyguards</h> must stay in the assembly area or within <h>25 studs</h> of you for at least 60% of the time you’re in the cell block. Otherwise, they risk <h>dismissal</h> or a demerit.\n\nThey’re here to protect you. Keep them close.",
+    [288] = "You’re a <h>guard in training</h>. Stay close to the Guards, learn from them and help keep order.\n\nYour kit includes a <h>Radio</h>, <h>Handcuffs</h>, Zip Ties and a flashlight. You don’t carry a baton or a taser. Start by talking.",
+    [290] = "Collect <h>trash bags</h> around the prison and put them in the open <h>dumpster</h> in the <h>Basement</h> below the cells.",
+    [293] = "You’re the first to help injured players. Stop the bleeding, stabilize the patient and move anyone seriously hurt onto a <h>stretcher</h>.\n\nYour kit includes a <h>Radio</h>, <h>Bandage</h>, <h>Stretcher</h>, <h>Clipboard</h> and <h>Thermometer</h>.",
+    [294] = "Open your <h>Backpack</h> or <h>Emotes</h> from the top left.\nIn the middle, the <h>clock</h> shows the in-game time. The current event appears beside it.",
+    [296] = "Every member of the medical team takes the same oath.\n\n<h>Put your patients first</h>.",
+    [297] = "Prison life can wear people down. You’re here to listen. Sit down and talk with anyone who needs it, from inmates to officers. You lead the conversation and can add notes to the patient’s <h>file</h>.\n\nYou have a <h>Radio</h> and a <h>Clipboard</h>.",
+    [298] = "• Teach for at least 5 minutes. With 2 or more students attending at least 60% of the class, you earn <h>$20</h> and <h>20 XP</h> per qualifying student, up to 10 students.\n• Each qualifying student earns <h>$75</h>, <h>150 XP</h> and a credit for up to 3 classes per hour. Every correct quiz answer earns 50 XP. After <h>50 classes</h>, students earn the <h>[ Graduate ]</h> title.\n• Wait 3 minutes between classes.",
+    [299] = "Top Bar Icons",
+    [300] = "At the bottom, the <h>microphone</h> icon shows how far your voice carries. Four icons show your <h>health</h>, <h>food</h>, <h>water</h> and <h>stamina</h>. Your <h>level</h> and <h>money</h> appear alongside them.\nRunning and jumping use <h>stamina</h>. When it runs out, walk until you catch your breath. Illness, hunger, thirst, injuries and cold reduce your maximum stamina.",
+    [301] = "Expand the <h>menu</h> on the left and choose a button to open its window.",
+    [302] = "• Use a <h>Bandage</h> within 8 studs to stop bleeding and restore health and blood. On mobile, use the <h>self-care button</h> to treat yourself.\n• The <h>Stretcher</h> picks up the nearest downed patient and guides you to the <h>operating table</h>.\n• At the table, choose <h>Apply Bandages</h> to stop bleeding across the body.\n• If no one of the required rank is available, you can <h>fill in for a higher-ranking medic</h> at the table.",
+    [303] = "• <h>Pepper Spray</h> has 3 charges and a 6 s effect in the game. Like the taser, it’s off limits against inmates who are compliant or have surrendered.\n• When a <h>riot</h> breaks out, the Warden or officer in charge can call in the <h>CERT</h> from the tablet’s DUTY tab. If no one is in command, Control calls the team after 30 s once it’s available.\n• <h>All eligible</h> Guards, Sergeants and Captains except the commander are called. A CERT patch marks <h>qualified officers</h>. To be ready, you also need 30 min on duty without a demerit and no suspension of your equipment privileges.\n• The <h>equipment cage</h> in the guard locker room is open even outside riots. The kit includes a helmet, <h>riot shield</h> and <h>tear gas</h>. You can’t run in the suit. A superior can remove you from riot duty.",
+    [305] = "Guide",
+    [306] = "Welcome to <h>PRISON RP</h>! This quick guide explains what’s on your screen, what your role involves and how to get started.\nTake a minute to look around, then jump in!",
+    [307] = "• In PRISON RP, a nearby cough can spread the flu. Canteen food can cause food poisoning, a dirty puddle can leave you with red eyes and an untreated wound can get infected. Hunger, thirst and cold make you more vulnerable.\n• Watch for coughing, fever, chills, stomach cramps, sore eyes or confusion. Illness lowers your <h>stamina</h> and slows you down.\n• Press <h>T</h> by default or tap the health icon to open <h>Health</h>. Check your symptoms, pulse and temperature. After an exam, you’ll also see the diagnosis and severity.\n• Sick or injured? Choose <h>ASK FOR A MEDIC</h> in <h>Health</h> to alert the medical team. A medic can come to you or invite you to the <h>doctor’s office</h> in the Infirmary, next to the psychologist. Follow the marker. The doors will open for you.\n• Most illnesses pass on their own. <h>Rest in bed</h> to help prevent them from getting worse and recover faster. The right treatment is free and usually gives you longer protection.",
+    [309] = "• Some fines depend on your cash and bank balance. They’re capped at <h>$500</h>. If you have little money, these fines won’t exceed <h>10%</h> of your funds.\n• The Warden can <h>summon</h> you to the office. The door opens for you and you have 2 minutes to arrive. Ignore the summons while the Warden waits there and you risk a <h>fine</h> and <h>Suspect</h> status.\n• In a coma? If medical staff are available, wait for help. Respawning early can cost up to <h>$100</h>. If you leave the game, you may still have to wait out the remaining time in the Infirmary and pay the bill when you return.",
+    [310] = "Requires <h>Level 90</h> · Salary of <h>$5</h> every 5 min.\n\nEarn the <h>Hippocratic Oath</h> distinction for treating patients.\n\nSurgeon is the highest medical rank.",
+    [311] = "Fines and the Warden’s Summons",
+    [313] = "• It takes an officer <h>2 seconds</h> to cuff you, or no time at all if you're stunned or down.\n• If no one's holding you and you didn't surrender, press the button shown (<h>R</h> by default) when the needle is in the green zone. The higher your alert level, the harder it is to get free. Cuffs usually loosen after <h>2 min</h>, even if you're being held. If you break free and get a justified sentence within 10 minutes, you serve <h>1 extra min</h>.\n• <h>Hands up</h> (<h>L</h> by default) lets officers cuff you instantly. You serve <h>half your sentence</h> if sentenced within 5 minutes of being cuffed, unless you're <h>Hostile</h>. Officers who hit you while your hands are up get a demerit.\n• Quit while cuffed and flagged and you'll spend <h>3 to 6 min</h> in isolation when you return (Suspect 3, Wanted 4, Hostile 6).\n• If someone hits you first, hitting back within <h>15 s</h> counts as <h>self-defense</h>. It won't make you Suspect or Wanted. This doesn't apply to gunfire.",
+    [315] = "Mining Ore",
+    [316] = "Sessions are voluntary. Patients can leave at any time.\n\nYou can't handcuff or search anyone, or enforce prison rules. Your authority comes from what you <h>record</h>, so write down only what you actually heard.",
+    [317] = "An <h>NPC</h> sells <h>weapons</h> to inmates. He often changes hiding places to avoid the guards. Can you find him?",
+    [319] = "Mine <h>ore</h> in the <h>cave</h> outside the prison, then sell it to the <h>Ore Buyer</h> to earn cash.",
+    [323] = "As a <h>Prisoner</h>, follow the daily <h>schedule</h> and the <h>guards'</h> instructions.",
+    [324] = "• You can handcuff inmates with <h>Suspect status or higher</h> to detain them. If you can't decide their sentence, escort them to a Sergeant or above.\n• You can order <h>isolation</h> for <h>Wanted</h> or <h>Hostile</h> inmates and those with an approved warrant. A Sergeant or above decides in other cases.\n• Patrol <h>restricted areas</h>. When you spot an inmate trespassing, they receive Wanted status.\n• Watch <h>CCTV</h> from the guard room or on your tablet. A camera flags misconduct in view while someone is watching.\n• If you witness a crime you can't handle alone, file an <h>APB</h> on your tablet.",
+    [326] = "You can't operate on <h>yourself</h>.\n\nIf a patient recovers on their own, <h>no one</h> gets credit. Get there before that happens.",
+    [327] = "Hitting, stunning, handcuffing or searching a <h>compliant</h> inmate without cause is misconduct. If a <h>camera</h> or <h>another officer</h> witnesses it, you get a <h>demerit</h>.\n\nAt <h>3</h> demerits, you receive a warning. Your superiors (<h>Captain</h> and <h>Warden</h>) are notified and can <h>suspend</h> your access to enforcement tools. Demerits gradually clear as you serve without further violations.",
+    [328] = "• Open the <h>STAFF tab</h> on your tablet to review a subordinate's demerits and history, <h>suspend</h> access to enforcement tools, <h>clear</h> demerits and keep the record, or <h>request dismissal</h> if the warden is online.\n• Approve or deny <h>APBs</h>. Your approval authorizes a warrant.\n• Only the warden can <h>summon</h> officers or inmates.\n• The only exceptions to the ban on gunfire are <h>Hostile inmates</h> and inmates with an approved warrant. An unjustified shot witnessed by an officer or recorded by a camera earns a <h>demerit</h>.",
+    [329] = "Keep order <h>fairly</h>. Patrol the prison and respond to incidents. You can place <h>Wanted</h> or <h>Hostile</h> inmates in isolation, as well as anyone with an approved warrant. Escort other detainees to a superior.\n\nYour kit: <h>Radio</h>, <h>Baton</h>, <h>Taser</h>, <h>Pepper Spray</h>, <h>Handcuffs</h>, Zip Ties, and a flashlight.",
+    [331] = "• <h>Mend Bone</h> normally takes 30 seconds on the operating table. It's the longest procedure. Another member of the medical team can step in if <h>no Surgeon is available</h>.\n• You can also handle all the procedures available to lower ranks, even if you're the only one on duty.\n• Treat a fracture or perform at least 2 different types of procedure on the same patient to earn the <h>highest medical rate</h>.",
+    [332] = "During <h>roll call</h>, stay in the assembly area or within <h>25 studs</h> of the Warden. You get a warning after 10 seconds away.\n\nStay in position for at least 60% of the time the Warden is in the cell block or risk <h>dismissal</h> or a demerit.",
+    [333] = "You keep the prison clean. Collect trash and mop up spills to get <h>paid for each task</h>. It's a quick way to earn cash early in the game.\n\nYour kit includes a <h>Radio</h>, a <h>Mop</h> and a flashlight.",
+    [335] = "• Mop up <h>puddles</h> of water or coffee for <h>$8 + 10 XP</h> each. Up to 10 appear at a time and more can form when it rains.\n• Take <h>trash bags</h> to the <h>Recycling Room</h> in the basement for <h>$8 + 10 XP</h> per bag.",
+    [336] = "Protect the <h>Warden</h>, follow their orders and stay by their side.\n\nYour kit includes a <h>Radio</h>, <h>Pistol</h>, <h>Baton</h>, <h>Taser</h>, <h>Handcuffs</h>, a flashlight and a read-only <h>Tablet</h>.\n\nAs with guards, hitting an inmate below <h>Wanted</h> status without cause can earn you a <h>demerit</h>. You can't handcuff Guards, Sergeants or Captains.",
+    [339] = "Unlock this uniform at <h>level 5</h>. Base pay is <h>$4</h> every 5 minutes.\n\nDistinction: <h>Master of the Halls</h>.",
+    [340] = "• On your tablet, open <h>DUTY</h> and choose <h>START ROLL CALL</h>. Inmates have 75–150 seconds to reach the <h>pads</h>. The list marks them present as they arrive.\n• Once the list closes, search them and give your <h>briefing</h>. After at least 75 more seconds, select <h>DISMISS THE INMATES</h>. Missing roll call or leaving early can mean a <h>fine</h> and <h>Suspect</h> status.\n• Stay in the <h>cell block</h> for at least half the roll call. Otherwise, nobody is fined and you don't get paid.\n• You can call roll up to <h>3</h> times per hour. Only <h>2</h> can pay, each with at least 3 inmates present.\n• To start one automatically, schedule an event called “Roll Call” or “Search”.",
+    [341] = "• If a <h>riot</h> breaks out, your radio and tablet show where it is.\n• On your tablet, open <h>DUTY</h> and choose <h>DEPLOY THE CERT</h>. All eligible <h>Guards, Sergeants and Captains</h> on duty are called up except the commander. They can change into uniform in the guard locker room, even outside a riot.\n• The CERT stands down on your order (<h>STAND DOWN THE CERT</h>), 1 minute after the riot is contained or after 20 minutes on duty. The next deployment usually has to wait 5 minutes.\n• If the Warden is off duty, a Captain takes command, then a Sergeant if no Captain is available. If no one is in command, Control sends the CERT automatically.",
+    [342] = "Treating <h>yourself</h> doesn't count toward your progress.\n\nYou earn credit by <h>treating patients</h>.",
+    [343] = "Requires <h>level 45</h>. Base pay is <h>$4</h> every 5 minutes.\n\nDistinction: <h>Hippocratic Oath</h>.\n\nNext role: <h>Surgeon</h> at level 90.",
+    [344] = "Handcuffing or searching a <h>compliant</h> inmate without cause is misconduct. If a <h>camera</h> or <h>another officer</h> witnesses it, you get a <h>demerit</h>. Unjustified cuffs loosen after <h>30 seconds</h>.\n\nNew players are learning too. Be the officer you would have liked to meet on your first day.",
+    [345] = "You run the prison. You manage the schedule, roll calls, the evening count and summons. Officers and bodyguards report to you.\n\nYour kit includes a <h>Radio</h>, <h>Tablet</h>, <h>Pistol</h>, <h>Taser</h>, <h>Pepper Spray</h>, <h>Handcuffs</h>, a flashlight and a megaphone. Use the <h>Warden Menu</h> for the schedule and announcements.",
+    [346] = "You can provide all the care a Nurse can, plus <h>blood transfusions</h> and <h>trauma care</h> on the operating table.\n\nYour kit includes a <h>Radio</h>, <h>Bandage</h>, <h>Stretcher</h>, <h>Clipboard</h> and <h>Thermometer</h>.",
+    [348] = "• Open the <h>DUTY tab</h> to assign Cadets, Guards and Sergeants to <h>posts</h>. While a Captain or Warden is on the server, 3 consecutive minutes of unexcused absence from a post can earn a demerit.\n• When there's no Warden, <h>you</h> can use the tablet to start <h>roll call</h> and <h>the evening count</h> (21:00–21:45). For penalties to apply, spend at least half of each count in the cell block.\n• DUTY shows the top 5 in your server’s language group each week. The top 3 eligible officers earn cash. First place also earns a title.",
+    [349] = "• Use the <h>Clipboard</h> within 10 studs of a player to open their <h>patient file</h>. It shows their role, gang, time played on this character, status, disciplinary record and health.\n• Review recent entries such as isolation, warrants and warnings before you talk. Refer to them during the session.\n• <h>Write an observation</h> at the end of the session. It's saved in the file and the Warden can read it on the tablet.",
+    [351] = "If an inmate's hunger or thirst bar reaches zero, their stomach starts to empty. Once it's empty, they can <h>pass out</h> at any time until both bars are above zero.\n\n<h>Keep food and drinks coming.</h>",
+    [352] = "Evening Count and Summons",
+    [353] = "Requires <h>level 35</h>. Base pay is <h>$4</h> every 5 minutes. A written observation pays <h>$40 + 10 XP</h>, at most once per patient every 15 minutes.\n\nYou earn <h>$75 + 30 XP</h> for a completed appointment. Only 2 sessions per patient per UTC day pay the psychologist, across all psychologists. The patient gets 15 XP unless the session is part of a sentence.\n\nPaid evaluations and sessions count toward <h>Clear Conscience</h>.",
+    [355] = "• <h>Isolation counts as an arrest</h> if the inmate is <h>Wanted or Hostile</h>. It ends their streak of time spent evading arrest. Your service record credits the same inmate at most once every 10 minutes.\n• Base terms are <h>1 min</h> for misconduct, <h>2</h> for entering a restricted area, <h>3</h> for assault and <h>5</h> for a firearm offense. Minimums before adjustments are <h>3 minutes for Hostile</h> and <h>5</h> for a firearm-related alert.\n• Support your guards. As a <h>witness</h>, confirm what you actually saw.",
+    [356] = "You're the senior member of the medical team. You <h>treat fractures</h>, including those of the skull and torso. Another member of the medical team may step in if no Surgeon is available.\n\nYour kit includes a <h>Radio</h>, <h>Bandage</h>, <h>Stretcher</h>, <h>Clipboard</h> and <h>Thermometer</h>.",
+    [358] = "You run the shift. Lead the other officers and review their conduct. In the regular guard ranks below the Warden, only Captains carry a <h>sidearm</h>.\n\nYour kit: <h>Radio</h>, <h>Baton</h>, <h>Taser</h>, <h>Pepper Spray</h>, <h>Handcuffs</h>, <h>Pistol</h>, Zip Ties, and a flashlight.",
+    [359] = "Break-in at the armory. All units respond.",
+    [361] = "Text chat is disabled on your account. Use QUICK MESSAGES.",
+    [363] = "Armory secured. Resume normal duties.",
+    [364] = "Armory robbed. Search the suspects.",
+    [369] = "Your call was reported as false.",
+    [371] = "My counseling office is open.",
+    [372] = "Lockdown. All inmates, return to your cells.",
+    [373] = "Taking a patient to the infirmary.",
+    [374] = "Requesting medical assistance.",
+    [376] = "Riot in progress. All units respond.",
+    [377] = "CERT deployed. Report to the riot gear cage.",
+    [382] = "The meal is ready.",
+    [385] = "Requesting security assistance.",
+    [388] = "No security officers are on duty.",
+    [389] = "Emergency over. Help has arrived.",
+    [395] = "Emergency button pressed. Respond now.",
+    [398] = "Emergency alert canceled.",
+    [401] = "Riot contained. Resume normal duties.",
+    [404] = "No medical staff are on duty.",
+    [405] = "No Warden is on duty.",
+    [406] = "Locating the Warden…",
+    [408] = "Your pager shows the Warden's location.",
+    [413] = "No point for this knockout. The war starts after the 30-minute sign-up period.",
+    [414] = "Only knockouts between registered fighters in the Gang War arena count. Each opponent is worth one point at most every 5 minutes.",
+    [415] = "These gangs have a player in common, so you can’t do that.",
+    [416] = "%s and %s are in talks. Your gangs can’t fight each other on this server for 15 minutes.",
+    [417] = "A blood price is only possible if both gangs choose the Blood stance.",
+    [418] = "Someone from your ally %s knocked out one of your members. For the next 24 hours, you can end the alliance immediately in Diplomacy → Allies.",
+    [419] = "You haven’t been in the gang long enough to take over. Days left: %s.",
+    [420] = "With the ten percent fee, this contract exceeds your daily gang bank limit. You have $%s left today. Your Boss sets the limit.",
+    [421] = "Introduce yourself and say why you want to join (optional). The gang leaders will see this with your application.",
+    [424] = "%s has 2 minutes to answer your invitation to a sit-down.",
+    [425] = "No point for this knockout. Only fights in the prison outside the arenas count in this war.",
+    [426] = "Your gang’s Peaceful stance prevents it from declaring war or being challenged. The Boss can change it under Diplomacy → Stance.",
+    [427] = "War proposal withdrawn.",
+    [428] = "The Boss sentenced %s to death in RP. Motive: %s. The sentence lasts 24 hours. It requires a sworn member with 3 days in the gang and 30 min of play on their character.",
+    [429] = "That gang is allied with the target gang.",
+    [430] = "Your gang needs at least %s members to choose the Blood stance.",
+    [431] = "An execution requires the blood oath and at least 3 days in the gang.",
+    [432] = "Your gang accepted a contract for the RP death of %s (gang: %s). Time limit: 48 hours.",
+    [433] = "Up to two allies. Their Boss and Underboss will receive your proposal.",
+    [434] = "The sit-down between %s and %s has ended.",
+    [435] = "Contract: %s / %s different opponents knocked out. Target gang: %s.",
+    [436] = "The Boss chooses the gang’s public stance. Peaceful (default) rules out wars, contracts and RP death. Open allows negotiated wars and contracts with Open or Blood gangs. Blood also allows RP death for members who took the oath. Moving up takes effect immediately. To move down, end all wars, contracts and sentences. At least one day must have passed since the last increase and since the last war or contract ended.",
+    [437] = "A contract can only target a gang in the Open or Blood stance.",
+    [438] = "Select the motive for this RP death from the list.",
+    [439] = "Blood: only members who personally took the oath risk RP death in wars or contracts. The Boss and Underboss are always exempt.",
+    [440] = "You haven’t taken the blood oath. Your character is safe from RP death.",
+    [441] = "The execution was reported. Your status is now Hostile.",
+    [443] = "You took the blood oath on %s.",
+    [444] = "Only the Boss and Underboss can do this.",
+    [445] = "%s has too many pending war proposals.",
+    [446] = "Gang leaders can hold a sit-down on the same server. For 15 minutes, members of the two gangs can’t hurt each other there. If a leader breaks the truce, it’s recorded in both gangs’ histories.",
+    [447] = "%s is Peaceful. You can’t declare war on them.",
+    [449] = "Your gang has reached the limit of 2 wars started in 7 days.",
+    [450] = "You proposed an alliance to %s. They have 3 days to respond.",
+    [451] = "%s declined the war proposal.",
+    [453] = "You’re the new Boss. The former Boss is still in the gang.",
+    [454] = "Target unavailable. This character may be the Boss or Underboss, under protection or no longer on the roster.",
+    [457] = "The gang pardoned %s.",
+    [458] = "There’s not enough money in your gang bank for the stake.",
+    [459] = "This war uses the old rules. All members can fight without signing up.",
+    [460] = "Your gang is already waiting for replies to 3 war proposals.",
+    [461] = "Your gang is now Peaceful. Play in peace, with no wars, contracts or RP deaths.",
+    [462] = "Your Boss must choose the Blood stance first.",
+    [464] = "The Boss needs to choose the gang’s language group first. The prompt appears when they open the gang menu.",
+    [465] = "This knockout doesn’t count toward the contract. The infirmary is a safe zone.",
+    [467] = "You can have up to two allies. Allies never score points against each other. In the Open or Blood stance, you can join an ally’s war. Ending an alliance takes 24 hours. If an ally knocks out one of your members, you have 24 hours to end it immediately. Once the alliance ends, the same gangs must wait 7 days to ally again.",
+    [468] = "A character in your gang was executed in RP: %s.",
+    [470] = "The war against %s ended in a draw. Both gangs get their stakes back.",
+    [471] = "You took the blood oath. A sentence, a contract or the blood price of a lost war can now cost your character their life. The oath ends if you leave the gang or your gang leaves the Blood stance. If you’re in the draw when war starts, leaving won’t remove you.",
+    [472] = "%s joined the war alongside %s.",
+    [473] = "Your character died in RP. Motive: %s. Choose a name for your new inmate. You can’t rejoin your former gang for 7 days.",
+    [474] = "Your gangs are at war, or one has a contract against the other.",
+    [475] = "Contract fulfilled. Your gang received $%s in its war chest.",
+    [476] = "Your gang already has 3 active sentences.",
+    [477] = "Your gang is already at war.",
+    [478] = "Your Boss has been away for %s days. You can take over.",
+    [479] = "Your gang took a contract to knock out %s different members of %s within 48 hours.",
+    [480] = "The Boss and Underboss are protected from RP death.",
+    [481] = "A blood price is only possible if both gangs choose the Blood stance.",
+    [482] = "Contract posted for the RP death of %s (gang: %s). Reward: $%s. Open for 24 hours.",
+    [483] = "%s is Peaceful. You can’t target this gang with a contract.",
+    [484] = "No point for this knockout. This inmate belongs to an allied gang.",
+    [485] = "Bosses negotiate the stake, duration (6, 24 or 48 hours) and fighters per side. Two Blood gangs can add a blood price. Accept, decline or counter in up to 4 rounds. Sign up in the 30 minutes before the war starts. With a blood price, sign-ups then close. Each side starts with at least 3 fighters. For a blood price of 1, 2 or 3, only eligible members of the gang itself count, with minimums of 3, 4 or 6 respectively. If only the side that accepted is short, it forfeits. Any other shortage cancels the war. Only registered fighters score against each other in prison, outside the infirmary and arenas. Each opponent counts once every 5 minutes. The winner takes both stakes. Peace returns both stakes. Surrender means defeat, but the blood price only applies after the start. Wait 3 days for a rematch.",
+    [486] = "%s already has 10 pending offers. Hire another gang or list your contract on the market.",
+    [487] = "You can’t target an ally with a contract.",
+    [488] = "Your gangs are in talks. You can’t fight each other until the truce ends.",
+    [489] = "War proposal sent to %s. Their Boss has 24 hours to respond.",
+    [490] = "You can’t target this character.",
+    [491] = "The target gang has fewer members than the number of knockouts requested.",
+    [493] = "Open: negotiate wars and contracts with Open or Blood gangs. Your members are safe from RP death.",
+    [494] = "A new identity is protected from RP death for 7 days. This inmate is still protected.",
+    [495] = "It’s too soon to lower your gang’s stance. Days left: %s.",
+    [496] = "The Boss or Underboss of %s must be on this server.",
+    [497] = "Wait 30 minutes from the end of your last sit-down before meeting this gang again.",
+    [499] = "Your gang has already issued 6 sentences in the last 7 days.",
+    [501] = "You’ve already signed up for this war.",
+    [502] = "Your gang can switch to a less aggressive stance from %s.",
+    [503] = "%s was short of eligible fighters. Since your Boss accepted the war and set the start time, the war is canceled and both stakes are returned.",
+    [504] = "Peaceful gangs can’t go to war. Your Boss can change this under Diplomacy → Stance.",
+    [505] = "Sentences left under the 7-day limit: %s.",
+    [506] = "Peaceful gangs can’t go to war. The opposing Boss will receive your proposal and its terms.",
+    [507] = "No point for this knockout. Your side already scored against this fighter less than 5 minutes ago.",
+    [508] = "An alliance proposal between your gangs is already pending.",
+    [509] = "This member hasn’t taken the blood oath. Their character is safe from RP death.",
+    [510] = "Execution complete. The inmate left the game during the execution, so the character’s death will take effect when the player returns.",
+    [511] = "This player has already been counted toward the contract.",
+    [512] = "%s ended the alliance because one of your members knocked out one of theirs.",
+    [513] = "You’re already waiting for %s to respond to a war proposal.",
+    [514] = "You can ally again 7 days after your last alliance ended.",
+    [516] = "Your contract is being prepared. It will appear shortly.",
+    [517] = "%s accepted your contract against %s.",
+    [519] = "Schedule the event at least 1 minute and at most 7 days from now.",
+    [520] = "Your gang is Peaceful. To use contracts, the Boss must choose Open or Blood under Diplomacy → Stance.",
+    [521] = "You need the gang rank of Captain or higher to do this.",
+    [522] = "Your contract ended. Progress: %s / %s. Your gang bank was refunded $%s.",
+    [523] = "You can’t lower your stance during a war, an active contract or a sentence.",
+    [524] = "The gang that first proposed this war has already started 2 wars in the last 7 days.",
+    [525] = "%s is calling the gang together on this server.",
+    [527] = "Final round. Accept or decline the terms.",
+    [528] = "Use 3–80 characters for your reason. Only “Other” requires one. The gang sees it, except for the sentenced member.",
+    [529] = "No recent betrayal. To end this alliance, give 24 hours’ notice.",
+    [530] = "Your gang has already posted a contract.",
+    [531] = "%s is calling the gang together. Location: %s · This server.",
+    [532] = "Counteroffer sent to %s.",
+    [533] = "Your last character died while in this gang. Your new inmate must wait to rejoin. Days left: %s.",
+    [534] = "Your gang won the war against %s. Your war chest gained $%s.",
+    [535] = "%s made a counteroffer. The Boss can respond under War → Our war in the gang menu.",
+    [538] = "The invitation to the sit-down expired.",
+    [539] = "To take over, you must hold the highest active rank below the Boss and be at least a Lieutenant.",
+    [540] = "%s didn’t have enough eligible fighters. Your gang wins by forfeit.",
+    [541] = "Word is out. Someone paid for the RP death of one of your members, %s.",
+    [542] = "War proposal declined.",
+    [543] = "Only members can read the gang board. Posts are filtered. You can report them to moderators. The same rules apply here as in chat.",
+    [544] = "You can fight %s again 3 days after your last war ended.",
+    [545] = "Word is out. Someone paid to have %s different members of your gang knocked out.",
+    [546] = "The war couldn’t start. The bank balance, roster or terms changed. Both stakes were returned.",
+    [547] = "Your gang can sentence your character. After 10 hours of play on this character, once protection ends, they can also be named in a contract or drawn to pay the blood price if they enlist and your gang loses.",
+    [548] = "A character in your gang was executed in RP: %s. Motive: %s.",
+    [549] = "%s starts in %s min.",
+    [550] = "%s proposed a war. The Boss can respond under War → Our war in the gang menu.",
+    [551] = "This war began under the old rules. Every knockout between the two gangs counts until the war ends.",
+    [552] = "You made peace with %s. The war ends in a draw and both stakes are returned.",
+    [553] = "Your gang is now in the Blood stance. Only members who take the oath themselves risk RP death in wars or contracts. Find the oath in the gang menu under Diplomacy → Stance.",
+    [555] = "Your gang bank needs $%s in total, including the 10%% fee.",
+    [556] = "%s declined your alliance proposal.",
+    [557] = "%s broke the truce with %s during talks!",
+    [558] = "%s is already at war.",
+    [559] = "%s is calling the gang together on %s. Select JOIN in the gang menu.",
+    [560] = "Applications are open. Your gang appears in the directory once it has a language group.",
+    [561] = "No point for this knockout. Only fights inside the Gang War arena count in this war.",
+    [564] = "Neither gang had enough eligible fighters. The war is canceled and both stakes are returned.",
+    [565] = "Your gang is now Open. You can negotiate wars and contracts with Open or Blood gangs. Your members are safe from RP death.",
+    [567] = "Recruiting: eligible players can apply and add an optional message. Your pitch appears in your gang’s language group. Closed: applications stop, but you can still invite players.",
+    [568] = "Play for at least 30 minutes on this character first.",
+    [569] = "%s is calling the gang together. Location: %s · Server: %s. Select JOIN in the gang menu.",
+    [570] = "Word is out. Someone paid for the RP death of one of your members, %s. Motive: %s.",
+    [571] = "Hire one gang to knock out members of another. All three gangs must be Open or Blood. Posting takes the price plus a nonrefundable 10% fee from your gang bank. Once hired, the gang has 48 hours. Both players must be inmates in the prison, outside the infirmary and arenas. The attacker needs 30 minutes on their character and the target needs 3 hours on theirs. Each target account counts once. The hired gang earns money in its war chest for each valid knockout. The rest of the price goes back to your gang bank. The target gang hears about the contract. Your identity stays secret.",
+    [573] = "%s wants a sit-down. Open the gang menu and respond within 2 minutes under Diplomacy → Allies.",
+    [574] = "Another gang offered your gang a contract. Respond under War → Contracts in the gang menu.",
+    [575] = "See each gang’s stance, member count and reputation. Open its profile to read its history.",
+    [578] = "You’re signed up. Only fights between registered fighters count.",
+    [579] = "War against %s! Sign up in the next %s min under War → Our war in the gang menu. Only registered fighters count.",
+    [580] = "Event canceled: %s.",
+    [581] = "That didn’t work. Try again shortly.",
+    [583] = "Contract canceled. Your gang bank was refunded $%s. The fee is nonrefundable.",
+    [584] = "You signed up for a war with a blood price. If your gang loses, your character could be randomly chosen to die in RP. Leaving the gang after the war starts won’t remove you from the draw.",
+    [586] = "Murder of a gang member",
+    [587] = "%s offered peace. Your Boss has 1 hour to accept under War → Our war in the gang menu.",
+    [588] = "%s surrendered. Your gang won the war.",
+    [590] = "%s has chosen the Peaceful stance and can’t take contracts.",
+    [591] = "Contract posted. Different members to knock out: %s. Target gang: %s. Reward: $%s. Open for 24 hours.",
+    [592] = "No gangs listed for this language yet. Gangs appear once the Boss picks a language and members play. Enter the exact gang name and select FIND.",
+    [593] = "Your Boss surrendered to %s. You lost the war.",
+    [595] = "%s took over the gang. Days since the last Boss logged in: %s.",
+    [596] = "RP death applies only in Blood mode. You must personally take the oath, spend 3 days in the gang and play 10 hours on this character. The Boss and Underboss are protected. RP death can result from your Boss’s sentence, a contract from another Blood gang or the blood price of a lost war. Sentences and contracts need a motive. A sentence lasts 24 hours. Each gang can issue 6 in 7 days, with up to 3 active at once. You keep your money, items and level, change your name and leave the gang. For 7 days, your new identity is protected and you can't rejoin that gang. To carry out an execution, you need the oath, 3 days in the gang and 30 min on your character. Both players must be inmates. Hold the action for 5 seconds next to the downed character, outside the infirmary and arenas. If reported, your status becomes Hostile. Disconnecting during the action won't save the target.",
+    [597] = "Your Roblox chat settings prevent you from posting text for other players to read.",
+    [598] = "Your gang is already working on a contract.",
+    [599] = "This knockout doesn’t count. You’re not signed up for this war. Check War → Our war in the gang menu.",
+    [601] = "One of the gangs is already in a sit-down.",
+    [602] = "Contract over. Progress: %s / %s. Your gang’s war chest received $%s.",
+    [603] = "Your gang lost the war because it had too few eligible fighters. No blood price is due.",
+    [604] = "The war has begun! Only fights between registered fighters count.",
+    [605] = "Only knockouts between registered fighters in the prison count. The infirmary and arenas are excluded. The same opponent can only give your side one point every 5 minutes. Other inmates are out of the fight.",
+    [607] = "Choose one gang to offer the contract to. If you skip this, the contract appears on the public market.",
+    [608] = "The enemy paid the blood price. Characters lost: %s.",
+    [609] = "Your character has died. Choose a name for your new inmate. You can’t rejoin your former gang for 7 days.",
+    [610] = "Choose a different name for your new character.",
+    [611] = "Peaceful is the default stance. Your gang stays out of wars and contracts. Your members can play without risking permanent RP death.",
+    [613] = "These gangs accept applications. Gangs that are actively recruiting appear first.",
+    [614] = "This war proposal is no longer valid.",
+    [615] = "Planned events limit: %s.",
+    [616] = "The blood oath is voluntary. You accept that your character can die permanently by your Boss’s sentence, another Blood gang’s contract or the blood price of a lost war. Every RP death has a reason. You keep your money, items and level, but you must change your name, leave the gang and wait 7 days to rejoin. The oath ends if you leave or your gang leaves Blood mode. Leaving after a war starts won’t remove you from its draw.",
+    [618] = "Starting now: %s. Location: %s.",
+    [619] = "Your gang lost the war against %s. Your character died as the blood price. Choose a name for your new inmate. You can’t rejoin your former gang for 7 days.",
+    [620] = "Only the Boss can negotiate war terms. Each member who wants to fight must sign up individually.",
+    [621] = "Every gang involved in an RP death contract must use the Blood stance.",
+    [622] = "This player’s previous character died in your gang. They must wait to rejoin. Days left: %s.",
+    [623] = "You can’t carry out a sentence here. The infirmary is a safe zone.",
+    [624] = "Sign-ups closed when the war began. Wars with a blood price have a fixed roster from the start.",
+    [625] = "This knockout doesn’t count toward the war. The infirmary is a safe zone.",
+    [626] = "The gang was just called to a rally. Wait %s min.",
+    [627] = "Your Boss was active too recently for anyone to take over. Days left: %s.",
+    [628] = "%s scheduled an event: %s. Respond in the gang menu under Board → Events.",
+    [629] = "Call all online members across servers. They’ll see the location and server and can join with one tap.",
+    [631] = "Your gang was short of eligible fighters. Since the opposing Boss accepted the war and set the start time, the war is canceled and both stakes are returned.",
+    [632] = "%s has already challenged your gang to a war. Respond in the gang menu under War → Our war.",
+    [633] = "Each gang stakes $%s from its bank. The winner’s war chest receives $%s. The war begins after a 30-minute sign-up period and lasts %s hours.",
+    [634] = "Wait %s s before posting again.",
+    [635] = "The Boss sentenced %s to death in RP. Motive: %s (“%s”). The sentence lasts 24 hours. It requires a sworn member with 3 days in the gang and 30 min of play on their character.",
+    [636] = "Your gang won’t appear in the lists until the Boss chooses a gang language.",
+    [638] = "Your gang took an RP death contract for %s (gang: %s). Time limit: 48 hours. Motive: %s.",
+    [639] = "Blood price paid. Characters lost: %s.",
+    [641] = "Blood price too high. Allow at most 1 RP death per 3 fighter slots on each side, up to 3 deaths.",
+    [642] = "1 application to join your gang is awaiting a reply.",
+    [643] = "%s proposes an alliance with your gang. Respond in the gang menu under Diplomacy → Allies.",
+    [644] = "This character is still protected from RP death. It takes at least 3 days in the gang and 10 hours of play on that character.",
+    [645] = "Applications are closed. You can still invite players.",
+    [646] = "Blood price if your gang loses: %s. The draw selects eligible sworn fighters on your gang’s roster. Their characters die permanently.",
+    [647] = "Sign up to fight. A knockout scores a point only if both fighters are registered.",
+    [648] = "This knockout doesn’t count. That inmate isn’t registered for your war.",
+    [649] = "Times are local to you. Online members get a reminder in the 10 minutes before the event.",
+    [650] = "The Boss is in the game and stays in charge of the gang.",
+    [651] = "There are no fighter slots left on your side.",
+    [653] = "Applications awaiting a reply: %d.",
+    [654] = "Welcome, %s. Your new life starts now.",
+    [655] = "%s took the blood oath.",
+    [656] = "These war terms are invalid.",
+    [657] = "%s wants to join your gang. Respond in the gang menu under Members → Invites.",
+    [658] = "Only the Boss can change the gang’s stance.",
+    [659] = "This inmate doesn’t count toward the contract. Their character has less than 3 hours of play.",
+    [660] = "The contract against your gang has ended. Members knocked out: %s.",
+    [661] = "Your post limit per 24 hours: %s.",
+    [665] = "  4. CALCULATOR",
+    [667] = "$2,500 cash",
+    [669] = "+1 slot\n<font color=\"#50c350\">[ $1000 ]</font>",
+    [673] = "- Permanent ×2 XP\n- VIP effects and tag",
+    [674] = "- ×2 XP and ×2 cash from ore and fish sales\n- VIP effects and tag",
+    [675] = "0 / 0 members",
+    [676] = "0 <font size=\"18\" transparency=\"0.5\">/ ∞</font>",
+    [684] = "0/8 unlocked (0%)",
+    [685] = "04:12 until this class counts",
+    [687] = "1 RP death",
+    [690] = "Each eligible kill against a rival gang in the Gang War arena earns 1 base point. Select JOIN THE ARENA on the war card.",
+    [691] = "1–9 to open",
+    [692] = "1.0× Luck\n150 kg",
+    [693] = "1,500 XP for everyone on the server + You get ×2 XP for 1 hr + Special title and name effect",
+    [694] = "10 minutes",
+    [696] = "10 per side",
+    [699] = "100 XP for everyone on the server",
+    [700] = "11 Christmas accessories • Through Jan 3",
+    [702] = "15 minutes",
+    [703] = "1–6 or OK",
+    [704] = "2 gun kits",
+    [705] = "2 iron ingots",
+    [706] = "2 laps",
+    [707] = "2 RP deaths",
+    [709] = "20 skins • 5 rarities • Through Jan 3",
+    [710] = "20 per side",
+    [711] = "500 XP for everyone on the server + You get ×2 XP for 30 min",
+    [712] = "21 skins • 5 rarities",
+    [713] = "24 gifts in 34 days. You can miss 10 days and still open them all.",
+    [717] = "×2 XP boost",
+    [718] = "3 themes included",
+    [719] = "3 votes · 3:15 left · You can still change your vote.",
+    [720] = "3 RP deaths",
+    [723] = "3,000 Robux",
+    [724] = "30 min",
+    [725] = "4 items",
+    [727] = "4 variants  ·  1 owned",
+    [728] = "4,000 XP for everyone on the server + You get ×2 XP for 4 hr + Special title and name effect",
+    [730] = "45 pts · 3rd in Sep, Oct and Nov",
+    [733] = "5 per side",
+    [736] = "51 standard • 9 Halloween exclusives",
+    [740] = "60 racers",
+    [741] = "8-ball pool guide",
+    [742] = "8-ball pool",
+    [745] = "<b>GENERAL BEHAVIOR</b>\n1. Do not insult, provoke or disrespect other players.\n2. Discriminatory remarks, including racism, homophobia and antisemitism, are forbidden and may result in a permanent ban. Targeted hate and real-world threats result in a permanent ban.\n3. All 18+ content, including roleplayed flirting and sexual comments or sounds, is strictly forbidden and may result in a permanent ban.\n4. Harassing another player carries a severe penalty.\n\n<b>ROLEPLAY</b>\n5. No Fear RP, No Pain RP, metagaming and powergaming are forbidden.\n6. You need a valid RP reason to kill, shoot, arrest, handcuff, punch or tase someone.\n7. Revenge killing is forbidden. Do not come back for revenge after your character wakes from a coma.\n8. You can be penalized for refusing an RP scene or disconnecting to avoid one (combat logging).\n9. Do not deliberately provoke officers (cop baiting) or abuse unrealistic movement such as bunny hopping.\n10. Respect the chain of command and follow orders from higher ranks.\n\n<b>STAFF</b>\n11. Respect staff, cooperate during staff interventions and never lie to staff members. False reports are penalized.\n12. Stay in the game if a staff member asks you to.\n13. Impersonating staff is strictly forbidden.\n\n<b>AUDIO</b>\n14. Soundboards, painfully loud audio, misuse of voice changers and mic spam are forbidden.\n\n<b>SERIOUS OFFENSES</b>\n15. Using cheats, exploits or software that gives you an advantage results in a permanent ban and blacklisting.\n16. Report glitches or bugs. Do not take advantage of them.\n17. Scams involving Robux or real money, even attempted scams, result in a permanent ban. Scams involving in-game cash are tolerated only below $3,000.\n18. Sharing NSFW content or revealing someone’s private information results in a permanent ban. Revealing private information also gets you blacklisted.\n19. If you use another account to get around a ban, that account is permanently banned and the ban on your main account is doubled, up to 30 days.\n20. Unauthorized advertising and link sharing are forbidden.\n\n<b>OTHER RULES</b>\n21. Change non-RP or deliberately provocative usernames and shocking avatar appearances when staff ask you to.\n22. Abusive AFK farming and deliberately disrupting the game are punishable.\n23. Starting a Warden vote for revenge or to take the role yourself is vote abuse. You lose the right to start Warden votes for 7 days. You can still vote.\n\nPenalties normally escalate from a notice to a warning, then a kick and finally a ban. Serious offenses lead directly to a ban.\nTo report a rule violation, open a ticket in the game or on the community server and include your evidence. Tip — Use Medal to record the last 10 minutes.",
+    [746] = "<font color=\"#73D241\">RIGHT PLACE</font>   <font color=\"#D6A05A\">WRONG PLACE</font>   <font color=\"#FF5050\">NOT IN CODE</font>",
+    [748] = "<font color=\"#F7C64B\"><b>PRIVATE</b></font>  ·  Work pay -50%  ·  Forge closed",
+    [749] = "<font color=\"#FFC850\"><b>DEEP FREEZE</b></font>\n<font transparency=\"0.35\">Keep the fish in the zone for 3 seconds to freeze it.</font>",
+    [750] = "<font color=\"#ffc850\"><b>No duplicate Secret skins.</b></font> When you roll a Secret, you get one you don't own. Once you have them all, you get cash instead.",
+    [751] = "<font color=\"#ffc850\">‹ Rule ›</font>\nIn-game scams are only tolerated if the amount is under $3,000 and the situation stays reasonable.",
+    [753] = "<font size=\"24\" color=\"#ffc850\"><b>Controls</b></font>\n<b>PC</b> — Aim with the mouse. Hold the left mouse button and pull back to set the power. Release to shoot or right-click to cancel. Fine-tune with A / D. Hold Shift for extra precision. Set spin with the cue ball icon or W / S / Q / E. Press R to reset it.\n<b>Controller</b> — Aim with the left stick and fine-tune with LB / RB. Adjust power with up / down on the D-pad. Press A to shoot. Set spin with the right stick and reset it with X. Hold Y to leave the table.\n<b>Mobile</b> — Drag across the table to turn the cue or tap where you want to aim. Use the FINE AIM strip for precision. Pull the power bar down and release to shoot. Tap the cue ball icon to add spin.\n\n<font size=\"24\" color=\"#ffc850\"><b>How to win</b></font>\nPocket all the balls in your group, then sink the black 8-ball on a separate shot.\n\n<font size=\"24\" color=\"#ffc850\"><b>The balls</b></font>\nSolids (1–7)\nStripes (9–15)\nBlack 8-ball (last)\n\n<font size=\"24\" color=\"#ffc850\"><b>Choosing groups</b></font>\nThe table stays open after the break. The first player to pocket only solids or only stripes without a foul gets that group. The other player gets the other group.\n\n<font size=\"24\" color=\"#ffc850\"><b>Taking turns</b></font>\nPocket a ball from your group without a foul and you shoot again.\nOtherwise, your opponent plays next.\n\n<font size=\"24\" color=\"#ffc850\"><b>Fouls</b></font>\nYou commit a foul if any of these happen.\n1. After the break, you hit the 8-ball first before groups are chosen. Once groups are assigned, you must hit one of your own balls first until you clear your group, then the 8-ball first.\n2. You pocket the white cue ball.\n3. You miss every ball.\n4. You pocket nothing and no ball touches a cushion after contact.\nAfter a foul, your opponent can place the cue ball anywhere on the table.\n\n<font size=\"24\" color=\"#ffc850\"><b>The 8-ball</b></font>\nClear your group first. You can only pocket the 8-ball on a later shot.\nIf you sink it on the break, it goes back on the table.\nSink it too early or on a foul and you lose.\n\n<font size=\"24\" color=\"#ffc850\"><b>Spin</b></font>\nHit the cue ball above center to make it roll forward after contact, below center to draw it back, or to the side to change how it rebounds off the cushions.",
+    [754] = "<font size='12' transparency='0.5'>December 5, 2026</font>\n<font size='20'><b>WORK IN PROGRESS</b></font>\nI’m updating the rod shop, reviewing the fish limit and building the control panel for special servers.",
+    [760] = "<font transparency=\"0\"><b>100 XP</b></font> for everyone on the server",
+    [761] = "<font transparency=\"0\"><b>20,000 XP</b></font> for everyone on the server\nYou get <font transparency=\"0\"><b>×2 XP</b></font> for <font transparency=\"0\"><b>24 hr</b></font>\n<font transparency=\"0\" color=\"#b45ffa\"><b>Legend Donor</b></font> title and name effect",
+    [762] = "<font transparency=\"0\"><b>200 XP</b></font> for everyone on the server\nYou get <font transparency=\"0\"><b>×2 XP</b></font> for <font transparency=\"0\"><b>15 min</b></font>",
+    [763] = "<font transparency=\"0\"><b>4,000 XP</b></font> for everyone on the server\nYou get <font transparency=\"0\"><b>×2 XP</b></font> for <font transparency=\"0\"><b>4 hr</b></font>\nGreat Heart title and <font transparency=\"0\" color=\"#e64b3c\"><b>Big Heart</b></font> name effect",
+    [764] = "<font transparency=\"0\"><b>1,500 XP</b></font> for everyone on the server\nYou get <font transparency=\"0\"><b>×2 XP</b></font> for <font transparency=\"0\"><b>1 hr</b></font>\n<font transparency=\"0\" color=\"#64d25f\"><b>Donator</b></font> title and name effect",
+    [765] = "<font transparency=\"0\"><b>500 XP</b></font> for everyone on the server\nYou get <font transparency=\"0\"><b>×2 XP</b></font> for <font transparency=\"0\"><b>30 min</b></font>",
+    [766] = "<font transparency=\"0\"><b>7,500 XP</b></font> for everyone on the server\nYou get <font transparency=\"0\"><b>×2 XP</b></font> for <font transparency=\"0\"><b>8 hr</b></font>\n<font transparency=\"0\" color=\"#508cfa\"><b>Hero</b></font> title and name effect",
+    [768] = "<font transparency=\"0.5\">Open from</font> 8:00 <font transparency=\"0.5\">to</font> 22:00",
+    [773] = "A flip phone packed with features.",
+    [774] = "A folded note left in the chest",
+    [775] = "Keep Shift Lock on after death or respawn if it was already on.",
+    [776] = "A thin, dark outline for better visibility on bright floors.",
+    [778] = "ACCEPTING…",
+    [786] = "PLAY AGAIN",
+    [790] = "ALL-TIME LEADERBOARD",
+    [803] = "AVERAGE PRICE",
+    [805] = "Accept and choose when the patient should arrive (90 s session):",
+    [806] = "Accepting…",
+    [810] = "Active status",
+    [814] = "Schedule",
+    [815] = "Aim assist",
+    [816] = "Aim sensitivity",
+    [818] = "All 3 complete: +$150, +75 XP",
+    [819] = "All emotes",
+    [821] = "All staff powers disabled",
+    [825] = "The <font color=\"#aaff00\"><b>200 Robux</b></font> pass lets you join a gang by invitation before <b>level 5</b>. You still need to meet the requirements to apply.",
+    [826] = "Ambient and weather volume",
+    [827] = "Ammo case",
+    [831] = "Announcement from PRISON RP",
+    [832] = "Gang announcement",
+    [833] = "Announcements",
+    [842] = "Apply bandages",
+    [849] = "Arm wrestling",
+    [851] = "Armory spending since the update",
+    [853] = "As boss, transfer ownership in Members or disband the gang in Customize.",
+    [854] = "Write a question with 3 answers and mark the correct one. A correct answer earns 50 XP.",
+    [855] = "Sending request…",
+    [856] = "Ask for confirmation when you drag an item onto Drop.",
+    [866] = "BACK · LATER",
+    [870] = "HIGHEST BID",
+    [878] = "NOTICEBOARD",
+    [882] = "CRACK THE CODE",
+    [887] = "Check in",
+    [888] = "Ban a player",
+    [892] = "Baseball bat",
+    [894] = "Basic rod",
+    [895] = "Bat kit",
+    [898] = "Beat a higher-rated player to climb faster.",
+    [899] = "Fighting is allowed beyond this door.",
+    [900] = "No fighting beyond this door.",
+    [902] = "Pool",
+    [904] = "Black market",
+    [906] = "Bloom, sun rays, depth of field and color grading. Turn off for simpler visuals and more FPS.",
+    [907] = "Blue combat knife skin",
+    [909] = "Boarfish",
+    [910] = "Noticeboard",
+    [911] = "Book a session with the psychologist. What would you like to discuss?",
+    [913] = "Buy these items directly anywhere in the world. You won’t find them in cases.",
+    [915] = "Boxing promoter",
+    [916] = "Boxing tournament",
+    [917] = "Boxing trainer",
+    [919] = "Brass knuckles",
+    [925] = "Invite a new player to your gang and play together. If they keep playing, your gang earns these rewards.",
+    [926] = "Start broadcast",
+    [927] = "How they joined",
+    [932] = "Buying…",
+    [933] = "Buys up to 4 weapons a day from you",
+    [934] = "By language",
+    [964] = "COMPARED WITH STREET STYLE",
+    [965] = "FINISH SETUP",
+    [966] = "CONNECTING VIDEO…",
+    [975] = "Call 911 · Medical help",
+    [976] = "Calling…",
+    [977] = "Camera sensitivity",
+    [978] = "Camera shake",
+    [979] = "Camera speed while aiming, as a percentage of your normal camera sensitivity.",
+    [980] = "Don’t want to wait? Get any emote now for a higher price. Emotes in today’s shop still cost the same.",
+    [988] = "Captain or higher",
+    [989] = "Deliver the vendor’s bag to another prison zone before time runs out.\n• You’re immediately marked as Wanted. All guards on duty receive your RP name.\n• Stay in the delivery zone for 3 seconds to earn $450 and 60 base XP. Your gang can earn up to 15 REP (150 per UTC day from smuggling).\n• You fail if you die or a guard cuffs or searches you.\n• Finish the tutorial. You and at least 3 guards on duty each need level 10, 2 hours on the current character and an account at least 30 days old. Up to 6 jobs a day, 5 minutes apart.",
+    [993] = "Cell doors",
+    [994] = "Cell lights",
+    [995] = "Center dot",
+    [996] = "Change clothes",
+    [997] = "Change password",
+    [998] = "Switch to",
+    [999] = "High quality enables shadows for more light sources.",
+    [1000] = "Changing style…",
+    [1001] = "Chat bubble distance",
+    [1003] = "Chess awards 3 points for a win and 1 for a draw.",
+    [1005] = "Label",
+    [1007] = "Choose the opposing gang",
+    [1008] = "Choose the weapon for this match.",
+    [1009] = "Chopping wood",
+    [1010] = "Confirm choice",
+    [1015] = "Select a skin to equip it.",
+    [1016] = "Select an accessory to preview it, see its variants and buy it.",
+    [1017] = "Tap each circle when its outer ring lines up with it.",
+    [1022] = "We post codes on our community server.",
+    [1023] = "Coin flip",
+    [1026] = "Colorblind mode",
+    [1027] = "Combat knife",
+    [1028] = "Combos",
+    [1029] = "Incoming shipment · Library",
+    [1032] = "Health condition",
+    [1034] = "Customize <font color=\"#ffd200\">Basic Cap</font>",
+    [1036] = "Confirm before dropping items",
+    [1037] = "Disband the gang?",
+    [1038] = "Leave the gang?",
+    [1041] = "Communication",
+    [1050] = "Copper ingot",
+    [1051] = "Couldn’t load your fighting styles. Try again.",
+    [1052] = "Prep counter",
+    [1054] = "You can’t buy crates in your region.",
+    [1056] = "Create server",
+    [1057] = "Create a gang",
+    [1058] = "Start your own gang or find one to join under Gangs.",
+    [1065] = "Cursor unlocked. Press Alt or click here to lock it.",
+    [1068] = "Cutting board",
+    [1084] = "Dial a number",
+    [1089] = "FINISHED",
+    [1092] = "Daily reward",
+    [1093] = "Daily reward pop-up",
+    [1094] = "Daily rewards",
+    [1096] = "All daily tasks complete. Come back tomorrow!",
+    [1097] = "Daily withdrawal limit",
+    [1098] = "Dartboard",
+    [1099] = "Date · Change · By",
+    [1102] = "Dec 1 to Jan 3  ·  Open one gift a day under the tree in the yard",
+    [1103] = "Open a gift on Dec 25 for +$2,500",
+    [1111] = "Deliver to the library",
+    [1112] = "Delivered. He’ll ask for something different when he restocks.",
+    [1114] = "Controls the density of weather particles. Lower it to improve performance.",
+    [1118] = "Describe your gang (up to 200 bytes)",
+    [1119] = "Describe your gang (optional, up to 200 bytes)",
+    [1122] = "Developer tool. Shows the hitboxes for melee swings, explosions and shot trajectories on your device.",
+    [1124] = "Development",
+    [1126] = "Fish species",
+    [1128] = "Disable protection",
+    [1129] = "Close",
+    [1130] = "Distance from the center to the lines in pixels.",
+    [1131] = "Do you like the latest update?",
+    [1132] = "Confiscate this item?",
+    [1134] = "Donors",
+    [1137] = "Dot size",
+    [1140] = "Drag an item from your backpack to an empty slot to store it.\nOther players can’t see or take stored items.",
+    [1141] = "Drag on the table to aim. Pull the power bar down and release to shoot.",
+    [1142] = "Drag to rotate",
+    [1143] = "Drag to aim   ·   Wheel: zoom   ·   Space: photo   ·   F: switch camera   ·   C: filter   ·   Backspace: close",
+    [1144] = "Drag to move. Tap a button to resize it.",
+    [1145] = "Drag to rotate",
+    [1150] = "During the Gang War event, select JOIN THE ARENA on the war card to enter the melee arena. You fight as an inmate and can’t change roles, become Wanted or Hostile, or hurt your gangmates. If you fall into a coma, you can respawn there after 15 seconds. Only kills in the arena count. RP continues as usual in prison. Select LEAVE THE ARENA to return, or wait for the war to end. You get your previous role back if a spot is free and you’re not in solitary.",
+    [1168] = "Each week, the vendor sells one rare lot to the highest bidder in your region. Your bid is charged immediately and held by the vendor. If someone outbids you, you get a full refund.",
+    [1171] = "Edit touch controls",
+    [1173] = "Duo emote",
+    [1174] = "Emote join prompts",
+    [1178] = "Ends at",
+    [1183] = "Enter a code",
+    [1194] = "Every Prison League chess result counts toward your Elo, including draws.",
+    [1195] = "Each arena elimination that scores for your gang also counts toward your own total.",
+    [1196] = "All online gang members see your announcement, even on other servers. Limit of one per minute.",
+    [1197] = "Styles of the same rarity have equal odds. You’re guaranteed a Mythic within 300 rolls.",
+    [1198] = "Everyone will be back in a moment.",
+    [1199] = "Everyone nearby can see the light.",
+    [1200] = "Everyone nearby can see the result.",
+    [1201] = "Arena fighters play as prisoners. Gang eliminations in the arena count toward the weekly leaderboard.",
+    [1204] = "Expires in 12:00",
+    [1207] = "VIDEO",
+    [1215] = "CALL ON",
+    [1217] = "FOLLOWING",
+    [1229] = "False alarm",
+    [1237] = "Find the right angle, then turn the lock",
+    [1239] = "Drag on Fire to Rotate Camera",
+    [1241] = "First-Person Camera Motion",
+    [1242] = "RP name (min. 4 letters A–Z per part, 20 characters max.)",
+    [1244] = "Fish Collection",
+    [1249] = "Fishing competition",
+    [1252] = "Switch",
+    [1254] = "Fly through the gaps.\nTap, click or press OK to flap.",
+    [1255] = "Explore safely for 10 minutes without taking damage. Only staff and other protected players can see and hear you. If you turn protection off, everyone can see, hear and attack you. You can’t turn it back on.",
+    [1256] = "For 15 more minutes",
+    [1258] = "A free cooked meal at the canteen keeps hunger at bay for 30 minutes.",
+    [1262] = "G to fly · Space ↑ · C ↓",
+    [1264] = "GAME PASSES",
+    [1270] = "GANG WAR SCHEDULE",
+    [1277] = "GUARANTEED REWARD",
+    [1282] = "Game Passes",
+    [1288] = "Gang War Arena",
+    [1289] = "Gang War eliminations this month",
+    [1290] = "Gang War eliminations this week",
+    [1292] = "Gang tag (3–15 characters)",
+    [1293] = "Gang wars in progress",
+    [1295] = "Gangs compete for 4 zones — the Library, upstairs Gym, Football Field and Laundry.\n1. Enter a zone with your gang and press CLAIM.\n2. Keep at least 3 members there and outnumber the defenders until the bar fills (60 s at base speed).\n3. Every 10 min, your gang earns bank funds and REP if members were present for at least half the qualifying time. Only Free Time without guards in the zone or a lockdown counts as presence.\nGuards pause captures. With no attackers or defenders there, they can make a zone neutral.\nInmates only, during Free Time and outside scheduled activities. You need 3 guards on duty and 2 other gangs with at least 3 members each on this server.",
+    [1296] = "Center Gap",
+    [1297] = "Gathering · 1:24 left · 3 students here",
+    [1305] = "Glove Shop",
+    [1306] = "Go to the roll call markers in the cell block.",
+    [1311] = "Secret tier guarantee triggered",
+    [1315] = "HANDMADE GUN SKIN CRATE",
+    [1318] = "BEST 0",
+    [1320] = "YOUR GANG’S HISTORY",
+    [1322] = "ACCOUNT HOLDER",
+    [1333] = "Hat  ·  4 variants",
+    [1336] = "He’ll have a new order when he restocks.",
+    [1338] = "Targets",
+    [1339] = "Knock out gang members",
+    [1343] = "On this server",
+    [1347] = "Hide the cards on the right for active boosts, your next role and music. Your sentence, roll call, class and event cards stay visible.",
+    [1350] = "Keep the washer balanced. Hold ◀ or ▶, or use A or D.",
+    [1352] = "Knight’s Kneel",
+    [1356] = "How far away you can see other players’ chat bubbles, in studs.",
+    [1357] = "Camera turn speed when using touch or a controller stick, as a percentage.",
+    [1358] = "Camera turn speed when using a mouse, as a percentage.",
+    [1360] = "How long notifications stay at the top of your screen.",
+    [1361] = "How opaque the crosshair is.",
+    [1362] = "Field of view in degrees. The default is 70. Zoom starts here when you aim.",
+    [1379] = "Time in gang",
+    [1382] = "Inmates only. You’ll be teleported to the boxing ring.",
+    [1383] = "Level too low",
+    [1395] = "Items marked with colored dots have several versions. Select an item to see them all.",
+    [1396] = "Items you can hold and use around the prison.",
+    [1400] = "JOIN to play or SPECTATE from the stands. You’ll return here after the match.",
+    [1402] = "Janitor unlocks at level 5. Your level is 3.",
+    [1412] = "Just to talk",
+    [1415] = "kg",
+    [1417] = "Khaki Beanie  ·  149 R$",
+    [1418] = "Keep Shift Lock on",
+    [1420] = "Key bindings",
+    [1421] = "On keyboard or controller, hold the crouch button to stay crouched. With this off, press once to crouch and again to stand up.",
+    [1422] = "With keyboard and mouse, press the run key once to run and again to walk.",
+    [1424] = "Kick a player",
+    [1425] = "Kick: Yes",
+    [1427] = "Both players must be prisoners. Kills by guards or anyone in another role never count.",
+    [1428] = "Top killers",
+    [1430] = "Only kills on servers in your gang’s language count. On servers with no set language, wars opened by staff count for all gangs. Private servers and wars limited to selected gangs never count.",
+    [1431] = "Event type",
+    [1432] = "Knife Skin Crate",
+    [1441] = "Select LEAVE STANDS to return to your previous spot.",
+    [1445] = "EVENING COUNT",
+    [1447] = "THROUGH NOV 7",
+    [1453] = "FIND A GANG",
+    [1456] = "Lv. 5",
+    [1460] = "No winners last week.",
+    [1463] = "Left arm",
+    [1464] = "Left arm tattoo",
+    [1465] = "Left leg",
+    [1469] = "Duration",
+    [1470] = "Length of each line in pixels.",
+    [1473] = "Lieutenant+",
+    [1474] = "Brighten the night if it’s too dark. Set this to 0% for normal nighttime lighting.",
+    [1475] = "Choose a limb",
+    [1477] = "Series (0/4)",
+    [1478] = "Line length",
+    [1479] = "Line thickness",
+    [1482] = "Loading the world rankings…",
+    [1483] = "Loading your saved photos…",
+    [1484] = "Loading your fighting styles…",
+    [1485] = "Loading…",
+    [1491] = "Searching…",
+    [1493] = "Blur at low health",
+    [1494] = "Lucky Block Skateboard",
+    [1504] = "Moderator view",
+    [1506] = "MONTHLY RANKING",
+    [1512] = "MYTHIC GUARANTEED WITHIN 300 ROLLS",
+    [1513] = "Main menu",
+    [1515] = "Press R when the needle is in the green zone.",
+    [1516] = "Mask (equipped)",
+    [1520] = "Medical kit",
+    [1521] = "Medics notified",
+    [1525] = "Melt down combat knife",
+    [1526] = "Melt down handmade gun",
+    [1527] = "Melt down shotgun",
+    [1528] = "Member limit: — / 100",
+    [1532] = "Details",
+    [1535] = "Ore buyer",
+    [1539] = "Missed! Your lockpick bent.",
+    [1540] = "Meet the psychologist on time. Inmates who miss an appointment risk a fine based on their funds. The base fine is <font color=\"#9bff82\"><b>$50</b></font>.",
+    [1542] = "Saturday prizes for the top 3 with 9+ points.",
+    [1544] = "Black and white",
+    [1547] = "Reason",
+    [1551] = "Adjust the position, size and opacity of the on-screen buttons for a comfortable grip.",
+    [1552] = "Dynamic lines",
+    [1556] = "Music volume",
+    [1558] = "My gang",
+    [1559] = "My record",
+    [1566] = "RECRUITMENT REWARDS",
+    [1571] = "NO GANG IN THE LEAD",
+    [1573] = "NUMBER EXCHANGE",
+    [1576] = "Net total",
+    [1579] = "Neutral • No gang in control",
+    [1580] = "New player protection",
+    [1584] = "Prices change in 0:00",
+    [1588] = "Night brightness",
+    [1591] = "No target",
+    [1592] = "No matching accessories.",
+    [1593] = "No contacts yet.\nTap + to add one.",
+    [1594] = "No conversations on this phone.",
+    [1596] = "No fighting near the ring during the tournament.",
+    [1597] = "No games played yet this week.",
+    [1599] = "No incoming war challenges.",
+    [1601] = "No medics have scored yet this week.",
+    [1602] = "No bids were placed.",
+    [1603] = "No bids yet",
+    [1604] = "No changes yet.",
+    [1606] = "No current orders",
+    [1608] = "No rank changes yet.",
+    [1609] = "No ranked players yet.",
+    [1610] = "No reason given.",
+    [1611] = "No requests or appointments. Patients can book at reception.",
+    [1613] = "No students in the classroom yet.",
+    [1614] = "Untitled",
+    [1615] = "No tournament in progress.",
+    [1616] = "No tournament in progress. Start one and set the prize for inmates to compete for.",
+    [1617] = "No verified records yet. Set the first one!",
+    [1618] = "No wars in progress.",
+    [1620] = "No one close enough.\nStand next to them.",
+    [1621] = "No one is wanted. Quiet day on the cell block.",
+    [1622] = "The leaderboard is empty. It updates every few minutes.",
+    [1629] = "Off this server. Only the record and notes are available.",
+    [1630] = "No results yet.",
+    [1631] = "No wood left on this tree",
+    [1632] = "No entries yet.",
+    [1633] = "Notification duration",
+    [1634] = "Notification sounds",
+    [1636] = "You can now select this role.",
+    [1640] = "OFFERS FOR YOUR GANG",
+    [1641] = "OK · Accept",
+    [1642] = "OK · Ask for number",
+    [1643] = "OK · Open",
+    [1644] = "OK · Open  (read only)",
+    [1645] = "OK · Search",
+    [1646] = "OK · Select   Back",
+    [1647] = "OK · Send",
+    [1648] = "OK · Text",
+    [1649] = "OK · Write   * · More",
+    [1650] = "OK · Confirm   Back · Erase",
+    [1651] = "OK · Resume, Back · Quit",
+    [1652] = "OK · Start",
+    [1653] = "ONE MORE CATCH FOR A BONUS",
+    [1654] = "ONLY INMATES CAN FISH.",
+    [1656] = "OPERATING TABLE",
+    [1658] = "Options · Block, delete",
+    [1665] = "Objective",
+    [1666] = "Gift",
+    [1667] = "Market (open to all gangs)",
+    [1671] = "Target …",
+    [1672] = "On a controller or touchscreen, aim assist gently follows the player under your crosshair. It’s off when you use a mouse.",
+    [1673] = "On touchscreens, dragging from the fire button also rotates the camera. Turn this off to use the button only for firing.",
+    [1675] = "On the way • Name (Medic)",
+    [1676] = "Each language group has its own leaderboard. The Boss chooses the gang’s language group under Customize and can change it once every 30 days. A gang with no language group earns no points.",
+    [1677] = "Only prison officers can see this list.",
+    [1678] = "Only inmates can play. Select SPECTATE to watch from the stands.",
+    [1679] = "Use 4–20 characters total. Each part needs at least 4 letters (A–Z). Spaces, hyphens, periods and apostrophes are allowed.",
+    [1680] = "Only medical staff on duty receive your call.",
+    [1681] = "Only the Boss can declare war or accept a challenge.",
+    [1682] = "Only you can hear the change.",
+    [1688] = "Open case",
+    [1689] = "Open menu",
+    [1690] = "Open team selection",
+    [1692] = "Open in staff panel",
+    [1693] = "Open camera",
+    [1694] = "Opening…",
+    [1695] = "Show Daily Rewards when you join if you haven’t claimed today’s reward. Turn this off to open it only from the main menu.",
+    [1696] = "Operating room",
+    [1697] = "You can add money from your wallet to the prize pool.",
+    [1699] = "Orders left today • 2 of 2",
+    [1700] = "Ore exchange",
+    [1702] = "Other players’ emotes",
+    [1705] = "Outside a gang war, kills earn no points. Killing a rival without an RP reason counts as Free Kill.",
+    [1723] = "PIN POST",
+    [1726] = "SCHEDULE",
+    [1730] = "POST CONTRACT",
+    [1733] = "PRIMARY COLOR",
+    [1748] = "Paid from your wallet. No Robux needed.",
+    [1749] = "Paid to the player who knocks out the target",
+    [1752] = "Particle count",
+    [1754] = "Skip",
+    [1761] = "Permanent access",
+    [1762] = "Choose a member of the target gang",
+    [1765] = "Phone volume",
+    [1767] = "Unsaved photos disappear when you leave the server. Save your favorites.",
+    [1768] = "Choose a color or enter a hex code like 00FF66.",
+    [1769] = "Choose a gang name with 6–20 characters.",
+    [1770] = "Choose a style",
+    [1771] = "Select a variant to preview it.",
+    [1773] = "Choose the offense. The fine goes on the inmate’s record. Payment comes from their wallet, then their bank account if needed and available.",
+    [1774] = "Choose the language group of the servers your gang plays on. This sets your weekly leaderboard and the winner’s title. Only the Boss can choose the group or change it in Customize, once every 30 days.",
+    [1775] = "Collect trash bags around the prison and take them to the recycling room.",
+    [1776] = "Choose what to craft",
+    [1777] = "Capsule",
+    [1781] = "Location",
+    [1782] = "Post contract",
+    [1783] = "Sample text",
+    [1786] = "Play darts",
+    [1787] = "Play pool",
+    [1790] = "Play a sound when a notification appears at the top of the screen.",
+    [1791] = "Wait a moment before changing your vote.",
+    [1792] = "Saving, please wait…",
+    [1793] = "Please wait…",
+    [1798] = "Post-processing",
+    [1799] = "Post • Cell Block",
+    [1801] = "Premium pickaxe",
+    [1803] = "Present • 0 / 0",
+    [1807] = "Prison Brawler coach",
+    [1808] = "Prison gloves",
+    [1810] = "Prisoners only",
+    [1811] = "Prize (at least $3,000)",
+    [1812] = "Displayed odds are rounded, so they may not add up to 100%.",
+    [1814] = "Pump to keep the heat in the target range.",
+    [1815] = "Pupil color",
+    [1817] = "Push-ups",
+    [1826] = "In queue…",
+    [1831] = "BY RANK",
+    [1836] = "REFRESH IN",
+    [1838] = "Your gang earns REP equal to 10% of the XP its members earn while playing. Every $50 above a member’s previous net deposit record earns 1 REP, up to 750 per gang and 500 per account daily. Winning a war in the War tab with at least one point earns 1,500 REP. No REP for a win by no-show.",
+    [1839] = "Reputation unlocks higher gang tiers, more member slots, bonus XP for everyone and more upgrades.",
+    [1841] = "APPLY",
+    [1845] = "RIOT GEAR  |  AUTHORIZED OFFICERS ONLY",
+    [1850] = "RP meetups and games",
+    [1851] = "One character’s RP death",
+    [1853] = "Race music",
+    [1857] = "Show rain, snow and fog effects. Weather and sound stay the same.",
+    [1859] = "Gangs are ranked by total reputation (REP). REP never resets.",
+    [1862] = "Rarest first",
+    [1864] = "Iron ore",
+    [1865] = "Read only. Every lookup is logged.",
+    [1866] = "You’re ready for your next lesson.",
+    [1868] = "Reason for your gang, except the target (3–80 characters)",
+    [1871] = "Search",
+    [1874] = "Recycling bin",
+    [1876] = "Reduce flashes",
+    [1878] = "Year-round fish",
+    [1881] = "Turn off lightning flashes and disco lights that flash to the beat.",
+    [1882] = "Rename server",
+    [1883] = "Repair combat knife",
+    [1884] = "Repair handmade gun",
+    [1885] = "Repair shotgun",
+    [1889] = "Request sent. Waiting for a reply…",
+    [1892] = "Restore defaults",
+    [1893] = "Restore streak",
+    [1894] = "Restricted area",
+    [1897] = "Right arm",
+    [1898] = "Right arm tattoo",
+    [1899] = "Right leg",
+    [1900] = "Roblox username of the player whose messages you want to review",
+    [1903] = "Rod shop",
+    [1904] = "My rods",
+    [1906] = "Role unavailable",
+    [1907] = "Character name",
+    [1910] = "Each roll gives you a random walk style. If you already own it, you get another copy. Duplicates aren’t refunded. Select a style to preview it on your character.",
+    [1919] = "SAVING…",
+    [1922] = "Searching…",
+    [1924] = "SECONDARY COLOR",
+    [1930] = "SEND PROPOSAL",
+    [1931] = "SEND REQUEST",
+    [1937] = "TAP",
+    [1942] = "MISTAKES",
+    [1943] = "SMS and group chats",
+    [1946] = "SNAKE · GLOBAL TOP 10",
+    [1955] = "GANG STANCE",
+    [1958] = "START A NEW LIFE",
+    [1965] = "BREAK FREE",
+    [1971] = "Sales left today • 3 of 3",
+    [1974] = "Save colors",
+    [1977] = "Save your gameplay settings for future sessions.",
+    [1978] = "Save your video settings for future sessions.",
+    [1979] = "Save your audio settings for future sessions.",
+    [1980] = "Save your crosshair for future sessions.",
+    [1981] = "Save your key bindings for future sessions.",
+    [1982] = "You can’t save photos here.",
+    [1985] = "Schedule",
+    [1988] = "Search by exact gang name…",
+    [1989] = "Search players…",
+    [1990] = "Search…",
+    [1991] = "Choose a reason",
+    [1992] = "Pick the emote you want, then select [Confirm choice].",
+    [1993] = "Choose the emote you want to receive.",
+    [1994] = "Select your code to copy it. To use a friend's code, paste it and choose Apply.",
+    [1998] = "Sell all",
+    [2000] = "Sell all ore",
+    [2003] = "Sending…",
+    [2007] = "Server list",
+    [2008] = "Server unavailable",
+    [2011] = "Earn distinctions in your service record and display one title at a time.",
+    [2014] = "Shadow quality",
+    [2015] = "The camera shakes slightly when you get hit. Turn this off if it makes you feel dizzy.",
+    [2017] = "Share code",
+    [2018] = "Your account settings don’t allow sharing.",
+    [2019] = "Sharing isn’t available here.",
+    [2024] = "Shopkeeper",
+    [2026] = "Short tag (3–15 characters)",
+    [2031] = "Show hitboxes",
+    [2032] = "Show your Verified or Developer badge next to your username. Turn this off to appear as a Guest to other players.",
+    [2033] = "Show prompts to join a nearby player’s dance or a duo emote. Turn this off to hide both prompts.",
+    [2034] = "Show thermometer readings in Fahrenheit instead of Celsius.",
+    [2035] = "Shows Suspect, Wanted or Hostile at the top of the screen, with the reason, time remaining and how to surrender when possible.",
+    [2039] = "Balls in motion…",
+    [2042] = "Size of the center dot in pixels.",
+    [2043] = "Interface size as a percentage of the automatic size.",
+    [2045] = "Skateboards",
+    [2047] = "Skin tone",
+    [2048] = "Skin name",
+    [2052] = "Slip your hand into the pocket",
+    [2054] = "More member slots I",
+    [2055] = "More member slots II",
+    [2056] = "More member slots III",
+    [2061] = "Soldier+",
+    [2062] = "Solids",
+    [2063] = "Solo mode",
+    [2065] = "Sound effects volume",
+    [2071] = "Spin cycle",
+    [2073] = "Staff door",
+    [2078] = "Start time",
+    [2079] = "Start a 10-minute Sky Cup match on this server. Inmates select JOIN on the Sky Cup card to fly for Red or Blue. Eligible winners share the prize if at least 4 players take part.",
+    [2080] = "Start a 15-minute Deathmatch on this server. Select JOIN THE ARENA on the event card. Each knockout earns a point. Prizes require at least 3 different players. The top 3 split the game’s $2,000 plus your contribution (50% / 30% / 20%). No points, no payout.",
+    [2081] = "Start a Breakout GP kart race on this server.",
+    [2082] = "Start a game at the panel by the gate",
+    [2083] = "Start a match at the panel by the door",
+    [2085] = "Starter pack",
+    [2087] = "Stay with your gang in the corner by the stockpile. You must outnumber the officers there.",
+    [2089] = "Check in at the canteen, library and mine",
+    [2094] = "Streamer mode",
+    [2101] = "Gear up",
+    [2104] = "Use blue for Suspect, orange for Wanted and magenta for Hostile. The default colors are yellow, orange and red.",
+    [2105] = "Make leaves and grass sway in the wind.",
+    [2114] = "TEMP.",
+    [2120] = "CHAMPION TO BE DECIDED",
+    [2121] = "TO START TRAINING",
+    [2122] = "REQUIREMENTS",
+    [2124] = "1ST PLACE",
+    [2126] = "2ND PLACE",
+    [2127] = "3RD PLACE",
+    [2128] = "TOP DONORS",
+    [2131] = "MOST KILLS",
+    [2132] = "KILLS/DEATHS  ·  K/D",
+    [2138] = "ATTEMPT 1 / 8",
+    [2144] = "Capturing: 0%",
+    [2147] = "Tap a player to request their in-game number.",
+    [2148] = "Tap the board or press OK to launch the ball",
+    [2149] = "Tap to turn on",
+    [2151] = "Tap when the marker reaches the green zone. It moves faster with each rep.",
+    [2153] = "Target score",
+    [2154] = "Choose a target gang from the list",
+    [2160] = "Text is too long.",
+    [2161] = "Enter text",
+    [2162] = "Text announcement",
+    [2165] = "The Boss sets a daily withdrawal limit for each rank. To set a personal limit, open the member’s card under Members. The war chest can’t be withdrawn.",
+    [2166] = "The Top killers tab ranks players in a language group by their Gang War kills this week. The gang leaderboard rules apply. Kills count toward your account across characters and gangs.",
+    [2167] = "My Gang shows each member’s Gang War kills this week and net bank deposits (deposits minus withdrawals) for this week and all time. Sort by kills or net deposits.",
+    [2168] = "Opening the Roblox purchase window. Please wait…",
+    [2169] = "The arena is busy. Wait for the event to end before starting a Deathmatch.",
+    [2170] = "Basic combo",
+    [2171] = "Couldn't load the leaderboard. Try again shortly.",
+    [2172] = "Choose when the patient should arrive. Stay near each other in the office. You can end the session after 30 s together. It ends automatically after 90 s together.",
+    [2173] = "The coach is processing your payment…",
+    [2174] = "The code has 4 different digits.",
+    [2175] = "The four lines around the center dot.",
+    [2176] = "Couldn't load the gang shop. Try again shortly.",
+    [2177] = "The server language determines war times. Kills count on servers in your gang’s language. Staff can open extra Gang Wars during events. On a server with no set language, such as the Event Server, these wars count for all gangs. Private servers and wars restricted to selected gangs never count.",
+    [2178] = "The crosshair expands when you shoot, walk, run or jump to show the spread. Turn this off to keep it still.",
+    [2179] = "The match is full. Select SPECTATE to watch from the stands.",
+    [2180] = "Play Breakout GP music while you drive. You can also switch it on or off on the race panel.",
+    [2181] = "The pick broke. The door is still locked.",
+    [2182] = "Prison",
+    [2183] = "You pay the prize from your wallet. The champion gets the prize and all entry fees. Only inmates can compete (4 to 32). If fewer than 4 sign up, you get a refund.",
+    [2184] = "Buy the skateboard below the preview or gift it with the pink button. It’s yours to keep across all characters. Equip it from your backpack to ride. Push off and carve turns. On PC, press Space to ollie and click to do a trick. Skins you roll are permanent, just like walks. Pick a skin and equip it whenever you like.",
+    [2185] = "Eligible players on the winning team share the prize pool.",
+    [2186] = "The top 3 eligible players share the prize pool.",
+    [2187] = "The vendor buys back weapons from his shop or made from his kits. More wear means a lower price.",
+    [2188] = "The vendor needs metal for his kits. Bring him what he asks for. He pays in cash and remembers who delivers.",
+    [2189] = "Psychologist",
+    [2190] = "Line thickness and outline width in pixels.",
+    [2191] = "You can’t undo this transfer.",
+    [2192] = "This pass lets you accept gang invitations before level 5. You still need the required level to apply.",
+    [2193] = "This item isn’t for sale right now.",
+    [2195] = "Throw away",
+    [2196] = "Combo: Punch, Punch",
+    [2198] = "Time left: 2m 3s",
+    [2199] = "Time remaining",
+    [2203] = "Character playtime  ·  Status",
+    [2205] = "The schedule uses in-game time. The right side shows how much time is left in real life.",
+    [2209] = "Title (3–40 characters)",
+    [2210] = "The fee to <b>create a gang</b> is separate from this pass. Pay <font color=\"#aaff00\"><b>$50,000 in game money or 1,000 Robux</b></font>.",
+    [2213] = "Toggle sprint",
+    [2214] = "Turn shadows on or off. Turning them off reduces the load on your device.",
+    [2215] = "In first person, this controls head bob, camera sway and the slight dip when you land.",
+    [2216] = "Hide the toolbar automatically when it isn’t in use.",
+    [2218] = "Skin tone",
+    [2220] = "Item storage",
+    [2221] = "Auto-hide toolbar",
+    [2224] = "Top 3 prizes: $15,000, $8,000 and $4,000  |  Resets weekly",
+    [2225] = "Top donors",
+    [2226] = "Most money",
+    [2227] = "Most time played",
+    [2229] = "Torso tattoo",
+    [2231] = "Touch and controller sensitivity",
+    [2235] = "Trainee role",
+    [2237] = "Training complete. You’re ready for the final exam.",
+    [2239] = "Transfer leadership",
+    [2240] = "Blood transfusion",
+    [2241] = "Trash can",
+    [2243] = "Tray rack (0/50)",
+    [2245] = "Treat limbs",
+    [2246] = "Treat trauma",
+    [2247] = "Try phone",
+    [2249] = "Use the sliders to adjust how the accessory looks on your character.",
+    [2251] = "Turn this off to give materials a plain finish and help the game run faster on less powerful devices.",
+    [2254] = "Enter it on the keypad below, then press OK.",
+    [2255] = "Enter the number first.",
+    [2257] = "UPCOMING EVENTS",
+    [2258] = "BASE PRICE",
+    [2259] = "Unban a player",
+    [2261] = "Underboss+",
+    [2266] = "Enter a time from 00:00 to 23:59.",
+    [2270] = "Choose a VIP emote",
+    [2271] = "VITAL SIGNS",
+    [2273] = "Vending machine",
+    [2274] = "Verified or Developer badge",
+    [2275] = "Versus mode",
+    [2281] = "Voice announcement",
+    [2282] = "Voice volume",
+    [2283] = "Adjust the volume of sound effects such as footsteps, doors and emotes.",
+    [2284] = "Adjust the volume of interface sounds, including notifications and announcements.",
+    [2285] = "Adjust the music and sounds of other players’ emotes.",
+    [2286] = "Adjust the music and sounds of your emotes and any dance you join.",
+    [2287] = "Adjust the music volume for events, the music player and the disco.",
+    [2288] = "Adjust the volume of wind, rain, birds and crickets.",
+    [2289] = "Adjust the volume of ringtones, message alerts and other phone sounds.",
+    [2294] = "WEEKLY LEADERBOARD",
+    [2299] = "Waiting for an opponent",
+    [2300] = "Waiting for a psychologist (slot reserved)",
+    [2302] = "Waiting for an opponent…",
+    [2306] = "Status Banner",
+    [2307] = "Wants to exchange in-game phone numbers with you.",
+    [2309] = "War chest: $0  ·  For armory, upgrades, perks, wars and contracts. No withdrawals.",
+    [2314] = "Wars agreed on in the War tab have a separate score. Kills count at any time in prison, except in the infirmary and arenas. Only kills in the Gang War arena count toward the weekly leaderboard.",
+    [2317] = "Water Skateboard 2",
+    [2319] = "Swaying Leaves",
+    [2328] = "What language does your gang play in?",
+    [2329] = "You take no damage. Only staff and other protected players can see and hear you.",
+    [2330] = "White Void Skateboard",
+    [2333] = "Who’s the target?",
+    [2334] = "Why this war? The other gang will see this (optional, up to 100 characters)",
+    [2343] = "Add a note (up to 200 bytes)",
+    [2345] = "Write to your gang (2–280 characters)",
+    [2346] = "Write your message (2–200 characters)",
+    [2347] = "YOU GOT",
+    [2352] = "EQUIPPED",
+    [2355] = "You’re knocked out",
+    [2356] = "You’re Wanted. Stay away from the guards.",
+    [2358] = "<font color=\"#aaff00\">New player protection</font> is active.",
+    [2359] = "You’re in a coma",
+    [2362] = "You’re in! Leave the boxing gym and you’re out.",
+    [2363] = "Only guards can use this door.",
+    [2364] = "Wait for someone to heal you. If no one comes, you can respawn in the infirmary.",
+    [2365] = "You’re carrying 0 of 2",
+    [2366] = "You have no weapons this vendor buys.",
+    [2367] = "You’re up next. Stay close to the ring.",
+    [2368] = "You’re in solitary confinement",
+    [2369] = "You have none of this ore to sell",
+    [2370] = "You haven’t placed a bid.",
+    [2372] = "Reach <b>level 5</b> to open the gang menu and receive gang invites for free.",
+    [2373] = "As organizer, you can enter the ring to referee.",
+    [2376] = "You own it. Equip it in your wardrobe.",
+    [2379] = "Your 5 crate openings",
+    [2380] = "Your gang boss hasn’t granted you permission to withdraw money. You can still deposit it.",
+    [2384] = "Loading your character. Please wait.",
+    [2387] = "Your turn! Gloves on. Go for the knockout!",
+    [2388] = "Your first face change is free. Further changes cost Robux.",
+    [2390] = "Your gang was created before we added logos. Choose a logo and add a short description to continue.",
+    [2391] = "Your gang’s name (6–20 characters)",
+    [2392] = "Your gang: …",
+    [2393] = "Your eliminations: 0",
+    [2394] = "Daily limit: $10,000  ·  Withdrawn today: $0",
+    [2395] = "Your message (optional, up to 140 characters)",
+    [2397] = "Hear your heart pound after a long run, during a fight or when badly hurt.",
+    [2401] = "What does your gang offer and expect? (optional, 3–140 characters)",
+    [2403] = "Training is underway. Follow the instructions on the right.",
+    [2404] = "Yours to keep. Equip them in the Wardrobe.",
+    [2406] = "The zone shrinks in 0:45",
+    [2411] = "under attack",
+    [2412] = "Pick a member on this server",
+    [2413] = "Digits or ↑/↓ then →",
+    [2414] = "paused",
+    [2420] = "∞",
+    [2422] = "last seen  ·  net deposits  ·  kills this week",
+    [2425] = "usual price",
+    [2426] = "wants to exchange in-game phone numbers with you",
+    [2430] = "• <font transparency=\"0\" color=\"#78b9dc\"><b>x3 Mining Speed</b></font>.\n• Get the improved pickaxe every time you enter the mine.",
+    [2431] = "• <font transparency=\"0\" color=\"#9bff82\"><b>x2 Money</b></font> when you sell <font transparency=\"0\" color=\"#9bff82\"><b>ore</b></font> and <font transparency=\"0\" color=\"#9bff82\"><b>fish</b></font>.\n• Wages, job earnings and rewards stay the same.",
+    [2432] = "• <font transparency=\"0\">Join a gang by invitation before level 5.</font>\n• <font transparency=\"0\" color=\"#ffc850\"> The Gang Access pass <b>does not</b> include gang creation. </font>\n• <font transparency=\"0\">Creating a gang costs $50,000 or 1,000 Robux.</font>",
+    [2433] = "• <font transparency=\"0\" color=\"#28a5eb\"><b>+100% XP</b></font> for all eligible activities.\n• Premium background effect.\n• Blue Premium tag.\n• Wave, Bounce and Spring animations for your name.\n• Choose a <font transparency=\"0\" color=\"#28a5eb\"><b>color gradient for your name</b></font>.\n• <font transparency=\"0\" color=\"#28a5eb\"><b>Blue text</b></font> in your <font transparency=\"0\" color=\"#28a5eb\"><b>chat bubbles</b></font>.\n• Choose one Legendary emote when you buy this pass for yourself. Gifts don’t include the emote.",
+    [2434] = "• <font transparency=\"0\" color=\"#b48cff\"><b>+100% XP</b></font> for all eligible activities.\n• <font transparency=\"0\" color=\"#b48cff\"><b>+100% cash</b></font> from selling <font transparency=\"0\" color=\"#b48cff\"><b>fish</b></font> and <font transparency=\"0\" color=\"#b48cff\"><b>ore</b></font>.\n• Legend background effect.\n• Blue Legend tag.\n• Wave, Bounce and Spring animations for your name.\n• Choose a <font transparency=\"0\" color=\"#b48cff\"><b>color gradient for your name</b></font>.\n• <font transparency=\"0\" color=\"#b48cff\"><b>Purple text</b></font> in your <font transparency=\"0\" color=\"#b48cff\"><b>chat bubbles</b></font>.\n• Choose one Legendary emote when you buy this pass for yourself. Gifts don’t include the emote.",
+    [2436] = "⭐ No more milestones",
+    [2439] = "%s gave you a one-hour meal plan. Canteen meals count double and activity burns more energy.",
+    [2440] = "Meal plan: %d min left. Canteen meals count double.",
+    [2443] = "Your character feels dizzy from low blood sugar. Take a break.",
+    [2444] = "Your character’s weight is back in the healthy range.",
+    [2445] = "Too many snacks and sodas. Eat at the Canteen to catch your breath.",
+    [2446] = "Give the patient a checkup to see their weight, eating habits and blood sugar.",
+    [2448] = "Mostly snacks and sweets",
+    [2449] = "Your character is underweight. Eat full meals at the Canteen.",
+    [2450] = "That full meal helped. You feel a little better.",
+    [2451] = "Your meal plan has ended.",
+    [2452] = "Your character has lost a lot of weight and is now underweight. Eat full meals at the Canteen.",
+    [2454] = "Checkup complete: +$%d, +%d XP.",
+    [2455] = "Writing the meal plan...",
+    [2456] = "You feel drained and look pale.",
+    [2457] = "Slow metabolism. Move more and eat balanced meals.",
+    [2458] = "Eat more meals at the Canteen and cut back on snacks.",
+    [2460] = "Checkup complete.",
+    [2463] = "Too much sugar at once has left you dizzy and short of breath.",
+    [2464] = "Your character is overweight. Run, train at the gym or work to lower their weight.",
+    [2466] = "Your character is healthy. Keep eating well and staying active.",
+    [2467] = "One-hour meal plan assigned.",
+    [2468] = "In the game, medical staff can treat this with vitamins. A full meal at the canteen also helps.",
+    [2469] = "Meal plan assigned: +$%d, +%d XP.",
+    [2471] = "A vitamin deficiency is making you feel weak and tired. See the medical staff at the infirmary.",
+    [2474] = "No need. This patient eats well and has a healthy weight.",
+    [2475] = "Your character has gained weight and is now overweight. Running, training or working can help.",
+    [2476] = "Your character is well above the healthy weight range and gets out of breath quickly.",
+    [2477] = "This patient already has a meal plan.",
+    [2479] = "Members: %d / %d",
+    [2480] = "Owned: %d / %d",
+    [2481] = "Owned: %d / %d",
+    [2482] = "Friends: %d",
+    [2484] = "%d min",
+    [2485] = "Racers: %d",
+    [2486] = "Staff: %d",
+    [2487] = "Copies left: %d of %d.",
+    [2490] = "Unlocked: %d/%d (%d%%)",
+    [2504] = "Required role: %s",
+    [2509] = "Nearby: %s",
+    [2510] = "%s on ore and fish sales",
+    [2513] = "Turn: %s",
+    [2518] = "+$%s   ·   Title unlocked: [ %s ]",
+    [2522] = "Active - %d ms - %s",
+    [2526] = "Make <b>%s</b> the new gang boss?",
+    [2527] = "Bank: $%s   ·   Items today: %d / %d",
+    [2528] = "Best: %s",
+    [2533] = "Durability: %d/%d",
+    [2535] = "Cursor unlocked. Press %s or click here to lock it.",
+    [2538] = "Confiscate this item?%s",
+    [2543] = "Skins of the same rarity have equal odds, shown on each skin. You’re guaranteed a Mythic within %d rolls.",
+    [2544] = "Styles of the same rarity have equal odds, shown on each style. You’re guaranteed a Mythic within %d rolls.",
+    [2545] = "Finish time: %s",
+    [2547] = "Fly into the ball or its carrier to take it. %s",
+    [2551] = "BEST %s",
+    [2553] = "In %s  ·  Be near the psychologist on time",
+    [2556] = "Train with %s to learn %s.",
+    [2557] = "Joined on %s.",
+    [2561] = "Lv. %d",
+    [2565] = "Level %s  ·  Best: %s",
+    [2566] = "Luck: %.1fx  Max: %d kg",
+    [2567] = "Luck: <font color='#00FF00'><b>%.1fx</b></font>  Max: %d kg",
+    [2569] = "Mask collection  ·  Owned: %d / %d",
+    [2570] = "Member limit: %s / %s   ·   %s",
+    [2571] = "Missed! Reps this session: %d.",
+    [2573] = "Meet the psychologist now  ·  %s left (base inmate fine $50)",
+    [2574] = "Requires: %s.",
+    [2575] = "Prices change in %d:%02d",
+    [2578] = "No Robux needed. Each eligible winner gets $%s.",
+    [2579] = "No Robux needed. The top 3 split $%s.",
+    [2581] = "Target • %s",
+    [2583] = "Available on %s.",
+    [2584] = "Collect all %d masks to unlock the [ Faceless ] title.",
+    [2585] = "PAY FOR DIPLOMA  ·  $%s",
+    [2588] = "Rated games needed to rank: %d (%d/%d played).",
+    [2592] = "Queue position: #%s",
+    [2593] = "Language: %s",
+    [2598] = "Score: %s  ·  Best: %s\nPress OK to play again",
+    [2599] = "From %s",
+    [2602] = "Session underway  ·  %s  ·  Stay together",
+    [2603] = "Try to get free in %d s…",
+    [2604] = "Sold out! Copies sold: %d.",
+    [2605] = "Spectating %s. %d player%s in. Prize pool: $%d.",
+    [2607] = "Start Deathmatch (credits: %d)",
+    [2610] = "ATTEMPT %d / %d",
+    [2613] = "Rewards paid this week: %d / %d",
+    [2616] = "Character playtime  %dh %02dm",
+    [2617] = "Total: $%s",
+    [2619] = "Vote out the Warden",
+    [2621] = "WORLD RECORD: %s · updated every minute",
+    [2622] = "Wait %s before switching styles again.",
+    [2625] = "War chest: $%s  ·  For armory, upgrades, perks, wars and contracts. No withdrawals.",
+    [2627] = "War won, +%s REP",
+    [2631] = "Your team is %s.",
+    [2632] = "You reached level %d!",
+    [2633] = "You’re in the stands. Spectators: %d.",
+    [2636] = "Your money: $%s",
+    [2638] = "Your character: %s (%s).%s",
+    [2648] = "🔥 Restore streak (%dd)",
+    [2666] = "Your turn! Aim with the stick, then press R2 or A to throw.",
+    [2670] = "911: your call was reported as a false alarm.",
+    [2671] = "GO TO THE DOCTOR’S OFFICE. %s IS WAITING FOR YOU.",
+    [2674] = "VITAL SIGNS  <font color=\"#8C9096\">·  %s</font>",
+    [2675] = "You’re in the Gang War arena. Select LEAVE THE ARENA on the war card to return to prison.",
+    [2677] = "The Gang War is over. You’re back in prison.",
+    [2678] = " Your previous role has been restored: %s.",
+    [2679] = " You play as an inmate. You can return to your role (%s) if there’s an opening and you’re not in solitary.",
+    [2688] = "Trio emote",
+    [2695] = "Remove their riot gear",
+    [2696] = "Take off",
+    [2699] = "You can’t attack people playing pool.",
+    [2700] = "You can’t hit your gangmates during a Gang War.",
+    [2701] = "You can’t hit teammates in this event.",
+    [2702] = "Only the event weapon works in Battle Royale.",
+    [2704] = "No fighting during the Sky Cup.",
+    [2706] = "No fighting around the ring during a tournament.",
+    [2707] = "You can’t arrest, tase or search boxing tournament participants.",
+    [2708] = "This player just spawned. Give them a moment.",
+    [2713] = "Fly into the ball or its carrier to take it. %s Score through the %s hoops.",
+    [2714] = "Rewards paid this week: %d / %d · Limit reached. Come back next week.",
+    [2718] = "Server invite sent",
+    [2720] = "Add by in-game number",
+    [2723] = "No inmate is available as a target right now.",
+    [2724] = "Not supported here",
+    [2726] = "Your saved photos will be here next time.",
+    [2730] = "Follow the arrow. A green marker will guide you.",
+    [2734] = "On the way",
+    [2735] = "Patient invited",
+    [2741] = "You’re down",
+    [2742] = "You’re out",
+    [2743] = "Returning to the arena...",
+    [2744] = "Returning to prison...",
+    [2746] = "Try again soon",
+    [2752] = "Kick: No",
+    [2757] = "Gang wars are underway. Join or create a gang to fight.",
+    [2758] = "Ongoing gang wars across all servers.",
+    [2759] = "STARTING BID",
+    [2760] = "COMPLETE! The reward is yours.",
+    [2761] = "COMPLETE! All distinctions earned.",
+    [2762] = "This is your active fighting style.",
+    [2763] = "You’ve learned this style.",
+    [2764] = "Insufficient funds",
+    [2766] = "Your character isn’t here right now.",
+    [2775] = "Add someone in Contacts first.",
+    [2776] = "BANANA SLIP!",
+    [2784] = "Win two rounds. Pick in secret. Both moves are revealed together.",
+    [2785] = "Buy the skateboard below the preview first. Then roll for skins.",
+    [2789] = "Beat a friend’s score",
+    [2790] = "Checking if you can roll for skateboard skins...",
+    [2791] = "Checking if you can roll for walk styles...",
+    [2792] = "Collect the lot you won before bidding again.",
+    [2794] = "Couldn’t connect to the game server.",
+    [2795] = "Critical error. Please report it to the developers so they can investigate.",
+    [2797] = "Dice & coin toss",
+    [2799] = "ON A MEAL BREAK",
+    [2802] = "Your friend must be on this server",
+    [2806] = "Game over · Press Back for options",
+    [2808] = "Couldn’t load games. Try again.",
+    [2812] = "Held at the start for %.1f s",
+    [2817] = "Invite to a rematch",
+    [2818] = "FALSE START!",
+    [2828] = "New game invite! Open Games on your phone.",
+    [2836] = "Party · roll the dice for everyone here",
+    [2837] = "Phone game score challenge updated.",
+    [2849] = "Rock, paper, scissors",
+    [2851] = "SKATEBOARD COMING SOON",
+    [2853] = "Select SPECTATE on the card to watch the rest of the race.",
+    [2856] = "Skateboard skin rolls aren’t available for your account.",
+    [2857] = "Skateboard skin rolls are coming soon.",
+    [2860] = "Solo · NEW · find all 8 pairs",
+    [2862] = "Solo · NEW · sneak past guards in 6 levels",
+    [2863] = "Solo · break all the bricks",
+    [2866] = "Solo · fly between the bars",
+    [2876] = "Spectating ended",
+    [2877] = "The skateboard will be available soon.",
+    [2878] = "To bid, reach level %d and play for 2 hours on this character. Your Roblox account must be at least 30 days old.",
+    [2879] = "This app needs the full phone. Buy it in Shop > Tools with cash or Robux.",
+    [2887] = "Walk style rolls aren’t available for your account. You can still equip styles you own.",
+    [2888] = "Walk style rolls are coming soon.",
+    [2892] = "You didn’t pay for a lot you won. You can’t bid for %s.",
+    [2893] = "You’re the highest bidder.",
+    [2895] = "Walk rolls: %d. Best: %s (%s). New: %d. Equip them in Shop > Walks.",
+    [2901] = "Someone outbid your $%s offer.",
+    [2918] = "You’re signed up",
+    [2919] = "You’re signed up. Roblox will remind you when the event starts.",
+    [2920] = "Couldn’t open the reminder. Try the game page.",
+    [2927] = "Take %d lessons with %s. Rest for %s between lessons. After you pass the final exam, pay $%s for your diploma.",
+    [2929] = "Stop %d strikes. Parry at least %d of them. Heavy attacks break through blocks.",
+    [2931] = "Score %d points before your opponent scores %d.",
+    [2932] = "Score %d points before your opponent scores %d. Time limit: %d s. Diploma fee: $%s.",
+    [2939] = "Block normal punches. To parry a heavy attack, raise your guard just before it lands.",
+    [2940] = "Use the push-ups card for push-ups and complete full sets on the pull-up bars at the gym.",
+    [2941] = "Reach your target score first. A heavy hit earns two points and a parry earns one.",
+    [2942] = "Wait for the coach’s next call. A heavy attack breaks his guard.",
+    [2958] = "Complete the tutorial and the First Day quest to unlock daily tasks.",
+    [2962] = "Mine 10 pieces of ore",
+    [2963] = "Sell your ore",
+    [2964] = "Play for 20 minutes",
+    [2965] = "Attend a session with the psychologist",
+    [2966] = "Book a session at the psychologist’s front desk, then arrive on time.",
+    [2967] = "Complete 5 tasks for your role",
+    [2968] = "These count toward your goal. Make an arrest or a seizure, lead roll call or the evening count, heal a patient, deliver contraband, or attend roll call or class.",
+    [2969] = "Complete 30 tasks for your role",
+    [2971] = "Play for 4 hours",
+    [2973] = "Mine 80 pieces of ore",
+    [2980] = "14 Christmas accessories • Through Jan 3",
+    [2982] = "3 accessories • 1 emote of your choice • 999 R$ • Through Jan 3",
+    [2983] = "LIMITED · THROUGH JAN 3",
+    [2988] = "if bought separately",
+    [2991] = "%s R$ separately",
+    [2993] = "Your character isn’t here right now.",
+    [2994] = "You own everything. Pick an emote to gift the pack to a friend.",
+    [2995] = "You already own %s. Choose an emote for your pack or gift.",
+    [2996] = "You already own %d accessories. Choose an emote for your pack or gift.",
+    [2998] = "You own this emote. Pick another or gift the pack.",
+    [2999] = "You own %s. You can still buy or gift the pack.",
+    [3000] = "You own %d accessories. You can still buy or gift the pack.",
+    [3002] = "No medical staff on duty right now.",
+    [3005] = "Back after 30 s · Already paid",
+    [3006] = "Back now · Already paid",
+    [3013] = "Odds for the next bite. No luck boost is active.",
+    [3014] = "Odds for the next bite, including your luck boosts.",
+    [3015] = "Christmas fish account for %d%% of bites on this rod.",
+    [3020] = "Boost luck · %d R$",
+    [3022] = "Show less",
+    [3024] = "XP boost for everyone on this server for %d min",
+    [3025] = "Server XP x%d for %d more min. Each boost adds %d min.",
+}
+local u2686 = {}
+local u2687 = {
+    Text = "GameTextId",
+    PlaceholderText = "GamePlaceholderId",
+    ActionText = "GameActionId",
+    ObjectText = "GameObjectId",
+    ToolTip = "GameToolTipId",
+}
+local u2688 = {}
+local u2689 = {}
+local u2690 = false
+local u2691 = "en"
+local u2692 = nil
+local u2693 = nil
+local u2694 = {}
+
+local function sourceFor(a1) -- Line: 1377; upvalues: English (val), u2693 (ref), u2692 (ref)
+    if type(a1) ~= "string" then
+        return English[a1]
+    end
+
+    if not u2693 then
+        u2692 = script:WaitForChild("ContextWords")
+        u2693 = require(u2692)
+    end
+
+    return u2693[a1]
+end
+
+local function namedValue(a1, a2)
+    -- Line: 1386
+    -- upvalues: English (val), u2693 (ref), u2692 (ref), u2694 (val), LangPacks (val)
+    local v1
+
+    if type(a2) == "string" then
+        if not u2693 then
+            u2692 = script:WaitForChild("ContextWords")
+            u2693 = require(u2692)
+        end
+
+        v1 = u2693[a2]
+    else
+        v1 = English[a2]
+    end
+
+    if v1 and a1 ~= "en" and a1 then
+        local v2 = u2694[a1]
+
+        if not v2 then
+            local v3 = LangPacks.Find(u2692, a1)
+
+            if not v3 then
+                return v1
+            end
+
+            u2694[a1] = (require(v3))
+        end
+
+        return v2[a2] or v1
+    end
+
+    return v1
+end
+
+function u2686.ById(a1, a2)
+    -- Line: 1399
+    -- upvalues: namedValue (val), TicketLocale (val), u64 (val), English (val), u2688 (val), LangPacks (val)
+    -- upvalues: Packs (val)
+    if type(a2) == "string" then
+        return (namedValue(TicketLocale.Resolve(a1), a2))
+    end
+
+    local v1 = u64[a2] or English[a2]
+
+    if v1 and a1 ~= "en" then
+        local v2 = math.floor((a2 - 1) / 160) + 1
+        local v3 = u2688[a1]
+
+        if not v3 then
+            u2688[a1] = {}
+        end
+
+        local v4 = v3[v2]
+
+        if not v4 then
+            local v5 = LangPacks.Find(Packs, a1)
+            local v6 = v5
+                and (v5:FindFirstChild((tostring(v2))) or v5:WaitForChild(tostring(v2), 5))
+
+            if not v6 then
+                return v1
+            end
+
+            v3[v2] = (require(v6))
+        end
+
+        return v4[(a2 - 1) % 160 + 1] or v1
+    end
+
+    return v1
+end
+
+function u2686.MatchesOriginal(a1, a2) -- Line: 1418; upvalues: English (val)
+    local v1 = false
+
+    if type(a1) == "number" then
+        v1 = false
+
+        if type(a2) == "string" then
+            v1 = English[a1] == a2
+        end
+    end
+
+    return v1
+end
+
+function u2686.Get(a1, a2) -- Line: 1422; upvalues: u40 (val), u2686 (val), TicketLocale (val)
+    local v1 = u40[a2]
+
+    if v1 then
+        return (u2686.ById(TicketLocale.Resolve(a1), v1))
+    end
+
+    return a2
+end
+
+local function live(a1) -- Line: 1427; upvalues: Players (val)
+    local LocalPlayer = Players.LocalPlayer
+    return LocalPlayer and (a1:IsDescendantOf(workspace) or a1:IsDescendantOf(LocalPlayer))
+end
+
+local u2707 = {
+    [2483] = 2,
+    [2488] = 2,
+    [2489] = 2,
+    [2492] = 4,
+    [2514] = 3,
+    [2515] = 2,
+    [2605] = 3,
+}
+local u2722 = {
+    one = {
+        ar = "آخر لاعب يصمد",
+        de = "Der letzte Spieler im Spiel",
+        es = "El último jugador en pie",
+        fil = "Ang huling matitirang manlalaro",
+        fr = "Le dernier joueur debout",
+        hi = "आखिरी बचे खिलाड़ी",
+        id = "Pemain terakhir yang bertahan",
+        it = "L’ultimo giocatore in piedi",
+        ja = "プレイヤー",
+        ko = "플레이어",
+        ms = "Pemain terakhir yang bertahan",
+        nl = "De laatste speler die overblijft",
+        pl = "Ostatni gracz na placu boju",
+        pt = "O último jogador de pé",
+        ru = "Последний выживший",
+        th = "ผู้เล่นคน",
+        tr = "Son kalan oyuncu",
+        vi = "Người chơi trụ lại cuối cùng",
+        zh = "玩家",
+        ["zh-hant"] = "玩家",
+    },
+    gang = {
+        ar = "آخر عصابة تصمد",
+        de = "Die letzte Gang im Spiel",
+        es = "La última banda en pie",
+        fil = "Ang huling matitirang gang",
+        fr = "Le dernier gang en lice",
+        hi = "आखिरी बचे गैंग",
+        id = "Geng terakhir yang bertahan",
+        it = "L’ultima gang in gara",
+        ja = "ギャング",
+        ko = "갱단",
+        ms = "Geng terakhir yang bertahan",
+        nl = "De laatste gang die overblijft",
+        pl = "Ostatni gang na placu boju",
+        pt = "A última gangue de pé",
+        ru = "Последняя оставшаяся банда",
+        th = "แก๊ง",
+        tr = "Son kalan çete",
+        vi = "Băng nhóm trụ lại cuối cùng",
+        zh = "帮派",
+        ["zh-hant"] = "幫派",
+    },
+}
+local u2765 = {
+    ["  ·  items on"] = {
+        ar = "  ·  العناصر مفعّلة",
+        de = "  ·  Items an",
+        es = "  ·  objetos activados",
+        fil = "  ·  may mga item",
+        fr = "  ·  objets activés",
+        hi = "  ·  आइटम चालू",
+        id = "  ·  item aktif",
+        it = "  ·  oggetti attivi",
+        ja = "  ·  アイテムあり",
+        ko = "  ·  아이템 사용",
+        ms = "  ·  item aktif",
+        nl = "  ·  voorwerpen aan",
+        pl = "  ·  z przedmiotami",
+        pt = "  ·  itens ativados",
+        ru = "  ·  с предметами",
+        th = "  ·  ใช้ไอเทมได้",
+        tr = "  ·  eşyalar açık",
+        vi = "  ·  cho phép vật phẩm",
+        zh = "  ·  道具已开启",
+        ["zh-hant"] = "  ·  道具已開啟",
+    },
+    [" You are invited!"] = {
+        ar = " وصلتك دعوة!",
+        de = " Du bist eingeladen!",
+        es = " ¡Tienes una invitación!",
+        fil = " Imbitado ka!",
+        fr = " Tu as reçu une invitation !",
+        hi = " तुम्हें बुलाया गया है!",
+        id = " Kamu diundang!",
+        it = " Hai un invito!",
+        ja = " 招待が届いています！",
+        ko = " 초대받았어요!",
+        ms = " Anda dijemput!",
+        nl = " Je bent uitgenodigd!",
+        pl = " Masz zaproszenie!",
+        pt = " Você recebeu um convite!",
+        ru = " У тебя есть приглашение!",
+        th = " คุณได้รับเชิญ!",
+        tr = " Davetlisin!",
+        vi = " Bạn được mời!",
+        zh = " 你已收到邀请！",
+        ["zh-hant"] = " 你已收到邀請！",
+    },
+    [", JOIN closes in %s"] = {
+        ar = "، ينتهي التسجيل خلال %s",
+        de = ", Anmeldung endet in %s",
+        es = ", inscripción abierta durante %s más",
+        fil = ", may %s pa para sumali",
+        fr = ", fin des inscriptions dans %s",
+        hi = ", शामिल होने के लिए %s बाकी",
+        id = ", pendaftaran ditutup dalam %s",
+        it = ", iscrizioni chiuse tra %s",
+        ja = "、参加締切まで%s",
+        ko = ", 참가 마감까지 %s",
+        ms = ", pendaftaran ditutup dalam %s",
+        nl = ", inschrijving sluit over %s",
+        pl = ", koniec zapisów za %s",
+        pt = ", inscrições fecham em %s",
+        ru = ", до конца набора: %s",
+        th = ", ปิดรับสมัครใน %s",
+        tr = ", katılımın bitmesine %s kaldı",
+        vi = ", còn %s để đăng ký",
+        zh = "，报名还剩 %s",
+        ["zh-hant"] = "，報名還剩 %s",
+    },
+    ["Invitation only"] = {
+        ar = "بدعوة فقط",
+        de = "Nur auf Einladung",
+        es = "Solo por invitación",
+        fil = "Para lang sa mga inimbitahan",
+        fr = "Sur invitation uniquement",
+        hi = "सिर्फ़ आमंत्रण पर",
+        id = "Khusus undangan",
+        it = "Solo su invito",
+        ja = "招待者限定",
+        ko = "초대 전용",
+        ms = "Jemputan sahaja",
+        nl = "Alleen op uitnodiging",
+        pl = "Tylko na zaproszenie",
+        pt = "Só por convite",
+        ru = "Только по приглашению",
+        th = "เฉพาะผู้ได้รับเชิญ",
+        tr = "Yalnızca davetle",
+        vi = "Chỉ dành cho người được mời",
+        zh = "仅限受邀者",
+        ["zh-hant"] = "僅限受邀者",
+    },
+    ["JOIN to fight. Only the event weapon works, your bag comes back when you are out."] = {
+        ar = "اضغط على «ادخل الساحة» للقتال. لا يعمل إلا سلاح الفعالية. تستعيد حقيبتك عند الخروج.",
+        de = "Wähle ARENA BETRETEN. Nur die Eventausrüstung funktioniert. Beim Verlassen bekommst du den Rucksack zurück.",
+        es = "Pulsa ENTRAR EN LA ARENA. Solo funciona el equipo del evento. Recuperas tu mochila al salir.",
+        fil = "Pindutin ang PUMASOK SA ARENA para lumaban. Armas lang ng event ang magagamit. Ibabalik ang bag mo paglabas.",
+        fr = "Choisis ENTRER DANS L’ARÈNE. Seul l’équipement de l’événement fonctionne. Tu récupères ton sac en sortant.",
+        hi = "लड़ने के लिए «अखाड़े में जाओ» दबाओ। सिर्फ़ इवेंट का हथियार चलेगा। बाहर आने पर बैग वापस मिलेगा।",
+        id = "Tekan MASUK ARENA untuk bertarung. Hanya senjata acara yang berfungsi. Tasmu kembali saat kamu keluar.",
+        it = "Scegli ENTRA NELL’ARENA. Funziona solo l’equipaggiamento dell’evento. Riavrai lo zaino all’uscita.",
+        ja = "「アリーナに参加」で参戦。使えるのはイベント用の装備のみ。退出時に持ち物が戻ります。",
+        ko = "‘경기장 참가’를 누르세요. 이벤트 장비만 사용할 수 있으며 퇴장하면 가방을 돌려받아요.",
+        ms = "Tekan MASUK ARENA untuk bertanding. Hanya senjata acara boleh digunakan. Anda dapat beg semula apabila keluar.",
+        nl = "Kies ARENA BETREDEN. Alleen de uitrusting van het evenement werkt. Bij vertrek krijg je je rugzak terug.",
+        pl = "Naciśnij „WEJDŹ NA ARENĘ”, by walczyć. Działa tylko broń z wydarzenia. Po wyjściu odzyskasz plecak.",
+        pt = "Toque em ENTRAR NA ARENA. Só o equipamento do evento funciona. Você recupera sua mochila ao sair.",
+        ru = "Нажми «НА АРЕНУ», чтобы вступить в бой. Доступно только оружие события. При выходе ты получишь рюкзак обратно.",
+        th = "กด “เข้าสนาม” เพื่อลงแข่ง ใช้ได้เฉพาะอาวุธของกิจกรรม เมื่อออกแล้วจะได้กระเป๋าคืน",
+        tr = "Dövüşmek için ARENAYA KATIL’a bas. Yalnızca etkinlik silahını kullanabilirsin. Çıkınca çantanı geri alırsın.",
+        vi = "Nhấn VÀO ĐẤU TRƯỜNG để thi đấu. Chỉ dùng được vũ khí sự kiện. Bạn sẽ nhận lại túi khi rời trận.",
+        zh = "按“加入竞技场”即可参赛。场内只能使用活动装备，离场后会归还背包。",
+        ["zh-hant"] = "按「加入競技場」即可參賽。場內只能使用活動裝備，離場後會歸還背包。",
+    },
+    ["LEAVE = forfeit, you are out for good."] = {
+        ar = "«غادر الساحة» يعني الانسحاب نهائيًا من هذه الجولة.",
+        de = "ARENA VERLASSEN = endgültig aus dieser Runde ausscheiden.",
+        es = "SALIR DE LA ARENA = abandono definitivo de esta partida.",
+        fil = "Kapag pinindot mo ang UMALIS SA ARENA, talo ka at hindi na makakabalik sa round na ito.",
+        fr = "QUITTER L’ARÈNE = abandon définitif de cette partie.",
+        hi = "«अखाड़ा छोड़ो» दबाने पर तुम हार मान लोगे और इस राउंड में वापस नहीं आ सकोगे।",
+        id = "Menekan KELUAR ARENA berarti menyerah dan tidak bisa kembali ke ronde ini.",
+        it = "ESCI DALL’ARENA = ritirati senza poter rientrare in partita.",
+        ja = "「アリーナを退出」で棄権となり、この試合には戻れません。",
+        ko = "‘경기장 나가기’를 누르면 기권 처리되어 이번 경기에 다시 참가할 수 없어요.",
+        ms = "Jika anda tekan KELUAR ARENA, anda menyerah dan tidak boleh kembali ke pusingan ini.",
+        nl = "ARENA VERLATEN = opgeven en niet meer terugkeren in deze ronde.",
+        pl = "Wybór „OPUŚĆ ARENĘ” oznacza rezygnację bez możliwości powrotu do tej rundy.",
+        pt = "SAIR DA ARENA = desistir sem poder voltar à partida.",
+        ru = "Нажмёшь «ПОКИНУТЬ АРЕНУ» — выйдешь из этого раунда без права вернуться.",
+        th = "กด “ออกจากสนาม” เท่ากับสละสิทธิ์ กลับเข้ารอบนี้ไม่ได้",
+        tr = "ARENADAN ÇIK düğmesine basarsan hükmen yenilirsin ve bu tura dönemezsin.",
+        vi = "Nhấn RỜI ĐẤU TRƯỜNG là bỏ cuộc và không thể trở lại vòng này.",
+        zh = "按“退出竞技场”即视为弃权，本场无法再次加入。",
+        ["zh-hant"] = "按「退出競技場」即視為棄權，本場無法再次加入。",
+    },
+    ["Picked gangs only"] = {
+        ar = "للعصابات المختارة فقط",
+        de = "Nur ausgewählte Gangs",
+        es = "Solo bandas seleccionadas",
+        fil = "Para lang sa mga napiling gang",
+        fr = "Réservé aux gangs sélectionnés",
+        hi = "सिर्फ़ चुने हुए गैंग के लिए",
+        id = "Khusus geng terpilih",
+        it = "Solo gang selezionate",
+        ja = "指定ギャング限定",
+        ko = "선정된 갱단 전용",
+        ms = "Untuk geng terpilih sahaja",
+        nl = "Alleen geselecteerde gangs",
+        pl = "Tylko wybrane gangi",
+        pt = "Só gangues selecionadas",
+        ru = "Только для выбранных банд",
+        th = "เฉพาะแก๊งที่เลือกไว้",
+        tr = "Yalnızca seçilen çeteler",
+        vi = "Chỉ dành cho băng nhóm được chọn",
+        zh = "仅限指定帮派",
+        ["zh-hant"] = "僅限指定幫派",
+    },
+}
+
+local function fragment(a1, a2) -- Line: 1633; upvalues: u2765 (val)
+    local v1 = u2765[a2]
+
+    if v1 then
+        return v1[a1] or a2
+    end
+
+    if type(a2) == "string" then
+        v1 = a2:match("^, JOIN closes in (.+)$")
+        local v2 = u2765[", JOIN closes in %s"]
+
+        if v1 and v2 and v2[a1] then
+            return string.format(v2[a1], v1)
+        end
+    end
+
+    return a2
+end
+
+local function format(a1, a2, a3, a4) -- Line: 1643; upvalues: u40 (val), u2707 (val), u2722 (val), u2765 (val)
+    if not a3 then
+        return a1
+    end
+
+    local v1 = a3
+
+    if a4 and a4 ~= "en" then
+        local v2, v3, v4
+        local v5 = u40[a2]
+        local v6 = u2707[v5]
+
+        if v6 then
+            local v7
+            v1 = table.clone(a3)
+
+            if a3[v6] == "s" then
+                v1[v6] = ""
+            end
+
+            if v5 ~= 2488 then
+                if v5 == 2492 then
+                    v3 = a3[5]
+                    v4 = u2765[v3]
+
+                    if v4 then
+                        v2 = v4[a4] or v3
+                    elseif type(v3) ~= "string" then
+                        v2 = v3
+                    else
+                        v4 = v3:match("^, JOIN closes in (.+)$")
+                        v7 = u2765[", JOIN closes in %s"]
+                        v2 = if not v4 then
+                            v3
+                        else
+                            if not v7 then
+                                v3
+                            else
+                                if not v7[a4] then v3 else string.format(v7[a4], v4)
+                    end
+
+                    v1[5] = v2
+                elseif v5 == 2514 then
+                    v3 = a3[1]
+                    v4 = u2765[v3]
+
+                    if v4 then
+                        v2 = v4[a4] or v3
+                    elseif type(v3) ~= "string" then
+                        v2 = v3
+                    else
+                        v4 = v3:match("^, JOIN closes in (.+)$")
+                        v7 = u2765[", JOIN closes in %s"]
+                        v2 = if not v4 then
+                            v3
+                        else
+                            if not v7 then
+                                v3
+                            else
+                                if not v7[a4] then v3 else string.format(v7[a4], v4)
+                    end
+
+                    v1[1] = v2
+                end
+            elseif u2722[a3[3]] then
+                v2 = u2722[a3[3]][a4] or a3[3]
+                v1[3] = v2
+                v3 = a3[5]
+                v4 = u2765[v3]
+
+                if v4 then
+                    v2 = v4[a4] or v3
+                elseif type(v3) ~= "string" then
+                    v2 = v3
+                else
+                    v4 = v3:match("^, JOIN closes in (.+)$")
+                    v7 = u2765[", JOIN closes in %s"]
+                    v2 = if not v4 then
+                        v3
+                    else
+                        if not v7 then
+                            v3
+                        else
+                            if not v7[a4] then v3 else string.format(v7[a4], v4)
+                end
+
+                v1[5] = v2
+            elseif v5 == 2492 then
+                v3 = a3[5]
+                v4 = u2765[v3]
+
+                if v4 then
+                    v2 = v4[a4] or v3
+                elseif type(v3) ~= "string" then
+                    v2 = v3
+                else
+                    v4 = v3:match("^, JOIN closes in (.+)$")
+                    v7 = u2765[", JOIN closes in %s"]
+                    v2 = if not v4 then
+                        v3
+                    else
+                        if not v7 then
+                            v3
+                        else
+                            if not v7[a4] then v3 else string.format(v7[a4], v4)
+                end
+
+                v1[5] = v2
+            elseif v5 == 2514 then
+                v3 = a3[1]
+                v4 = u2765[v3]
+
+                if v4 then
+                    v2 = v4[a4] or v3
+                elseif type(v3) ~= "string" then
+                    v2 = v3
+                else
+                    v4 = v3:match("^, JOIN closes in (.+)$")
+                    v7 = u2765[", JOIN closes in %s"]
+                    v2 = if not v4 then
+                        v3
+                    else
+                        if not v7 then
+                            v3
+                        else
+                            if not v7[a4] then v3 else string.format(v7[a4], v4)
+                end
+
+                v1[1] = v2
+            end
+        elseif v5 == 2500 then
+            local v8, v9, v10, v11
+            v1 = table.clone(a3)
+            v2 = {1, 3, 5}
+            v3 = nil
+            v4 = nil
+            local v12 = a4
+
+            for i, j in v2, v3, v4 do
+                v9 = a3[j]
+                v10 = u2765[v9]
+
+                if v10 then
+                    v8 = v10[v12] or v9
+                elseif type(v9) ~= "string" then
+                    v8 = v9
+                else
+                    v10 = v9:match("^, JOIN closes in (.+)$")
+                    v11 = u2765[", JOIN closes in %s"]
+                    v8 = if not v10 then
+                        v9
+                    else
+                        if not v11 then
+                            v9
+                        else
+                            if not v11[v12] then v9 else string.format(v11[v12], v10)
+                end
+
+                v1[j] = v8
+            end
+        end
+    end
+
+    local success, err = pcall(string.format, a1, (table.unpack(v1, 1, v1.n)))
+
+    if success then
+        return err
+    end
+
+    return string.format(a2, table.unpack(a3, 1, a3.n))
+end
+
+function u2686.ForPlayer(a1, a2, ...) -- Line: 1670; upvalues: u2686 (val), TicketLocale (val), format (val)
+    local v1 = u2686.Get(TicketLocale.For(a1), a2)
+
+    if select("#", ...) == 0 then
+        return v1
+    end
+
+    return (format(v1, a2, table.pack(...), TicketLocale.For(a1)))
+end
+
+local u2919 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function fieldsFor(a1) -- Line: 1678; upvalues: u2689 (val), u2919 (val)
+    local v1 = u2689[a1]
+
+    if not v1 then
+        u2689[a1] = {}
+        a1.Destroying:Once(function() -- Line: 1683; upvalues: u2689 (upval), a1 (val), u2919 (upval)
+            u2689[a1] = nil
+            u2919[a1] = nil
+        end)
+    end
+
+    return v1
+end
+
+local function direction(a1, a2, a3) -- Line: 1691; upvalues: u2919 (val), u2691 (ref)
+    if a2 ~= "Text" and a2 ~= "PlaceholderText" then
+        return
+    end
+
+    local v1 = u2919[a1]
+
+    if not v1 then
+        local Attribute = a1:GetAttribute("AuthoredOriginalTextAlignment")
+        local Attribute_2 = a1:GetAttribute("AuthoredOriginalTextDirection")
+        local v2 = {}
+        local TextXAlignment = not (type(Attribute) ~= "string")
+            and Enum.TextXAlignment:FromName(Attribute)
+            or a1.TextXAlignment
+        v2.alignment = TextXAlignment
+        local TextDirection = not (type(Attribute_2) ~= "string")
+            and Enum.TextDirection:FromName(Attribute_2)
+            or a1.TextDirection
+        v2.direction = TextDirection
+        v1 = v2
+
+        a1:SetAttribute("AuthoredOriginalTextAlignment", v1.alignment.Name)
+        a1:SetAttribute("AuthoredOriginalTextDirection", v1.direction.Name)
+
+        u2919[a1] = v1
+    end
+
+    local v3 = false
+
+    if u2691 == "ar" then
+        v3 = a3
+    end
+
+    a1.TextDirection = if not v3 then
+        v1.direction
+    else
+        if a2 ~= "PlaceholderText" then
+            Enum.TextDirection.RightToLeft
+        else
+            Enum.TextDirection.Auto
+
+    if v1.alignment == Enum.TextXAlignment.Left then
+        a1.TextXAlignment = if not v3 then v1.alignment else Enum.TextXAlignment.Right
+    end
+end
+
+local u2922 = {
+    [784] = "Add",
+    [1918] = "Add",
+    ["Shop.Promo"] = "Tag",
+    [871] = "Tag",
+    [2064] = "Label",
+    [1365] = "Idle",
+    [989] = "Body",
+    [2089] = "Hint",
+    [1720] = "PickLabel",
+    [1380] = "SortInactive",
+    [1429] = "SortKills",
+    [2290] = "Walk",
+    [1697] = "Title",
+    [2332] = "Label",
+    [851] = "Label",
+    [1579] = "Owner",
+    [1406] = "Label",
+    [1831] = "Reset",
+    [1142] = "Label",
+    [3009] = "Rarity",
+    [2310] = "TextLabel",
+    [1669] = "TextLabel",
+    [1425] = "KickRight",
+    [2419] = "When",
+    [1194] = "Rules",
+    [2422] = "Hint",
+    [1343] = "Sort",
+    [1541] = "TextLabel",
+    [2311] = "Title",
+    [2619] = "Title",
+    ["Emotes.Up"] = "RarityAsc",
+    ["Emotes.Down"] = "RarityDesc",
+}
+
+local function FitCaption(a1, a2) -- Line: 1715; upvalues: u2922 (val)
+    if u2922[a2] ~= a1.Name then
+        return
+    end
+
+    if not a1:IsA("TextButton") and not a1:IsA("TextLabel") then
+        return
+    end
+
+    if not a1.TextScaled and a1.AutomaticSize == Enum.AutomaticSize.None then
+        if a1:FindFirstAncestorWhichIsA("ScreenGui") and not a1:FindFirstChildWhichIsA("UITextSizeConstraint") then
+            local Text = a1.Text
+            task.defer(function() -- Line: 1720; upvalues: a1 (val), Text (val)
+                if a1.Parent
+                    and a1.Text == Text
+                    and not a1.TextFits
+                    and not a1.TextScaled then
+                    local AbsoluteSize = a1.AbsoluteSize
+                    local TextSize = a1.TextSize
+
+                    if not (AbsoluteSize.X < 2)
+                        and not (AbsoluteSize.Y < TextSize)
+                        and not (TextSize <= 10)
+                        and a1.AutomaticSize == Enum.AutomaticSize.None then
+                        if not a1.TextWrapped then
+                            local Y = AbsoluteSize.Y
+
+                            if TextSize * 2.2 <= Y then
+                                a1.TextWrapped = true
+                                task.wait()
+                            end
+                        end
+
+                        if a1.Parent
+                            and a1.Text == Text
+                            and not a1.TextFits
+                            and not a1.TextScaled
+                            and not a1:FindFirstChildWhichIsA("UITextSizeConstraint") then
+                            local v1 = Instance.new("UITextSizeConstraint")
+                            v1.Name = "LocaleCaptionLimit"
+                            v1.MaxTextSize = TextSize
+                            v1.MinTextSize = math.max(10, (math.floor(TextSize * 0.8)))
+                            v1.Parent = a1
+                            a1.TextScaled = true
+                        end
+                    end
+                end
+            end)
+        end
+    end
+end
+
+local function render(a1, a2, a3)
+    -- Line: 1739
+    -- upvalues: English (val), u2693 (ref), u2692 (ref), format (val), u2686 (val), u2691 (ref), u2687 (val)
+    -- upvalues: direction (val), FitCaption (val)
+    local v1
+
+    if a1:GetAttribute("SurfaceLocaleManaged") then
+        return
+    end
+
+    local v2 = a1[a2]
+    local id = a3.id
+
+    if type(id) == "string" then
+        if not u2693 then
+            u2692 = script:WaitForChild("ContextWords")
+            u2693 = require(u2692)
+        end
+
+        v1 = u2693[id]
+    else
+        v1 = English[id]
+    end
+
+    if v2 ~= v1 and v2 ~= a3.last then
+        return
+    end
+
+    local v3 = format(u2686.ById(u2691, a3.id), v1, a3.args, u2691)
+    a3.last = v3
+
+    if not a3.args then
+        a1:SetAttribute(u2687[a2] .. "Locale", u2691)
+    end
+
+    direction(a1, a2, true)
+
+    if v2 ~= v3 then
+        a1[a2] = v3
+    end
+
+    if a2 == "Text" then
+        FitCaption(a1, a3.id)
+    end
+end
+
+function u2686.Verbatim(a1, a2, a3) -- Line: 1752; upvalues: u2689 (val), u2687 (val), u2919 (val), direction (val)
+    local v1 = u2689[a1]
+
+    if v1 then
+        v1[a2] = nil
+    end
+
+    v1 = u2687[a2]
+
+    if v1 and a1:GetAttribute(v1 .. "Context") then
+        a1:SetAttribute(v1 .. "Context", nil)
+        a1:SetAttribute(v1 .. "Locale", nil)
+    end
+
+    if v1 and a1:GetAttribute(v1) then
+        a1:SetAttribute(v1, nil)
+        a1:SetAttribute(v1 .. "Locale", nil)
+    end
+
+    if u2919[a1] or a1:GetAttribute("AuthoredOriginalTextDirection") then
+        direction(a1, a2, false)
+    end
+
+    if a1:IsA("GuiBase2d") then
+        a1.AutoLocalize = false
+    end
+
+    a1[a2] = a3
+end
+
+local function scoped(a1, a2, a3) -- Line: 1770
+    local dispatch = 0
+
+    while true do
+        if dispatch < 35 then
+            if dispatch < 17 then
+                if dispatch < 8 then
+                    dispatch = if dispatch < 4 then
+                        if dispatch < 2 then
+                            if dispatch < 1 then
+                                if a2 ~= "Text" then 12 else 1
+                            else
+                                if a3 == 1030 then 3 else 2
+                        else
+                            if dispatch < 3 then
+                                if a3 ~= 1862 then 12 else 3
+                            else
+                                if not a1.Parent then 12 else 4
+                    else
+                        if dispatch < 6 then
+                            if dispatch < 5 then
+                                if a1.Parent.Name ~= "Sort" then 12 else 5
+                            else
+                                if not a1:FindFirstAncestor("Emotes") then 12 else 6
+                        else
+                            if dispatch < 7 then
+                                if a1.Name ~= "RarityAsc" then 9 else 7
+                            else
+                                if a3 ~= 1030 then 9 else 8
+                elseif dispatch < 12 then
+                    if not (dispatch < 10) then
+                        if not (dispatch < 11) then
+                            return "Emotes.Down"
+                        end
+
+                        dispatch = if a3 ~= 1862 then 12 else 11
+                    elseif dispatch < 9 then
+                        return "Emotes.Up"
+                    else
+                        dispatch = if a1.Name ~= "RarityDesc" then 12 else 10
+                    end
+                elseif dispatch < 14 then
+                    if not (dispatch < 13) then
+                        return nil
+                    end
+
+                    dispatch = if a2 == "Text" then 14 else 13
+                else
+                    dispatch = if dispatch < 15 then
+                        if a3 ~= 1933 then 20 else 15
+                    else
+                        if dispatch < 16 then
+                            if a1.Name ~= "Go" then 20 else 16
+                        else
+                            if not a1.Parent then 20 else 17
+                end
+            elseif dispatch < 26 then
+                if dispatch < 21 then
+                    if dispatch < 19 then
+                        dispatch = if dispatch < 18 then
+                            if a1.Parent.Name ~= "ReasonField" then 20 else 18
+                        else
+                            if not a1:FindFirstAncestor("Sentences") then 20 else 19
+                    elseif dispatch < 20 then
+                        return "Gang.Sentence"
+                    else
+                        dispatch = if a3 == 1425 then 22 else 21
+                    end
+                elseif dispatch < 23 then
+                    dispatch = if dispatch < 22 then
+                        if a3 ~= 2752 then 26 else 22
+                    else
+                        if a1.Name ~= "KickRight" then 26 else 23
+                elseif dispatch < 24 then
+                    dispatch = if not a1.Parent then 26 else 24
+                elseif dispatch < 25 then
+                    dispatch = if a1.Parent.Name ~= "Actions" then 26 else 25
+                else
+                    a1.TextWrapped = true
+                    dispatch = 26
+                end
+            elseif dispatch < 30 then
+                if dispatch < 28 then
+                    dispatch = if dispatch < 27 then
+                        if a3 ~= 1831 then 30 else 27
+                    else
+                        if a1.Name ~= "Reset" then 30 else 28
+                elseif dispatch < 29 then
+                    dispatch = if not a1:FindFirstAncestor("LimitRow") then 30 else 29
+                else
+                    a1.TextWrapped = true
+                    dispatch = 30
+                end
+            elseif dispatch < 32 then
+                dispatch = if dispatch < 31 then
+                    if a3 ~= 1557 then 35 else 31
+                else
+                    if not a1:FindFirstAncestor("StaffGui") then 35 else 32
+            elseif dispatch < 33 then
+                dispatch = if a1.Name == "Mute" then 34 else 33
+            else
+                if not (dispatch < 34) then
+                    return "Staff.Mute"
+                end
+
+                dispatch = if not a1:FindFirstAncestor("Mute") then 35 else 34
+            end
+        elseif dispatch < 52 then
+            if dispatch < 43 then
+                if dispatch < 39 then
+                    dispatch = if dispatch < 37 then
+                        if dispatch < 36 then
+                            if a3 ~= 1299 then 41 else 36
+                        else
+                            if a1.Name ~= "Title" then 41 else 37
+                    else
+                        if dispatch < 38 then
+                            if not a1.Parent then 41 else 38
+                        else
+                            if a1.Parent.Name ~= "Topbar" then 41 else 39
+                elseif dispatch < 41 then
+                    if not (dispatch < 40) then
+                        return "Shop.GiftNoun"
+                    end
+
+                    dispatch = if not a1:FindFirstAncestor("Gifting") then 41 else 40
+                else
+                    dispatch = if dispatch < 42 then
+                        if a3 ~= 804 then 45 else 42
+                    else
+                        if not a1:FindFirstAncestor("Cellule13") then 45 else 43
+                end
+            elseif dispatch < 47 then
+                if dispatch < 45 then
+                    if not (dispatch < 44) then
+                        return "Warning.Away"
+                    end
+
+                    dispatch = if not a1:FindFirstAncestor("TheMiner") then 45 else 44
+                else
+                    dispatch = if dispatch < 46 then
+                        if a3 ~= 870 then 49 else 46
+                    else
+                        if a1.Name ~= "Tag" then 49 else 47
+                end
+            elseif dispatch < 49 then
+                if not (dispatch < 48) then
+                    return "Shop.Promo"
+                end
+
+                dispatch = if not a1:FindFirstAncestor("Currency") then 49 else 48
+            else
+                dispatch = if dispatch < 50 then
+                    if a3 == 1655 then 51 else 50
+                else
+                    if dispatch < 51 then
+                        if a3 ~= 874 then 59 else 51
+                    else
+                        if not a1:FindFirstAncestor("Choose") then 59 else 52
+            end
+        elseif dispatch < 61 then
+            if dispatch < 56 then
+                if dispatch < 54 then
+                    dispatch = if dispatch < 53 then
+                        if not a1:FindFirstAncestor("Stance") then 59 else 53
+                    else
+                        if a1.Name ~= "Blood" then 56 else 54
+                else
+                    if not (dispatch < 55) then
+                        return "Gang.Blood"
+                    end
+
+                    dispatch = if a3 ~= 874 then 56 else 55
+                end
+            elseif dispatch < 58 then
+                dispatch = if dispatch < 57 then
+                    if a1.Name ~= "Open" then 59 else 57
+                else
+                    if a3 ~= 1655 then 59 else 58
+            elseif dispatch < 59 then
+                return "Gang.Open"
+            else
+                dispatch = if dispatch < 60 then
+                    if a3 == 1655 then 61 else 60
+                else
+                    if a3 ~= 956 then 69 else 61
+            end
+        elseif dispatch < 65 then
+            dispatch = if dispatch < 63 then
+                if dispatch < 62 then
+                    if not a1:FindFirstAncestor("StateRow") then 69 else 62
+                else
+                    if not a1:FindFirstAncestor("Recruit") then 69 else 63
+            else
+                if dispatch < 64 then
+                    if a1.Name ~= "Open" then 66 else 64
+                else
+                    if a3 ~= 1655 then 66 else 65
+        elseif not (dispatch < 67) then
+            if not (dispatch < 68) then
+                if not (dispatch < 69) then
+                    return nil
+                end
+
+                return "Gang.RecruitClosed"
+            end
+
+            dispatch = if a3 ~= 956 then 69 else 68
+        elseif dispatch < 66 then
+            return "Gang.RecruitOpen"
+        else
+            dispatch = if a1.Name ~= "Closed" then 69 else 67
+        end
+    end
+end
+
+local function assign(a1, a2, a3, a4, a5)
+    -- Line: 1798
+    -- upvalues: scoped (val), u40 (val), Players (val), u2687 (val), u2686 (val), format (val), u2690 (ref)
+    -- upvalues: fieldsFor (val), u2691 (ref), direction (val), FitCaption (val), CollectionService (val)
+    local v1 = a5 or scoped(a1, a2, u40[a3])
+    local v2 = v1 or u40[a3]
+
+    if v2 and Players.LocalPlayer and u2687[a2] then
+        if not u2690 then
+            u2686.Start()
+        end
+
+        local v3 = fieldsFor(a1)
+        local v4 = if a4 then nil else if not v1 then v2 else nil
+        local v5 = if not a4 then v1 else nil
+        local v6 = u2687[a2] .. "Context"
+
+        if a1:GetAttribute(v6) ~= v5 then
+            a1:SetAttribute(v6, v5)
+        end
+
+        if a1:GetAttribute(u2687[a2]) ~= v4 then
+            a1:SetAttribute(u2687[a2], v4)
+        end
+
+        v6 = format(u2686.ById(u2691, v2), a3, a4, u2691)
+        v3[a2] = {id = v2, last = v6, args = a4}
+
+        direction(a1, a2, true)
+
+        if a1:IsA("GuiBase2d") or a1:IsA("ProximityPrompt") then
+            a1.AutoLocalize = false
+        end
+
+        a1[a2] = v6
+
+        if a2 == "Text" then
+            FitCaption(a1, v2)
+        end
+
+        if not a4 then
+            a1:SetAttribute(u2687[a2] .. "Locale", u2691)
+
+            if not CollectionService:HasTag(a1, "PrisonRPAuthoredText") then
+                CollectionService:AddTag(a1, "PrisonRPAuthoredText")
+            end
+        end
+
+        return
+    end
+
+    u2686.Verbatim(a1, a2, format(a3, a3, a4))
+end
+
+function u2686.Set(a1, a2, a3) -- Line: 1828; upvalues: assign (val)
+    assign(a1, a2, a3, nil)
+end
+
+function u2686.SetFormat(a1, a2, a3, ...) -- Line: 1832; upvalues: assign (val)
+    assign(a1, a2, a3, table.pack(...))
+end
+
+function u2686.Named(a1, a2, ...)
+    -- Line: 1836
+    -- upvalues: English (val), u2693 (ref), u2692 (ref), namedValue (val), TicketLocale (val), format (val)
+    local v1
+
+    if type(a2) == "string" then
+        if not u2693 then
+            u2692 = script:WaitForChild("ContextWords")
+            u2693 = require(u2692)
+        end
+
+        v1 = u2693[a2]
+    else
+        v1 = English[a2]
+    end
+
+    if not v1 then
+        return a2
+    end
+
+    local v2 = namedValue(TicketLocale.Resolve(a1), a2)
+
+    if select("#", ...) == 0 then
+        return v2
+    end
+
+    return format(v2, v1, table.pack(...))
+end
+
+function u2686.NamedFor(a1, a2, ...) -- Line: 1844; upvalues: u2686 (val), TicketLocale (val)
+    return u2686.Named(TicketLocale.For(a1), a2, ...)
+end
+
+function u2686.SetNamed(a1, a2, a3, ...)
+    -- Line: 1848
+    -- upvalues: English (val), u2693 (ref), u2692 (ref), assign (val)
+    local v1
+
+    if type(a3) == "string" then
+        if not u2693 then
+            u2692 = script:WaitForChild("ContextWords")
+            u2693 = require(u2692)
+        end
+
+        v1 = u2693[a3]
+    else
+        v1 = English[a3]
+    end
+
+    if not v1 then
+        return
+    end
+
+    assign(a1, a2, v1, if select("#", ...) ~= 0 then table.pack(...) else nil, a3)
+end
+
+function u2686.Native(a1, a2) -- Line: 1855; upvalues: u2689 (val), English (val), u2693 (ref), u2692 (ref)
+    local v1 = u2689[a1]
+    local v2 = v1 and v1[a2]
+    v1 = a1[a2]
+
+    if v2 and v1 == v2.last then
+        local v3, v4
+        local id = v2.id
+
+        if type(id) == "string" then
+            if not u2693 then
+                u2692 = script:WaitForChild("ContextWords")
+                u2693 = require(u2692)
+            end
+
+            v3 = u2693[id]
+        else
+            v3 = English[id]
+        end
+
+        local id_2 = v2.id
+
+        if type(id_2) == "string" then
+            if not u2693 then
+                u2692 = script:WaitForChild("ContextWords")
+                u2693 = require(u2692)
+            end
+
+            v4 = u2693[id_2]
+        else
+            v4 = English[id_2]
+        end
+
+        local args = v2.args
+
+        if not args then
+            return v3
+        end
+
+        local v5 = args
+        local success, err = pcall(string.format, v3, (table.unpack(v5, 1, v5.n)))
+
+        if success then
+            return err
+        end
+
+        return (string.format(v4, table.unpack(args, 1, args.n)))
+    end
+
+    return v1
+end
+
+local u2996 = nil
+local u2997 = nil
+
+local function attach(a1)
+    -- Line: 1863
+    -- upvalues: Players (val), u2997 (ref), u2686 (val), u2691 (ref), u2996 (ref), fieldsFor (val), u2687 (val)
+    -- upvalues: scoped (val), English (val), u2693 (ref), u2692 (ref), TicketLocale (val), render (val)
+    local LocalPlayer = Players.LocalPlayer
+
+    if LocalPlayer
+        and (a1:IsDescendantOf(workspace) or a1:IsDescendantOf(LocalPlayer))
+        and not a1:IsA("ProximityPrompt")
+        and not a1:GetAttribute("SurfaceLocaleManaged") then
+        local Attribute_2, Attribute_3, u225, v1, v2, v3, v4, v5, v6, v7
+        local Attribute = a1:GetAttribute("GameTextId")
+
+        if Attribute ~= 1497 and Attribute ~= 1601 and Attribute ~= 2224 then
+            if Attribute ~= 1219 and Attribute ~= 2082 and Attribute ~= 2083 then
+                u225 = fieldsFor(a1)
+                v4 = nil
+                v5 = nil
+
+                for i, j in u2687, v4, v5 do
+                    Attribute_2 = a1:GetAttribute(j .. "Context") or a1:GetAttribute(j)
+                    v6 = Attribute_2
+
+                    if type(Attribute_2) == "number" then
+                        Attribute_2 = scoped(a1, i, Attribute_2) or Attribute_2
+                    end
+
+                    if Attribute_2 then
+                        if type(Attribute_2) == "string" then
+                            if not u2693 then
+                                u2692 = script:WaitForChild("ContextWords")
+                                u2693 = require(u2692)
+                            end
+
+                            v7 = u2693[Attribute_2]
+                        else
+                            v7 = English[Attribute_2]
+                        end
+
+                        if v7 and not u225[i] then
+                            if a1:IsA("GuiBase2d") then
+                                a1.AutoLocalize = false
+                            end
+
+                            Attribute_3 = a1:GetAttribute(j .. "Locale")
+                            v1 = if type(Attribute_3) ~= "string" then
+                                nil
+                            else
+                                u2686.ById(TicketLocale.Resolve(Attribute_3), Attribute_2)
+
+                            if v6 ~= Attribute_2 then
+                                v2 = a1[i]
+
+                                if type(v6) == "string" then
+                                    if not u2693 then
+                                        u2692 = script:WaitForChild("ContextWords")
+                                        u2693 = require(u2692)
+                                    end
+
+                                    v3 = u2693[v6]
+                                else
+                                    v3 = English[v6]
+                                end
+
+                                if v2 == v3 then
+                                    if type(v6) == "string" then
+                                        if not u2693 then
+                                            u2692 = script:WaitForChild("ContextWords")
+                                            u2693 = require(u2692)
+                                        end
+
+                                        v1 = u2693[v6]
+                                    else
+                                        v1 = English[v6]
+                                    end
+                                end
+                            end
+
+                            u225[i] = {id = Attribute_2, last = v1}
+                            render(a1, i, u225[i])
+
+                            ;(a1:GetPropertyChangedSignal(i)):Connect(function()
+                                -- Line: 1887
+                                -- upvalues: u225 (val), i (val), a1 (val), English (upval), u2693 (upval)
+                                -- upvalues: u2692 (upval), render (upval)
+                                local v1 = u225[i]
+
+                                if v1 then
+                                    local v2
+                                    local v3 = a1[i]
+                                    local id = v1.id
+
+                                    if type(id) == "string" then
+                                        if not u2693 then
+                                            u2692 = script:WaitForChild("ContextWords")
+                                            u2693 = require(u2692)
+                                        end
+
+                                        v2 = u2693[id]
+                                    else
+                                        v2 = English[id]
+                                    end
+
+                                    if v3 == v2 and a1[i] ~= v1.last then
+                                        render(a1, i, v1)
+                                    end
+                                end
+                            end)
+                        end
+                    end
+                end
+
+                return
+            end
+
+            if not u2996 then
+                u2996 = require(script:WaitForChild("MatchCopy"))
+            end
+
+            if u2996.Attach(a1, u2686, u2691) then
+                return
+            end
+
+            u225 = fieldsFor(a1)
+            v4 = nil
+            v5 = nil
+
+            for k, n in u2687, v4, v5 do
+                Attribute_2 = a1:GetAttribute(n .. "Context") or a1:GetAttribute(n)
+                v6 = Attribute_2
+
+                if type(Attribute_2) == "number" then
+                    Attribute_2 = scoped(a1, k, Attribute_2) or Attribute_2
+                end
+
+                if Attribute_2 then
+                    if type(Attribute_2) == "string" then
+                        if not u2693 then
+                            u2692 = script:WaitForChild("ContextWords")
+                            u2693 = require(u2692)
+                        end
+
+                        v7 = u2693[Attribute_2]
+                    else
+                        v7 = English[Attribute_2]
+                    end
+
+                    if v7 and not u225[k] then
+                        if a1:IsA("GuiBase2d") then
+                            a1.AutoLocalize = false
+                        end
+
+                        Attribute_3 = a1:GetAttribute(n .. "Locale")
+                        v1 = if type(Attribute_3) ~= "string" then
+                            nil
+                        else
+                            u2686.ById(TicketLocale.Resolve(Attribute_3), Attribute_2)
+
+                        if v6 ~= Attribute_2 then
+                            v2 = a1[k]
+
+                            if type(v6) == "string" then
+                                if not u2693 then
+                                    u2692 = script:WaitForChild("ContextWords")
+                                    u2693 = require(u2692)
+                                end
+
+                                v3 = u2693[v6]
+                            else
+                                v3 = English[v6]
+                            end
+
+                            if v2 == v3 then
+                                if type(v6) == "string" then
+                                    if not u2693 then
+                                        u2692 = script:WaitForChild("ContextWords")
+                                        u2693 = require(u2692)
+                                    end
+
+                                    v1 = u2693[v6]
+                                else
+                                    v1 = English[v6]
+                                end
+                            end
+                        end
+
+                        u225[k] = {id = Attribute_2, last = v1}
+                        render(a1, k, u225[k])
+
+                        ;(a1:GetPropertyChangedSignal(k)):Connect(function()
+                            -- Line: 1887
+                            -- upvalues: u225 (val), k (val), a1 (val), English (upval), u2693 (upval), u2692 (upval)
+                            -- upvalues: render (upval)
+                            local v1 = u225[k]
+
+                            if v1 then
+                                local v2
+                                local v3 = a1[k]
+                                local id = v1.id
+
+                                if type(id) == "string" then
+                                    if not u2693 then
+                                        u2692 = script:WaitForChild("ContextWords")
+                                        u2693 = require(u2692)
+                                    end
+
+                                    v2 = u2693[id]
+                                else
+                                    v2 = English[id]
+                                end
+
+                                if v3 == v2 and a1[k] ~= v1.last then
+                                    render(a1, k, v1)
+                                end
+                            end
+                        end)
+                    end
+                end
+            end
+
+            return
+        end
+
+        if not u2997 then
+            u2997 = require(script:WaitForChild("RankingCopy"))
+        end
+
+        if u2997.Attach(a1, u2686, u2691) then
+            return
+        end
+
+        if Attribute ~= 1219 and Attribute ~= 2082 and Attribute ~= 2083 then
+            u225 = fieldsFor(a1)
+            v4 = nil
+            v5 = nil
+
+            for m, i5 in u2687, v4, v5 do
+                Attribute_2 = a1:GetAttribute(i5 .. "Context") or a1:GetAttribute(i5)
+                v6 = Attribute_2
+
+                if type(Attribute_2) == "number" then
+                    Attribute_2 = scoped(a1, m, Attribute_2) or Attribute_2
+                end
+
+                if Attribute_2 then
+                    if type(Attribute_2) == "string" then
+                        if not u2693 then
+                            u2692 = script:WaitForChild("ContextWords")
+                            u2693 = require(u2692)
+                        end
+
+                        v7 = u2693[Attribute_2]
+                    else
+                        v7 = English[Attribute_2]
+                    end
+
+                    if v7 and not u225[m] then
+                        if a1:IsA("GuiBase2d") then
+                            a1.AutoLocalize = false
+                        end
+
+                        Attribute_3 = a1:GetAttribute(i5 .. "Locale")
+                        v1 = if type(Attribute_3) ~= "string" then
+                            nil
+                        else
+                            u2686.ById(TicketLocale.Resolve(Attribute_3), Attribute_2)
+
+                        if v6 ~= Attribute_2 then
+                            v2 = a1[m]
+
+                            if type(v6) == "string" then
+                                if not u2693 then
+                                    u2692 = script:WaitForChild("ContextWords")
+                                    u2693 = require(u2692)
+                                end
+
+                                v3 = u2693[v6]
+                            else
+                                v3 = English[v6]
+                            end
+
+                            if v2 == v3 then
+                                if type(v6) == "string" then
+                                    if not u2693 then
+                                        u2692 = script:WaitForChild("ContextWords")
+                                        u2693 = require(u2692)
+                                    end
+
+                                    v1 = u2693[v6]
+                                else
+                                    v1 = English[v6]
+                                end
+                            end
+                        end
+
+                        u225[m] = {id = Attribute_2, last = v1}
+                        render(a1, m, u225[m])
+
+                        ;(a1:GetPropertyChangedSignal(m)):Connect(function()
+                            -- Line: 1887
+                            -- upvalues: u225 (val), m (val), a1 (val), English (upval), u2693 (upval), u2692 (upval)
+                            -- upvalues: render (upval)
+                            local v1 = u225[m]
+
+                            if v1 then
+                                local v2
+                                local v3 = a1[m]
+                                local id = v1.id
+
+                                if type(id) == "string" then
+                                    if not u2693 then
+                                        u2692 = script:WaitForChild("ContextWords")
+                                        u2693 = require(u2692)
+                                    end
+
+                                    v2 = u2693[id]
+                                else
+                                    v2 = English[id]
+                                end
+
+                                if v3 == v2 and a1[m] ~= v1.last then
+                                    render(a1, m, v1)
+                                end
+                            end
+                        end)
+                    end
+                end
+            end
+
+            return
+        end
+
+        if not u2996 then
+            u2996 = require(script:WaitForChild("MatchCopy"))
+        end
+
+        if u2996.Attach(a1, u2686, u2691) then
+            return
+        end
+
+        u225 = fieldsFor(a1)
+        v4 = nil
+        v5 = nil
+
+        for i6, i7 in u2687, v4, v5 do
+            Attribute_2 = a1:GetAttribute(i7 .. "Context") or a1:GetAttribute(i7)
+            v6 = Attribute_2
+
+            if type(Attribute_2) == "number" then
+                Attribute_2 = scoped(a1, i6, Attribute_2) or Attribute_2
+            end
+
+            if Attribute_2 then
+                if type(Attribute_2) == "string" then
+                    if not u2693 then
+                        u2692 = script:WaitForChild("ContextWords")
+                        u2693 = require(u2692)
+                    end
+
+                    v7 = u2693[Attribute_2]
+                else
+                    v7 = English[Attribute_2]
+                end
+
+                if v7 and not u225[i6] then
+                    if a1:IsA("GuiBase2d") then
+                        a1.AutoLocalize = false
+                    end
+
+                    Attribute_3 = a1:GetAttribute(i7 .. "Locale")
+                    v1 = if type(Attribute_3) ~= "string" then
+                        nil
+                    else
+                        u2686.ById(TicketLocale.Resolve(Attribute_3), Attribute_2)
+
+                    if v6 ~= Attribute_2 then
+                        v2 = a1[i6]
+
+                        if type(v6) == "string" then
+                            if not u2693 then
+                                u2692 = script:WaitForChild("ContextWords")
+                                u2693 = require(u2692)
+                            end
+
+                            v3 = u2693[v6]
+                        else
+                            v3 = English[v6]
+                        end
+
+                        if v2 == v3 then
+                            if type(v6) == "string" then
+                                if not u2693 then
+                                    u2692 = script:WaitForChild("ContextWords")
+                                    u2693 = require(u2692)
+                                end
+
+                                v1 = u2693[v6]
+                            else
+                                v1 = English[v6]
+                            end
+                        end
+                    end
+
+                    u225[i6] = {id = Attribute_2, last = v1}
+                    render(a1, i6, u225[i6])
+
+                    ;(a1:GetPropertyChangedSignal(i6)):Connect(function()
+                        -- Line: 1887
+                        -- upvalues: u225 (val), i6 (val), a1 (val), English (upval), u2693 (upval), u2692 (upval)
+                        -- upvalues: render (upval)
+                        local v1 = u225[i6]
+
+                        if v1 then
+                            local v2
+                            local v3 = a1[i6]
+                            local id = v1.id
+
+                            if type(id) == "string" then
+                                if not u2693 then
+                                    u2692 = script:WaitForChild("ContextWords")
+                                    u2693 = require(u2692)
+                                end
+
+                                v2 = u2693[id]
+                            else
+                                v2 = English[id]
+                            end
+
+                            if v3 == v2 and a1[i6] ~= v1.last then
+                                render(a1, i6, v1)
+                            end
+                        end
+                    end)
+                end
+            end
+        end
+    end
+end
+
+function u2686.Start()
+    -- Line: 1897
+    -- upvalues: u2690 (ref), Players (val), u2691 (ref), TicketLocale (val), u2996 (ref), u2997 (ref), u2689 (val)
+    -- upvalues: render (val), CollectionService (val), attach (val)
+    if not u2690 and Players.LocalPlayer then
+        u2690 = true
+        local LocalPlayer = Players.LocalPlayer
+        u2691 = TicketLocale.For(LocalPlayer)
+
+        local function refresh()
+            -- Line: 1902
+            -- upvalues: TicketLocale (upval), LocalPlayer (val), u2691 (upval), u2996 (upval), u2997 (upval)
+            -- upvalues: u2689 (upval), render (upval)
+            local v1 = TicketLocale.For(LocalPlayer)
+
+            if v1 == u2691 then
+                return
+            end
+
+            u2691 = v1
+
+            if u2996 then
+                u2996.Refresh(u2691)
+            end
+
+            if u2997 then
+                u2997.Refresh(u2691)
+            end
+
+            local v2 = nil
+            local v3 = nil
+
+            for i, j in u2689, v2, v3 do
+                if i.Parent then
+                    for k, n in j do
+                        render(i, k, n)
+                    end
+                end
+            end
+        end
+
+        ;(LocalPlayer:GetAttributeChangedSignal("GuideLangOverride")):Connect(refresh)
+        ;(LocalPlayer:GetPropertyChangedSignal("LocaleId")):Connect(refresh)
+        ;(CollectionService:GetInstanceAddedSignal("PrisonRPAuthoredText")):Connect(attach)
+
+        LocalPlayer:WaitForChild("PlayerGui").DescendantAdded:Connect(function(a1)
+            -- Line: 1918
+            -- upvalues: CollectionService (upval), attach (upval)
+            if CollectionService:HasTag(a1, "PrisonRPAuthoredText") then
+                attach(a1)
+            end
+        end)
+
+        for i, j in CollectionService:GetTagged("PrisonRPAuthoredText") do
+            attach(j)
+        end
+    end
+end
+
+function u2686.Domain(a1, a2) -- Line: 1925; upvalues: u2686 (val)
+    local v1 = require(script:WaitForChild("Domains"))[a1]
+    local v2 = {}
+
+    for i, j in v1 do
+        v2[i] = (u2686.ById(a2, j))
+    end
+
+    return v2
+end
+
+return u2686
