@@ -1,0 +1,2384 @@
+00:44:45 -- 
+========== TITLE MODULES ==========
+00:44:45 -- MODULE:	ReplicatedStorage.Modules.IdleStyleConfig
+00:44:45 -- Styles = {
+00:44:45 --   1 = {
+00:44:45 --     Id = Marionette
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Mythic
+00:44:45 --     Order = 1
+00:44:45 --   }
+00:44:45 --   2 = {
+00:44:45 --     Id = Spotlight
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Mythic
+00:44:45 --     Order = 2
+00:44:45 --   }
+00:44:45 --   3 = {
+00:44:45 --     Id = Encore
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Legendary
+00:44:45 --     Order = 3
+00:44:45 --   }
+00:44:45 --   4 = {
+00:44:45 --     Id = Midnight
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Legendary
+00:44:45 --     Order = 4
+00:44:45 --   }
+00:44:45 --   5 = {
+00:44:45 --     Id = Still Water
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Legendary
+00:44:45 --     Order = 5
+00:44:45 --   }
+00:44:45 --   6 = {
+00:44:45 --     Id = Sovereign
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Legendary
+00:44:45 --     Order = 6
+00:44:45 --   }
+00:44:45 --   7 = {
+00:44:45 --     Id = Autograph
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Epic
+00:44:45 --     Order = 7
+00:44:45 --   }
+00:44:45 --   8 = {
+00:44:45 --     Id = Freeze Frame
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Epic
+00:44:45 --     Order = 8
+00:44:45 --   }
+00:44:45 --   9 = {
+00:44:45 --     Id = Conductor
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Epic
+00:44:45 --     Order = 9
+00:44:45 --   }
+00:44:45 --   10 = {
+00:44:45 --     Id = Drift
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Epic
+00:44:45 --     Order = 10
+00:44:45 --   }
+00:44:45 --   11 = {
+00:44:45 --     Id = Mirage
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Epic
+00:44:45 --     Order = 11
+00:44:45 --   }
+00:44:45 --   12 = {
+00:44:45 --     Id = Hype
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Rare
+00:44:45 --     Order = 12
+00:44:45 --   }
+00:44:45 --   13 = {
+00:44:45 --     Id = Facepalm
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Rare
+00:44:45 --     Order = 13
+00:44:45 --   }
+00:44:45 --   14 = {
+00:44:45 --     Id = Salute
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Rare
+00:44:45 --     Order = 14
+00:44:45 --   }
+00:44:45 --   15 = {
+00:44:45 --     Id = Time Check
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Uncommon
+00:44:45 --     Order = 15
+00:44:45 --   }
+00:44:45 --   16 = {
+00:44:45 --     Id = Side Stretch
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Uncommon
+00:44:45 --     Order = 16
+00:44:45 --   }
+00:44:45 --   17 = {
+00:44:45 --     Id = Slow Clap
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Uncommon
+00:44:45 --     Order = 17
+00:44:45 --   }
+00:44:45 --   18 = {
+00:44:45 --     Id = Headphones
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Uncommon
+00:44:45 --     Order = 18
+00:44:45 --   }
+00:44:45 --   19 = {
+00:44:45 --     Id = Lookout
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Common
+00:44:45 --     Order = 19
+00:44:45 --   }
+00:44:45 --   20 = {
+00:44:45 --     Id = Dust Off
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Common
+00:44:45 --     Order = 20
+00:44:45 --   }
+00:44:45 --   21 = {
+00:44:45 --     Id = Ear Check
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Common
+00:44:45 --     Order = 21
+00:44:45 --   }
+00:44:45 --   22 = {
+00:44:45 --     Id = Neck Roll
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Common
+00:44:45 --     Order = 22
+00:44:45 --   }
+00:44:45 -- }
+00:44:45 -- Exclusives = {
+00:44:45 --   1 = Vanguard
+00:44:45 --   2 = Afterhours
+00:44:45 -- }
+00:44:45 -- PackByKey = function: 0x8e633f55549c8e1d
+00:44:45 -- DEFAULT = Default
+00:44:45 -- Rarities = {
+00:44:45 --   Legendary = {
+00:44:45 --     Color = 1, 0.588235, 0.215686
+00:44:45 --     Text = 1, 0.784314, 0.431373
+00:44:45 --     Dark = 0.647059, 0.27451, 0.0784314
+00:44:45 --     Weight = 18
+00:44:45 --   }
+00:44:45 --   Common = {
+00:44:45 --     Color = 0.411765, 0.647059, 0.411765
+00:44:45 --     Text = 0.627451, 0.823529, 0.568627
+00:44:45 --     Dark = 0.156863, 0.411765, 0.313726
+00:44:45 --     Weight = 540
+00:44:45 --   }
+00:44:45 --   Epic = {
+00:44:45 --     Color = 0.54902, 0.215686, 1
+00:44:45 --     Text = 0.666667, 0.431373, 1
+00:44:45 --     Dark = 0.313726, 0.0784314, 0.647059
+00:44:45 --     Weight = 48
+00:44:45 --   }
+00:44:45 --   Mythic = {
+00:44:45 --     Color = 1, 0.313726, 0.705882
+00:44:45 --     Text = 1, 0.705882, 0.862745
+00:44:45 --     Dark = 0.627451, 0.117647, 0.392157
+00:44:45 --     Weight = 4
+00:44:45 --   }
+00:44:45 --   Uncommon = {
+00:44:45 --     Color = 0.235294, 0.686275, 0.647059
+00:44:45 --     Text = 0.509804, 0.882353, 0.843137
+00:44:45 --     Dark = 0.0980392, 0.372549, 0.392157
+00:44:45 --     Weight = 270
+00:44:45 --   }
+00:44:45 --   Rare = {
+00:44:45 --     Color = 0.470588, 0.568627, 0.72549
+00:44:45 --     Text = 0.627451, 0.705882, 1
+00:44:45 --     Dark = 0.27451, 0.333333, 0.431373
+00:44:45 --     Weight = 120
+00:44:45 --   }
+00:44:45 -- }
+00:44:45 -- HardPity = 300
+00:44:45 -- IsValid = function: 0xdb427e84a334d5f6
+00:44:45 -- Packs = {
+00:44:45 --   1 = {
+00:44:45 --     Price = 15
+00:44:45 --     Rolls = 1
+00:44:45 --     Key = Roll1
+00:44:45 --     ProductId = 3745077435
+00:44:45 --   }
+00:44:45 --   2 = {
+00:44:45 --     Price = 99
+00:44:45 --     Rolls = 10
+00:44:45 --     Key = Roll10
+00:44:45 --     ProductId = 3745077471
+00:44:45 --   }
+00:44:45 --   3 = {
+00:44:45 --     Price = 449
+00:44:45 --     Rolls = 50
+00:44:45 --     Key = Roll50
+00:44:45 --     ProductId = 3745077491
+00:44:45 --   }
+00:44:45 -- }
+00:44:45 -- FormatPercent = function: 0xfa404e918c7b3e14
+00:44:45 -- PackByProduct = function: 0x71425ada23c7df22
+00:44:45 -- Odds = function: 0x45ca9f676dc58473
+00:44:45 -- RarityOrder = {
+00:44:45 --   1 = Common
+00:44:45 --   2 = Uncommon
+00:44:45 --   3 = Rare
+00:44:45 --   4 = Epic
+00:44:45 --   5 = Legendary
+00:44:45 --   6 = Mythic
+00:44:45 -- }
+00:44:45 -- RecipeTiers = function: 0x43417e056d615be1
+00:44:45 -- PityRarity = Mythic
+00:44:45 -- ValidatePool = function: 0xa2ab742a262d9059
+00:44:45 -- Pools = function: 0x1a13d7cf2149c981
+00:44:45 -- IsExclusive = function: 0x1a42eedd21832dd6
+00:44:45 -- Folder = function: 0x393f6b6c75697af1
+00:44:45 -- Get = function: 0xb53f1714ecf0fcea
+00:44:45 -- MODULE:	ReplicatedStorage.Modules.CrosshairStyle
+00:44:45 -- Draw = function: 0xc992b3a83215496b
+00:44:45 -- Get = function: 0xdb70d6664850fee4
+00:44:45 -- Default = {
+00:44:45 --   Outline = true
+00:44:45 --   Lines = true
+00:44:45 --   Dynamic = true
+00:44:45 --   Color = FFFFFF
+00:44:45 --   Opacity = 100
+00:44:45 --   Gap = 5
+00:44:45 --   DotSize = 4
+00:44:45 --   Thickness = 2
+00:44:45 --   Dot = true
+00:44:45 --   Length = 8
+00:44:45 -- }
+00:44:45 -- Swatches = {
+00:44:45 --   1 = FFFFFF
+00:44:45 --   2 = 00FF66
+00:44:45 --   3 = FFE14D
+00:44:45 --   4 = 00E5FF
+00:44:45 --   5 = FF3B3B
+00:44:45 --   6 = FF4FD8
+00:44:45 --   7 = FF9A2E
+00:44:45 --   8 = 9B6BFF
+00:44:45 -- }
+00:44:45 -- Encode = function: 0x6198c11711ae6a9b
+00:44:45 -- Limits = {
+00:44:45 --   Thickness = {
+00:44:45 --     1 = 1
+00:44:45 --     2 = 6
+00:44:45 --   }
+00:44:45 --   Length = {
+00:44:45 --     1 = 2
+00:44:45 --     2 = 24
+00:44:45 --   }
+00:44:45 --   Opacity = {
+00:44:45 --     1 = 10
+00:44:45 --     2 = 100
+00:44:45 --   }
+00:44:45 --   Gap = {
+00:44:45 --     1 = 0
+00:44:45 --     2 = 24
+00:44:45 --   }
+00:44:45 --   DotSize = {
+00:44:45 --     1 = 2
+00:44:45 --     2 = 10
+00:44:45 --   }
+00:44:45 -- }
+00:44:45 -- Decode = function: 0x44b1bd5be0d080ce
+00:44:45 -- Clean = function: 0xcc379b0e0e266276
+00:44:45 -- MODULE:	ReplicatedStorage.Modules.BubbleStyles
+00:44:45 -- Order = {
+00:44:45 --   1 = Signature
+00:44:45 --   2 = Legend
+00:44:45 --   3 = OGVIP
+00:44:45 --   4 = Premium
+00:44:45 --   5 = Default
+00:44:45 --   6 = IconRuby
+00:44:45 --   7 = IconJade
+00:44:45 --   8 = IconAmber
+00:44:45 -- }
+00:44:45 -- Styles = {
+00:44:45 --   OGVIP = {
+00:44:45 --     Color = 1, 0.843137, 0.117647
+00:44:45 --     Text = OG VIP
+00:44:45 --   }
+00:44:45 --   IconRuby = {
+00:44:45 --     Color = 1, 0.321569, 0.454902
+00:44:45 --     Text = ICON Ruby
+00:44:45 --     Entrance = Rise
+00:44:45 --     Gradient = 1, 0.898039, 0.835294
+00:44:45 --   }
+00:44:45 --   IconJade = {
+00:44:45 --     Color = 0.176471, 0.878431, 0.623529
+00:44:45 --     Text = ICON Jade
+00:44:45 --     Entrance = Rise
+00:44:45 --     Gradient = 0.862745, 1, 0.909804
+00:44:45 --   }
+00:44:45 --   Legend = {
+00:44:45 --     Color = 0.529412, 0.509804, 1
+00:44:45 --     Text = Legend
+00:44:45 --     Entrance = Rise
+00:44:45 --   }
+00:44:45 --   IconAmber = {
+00:44:45 --     Color = 1, 0.623529, 0.211765
+00:44:45 --     Text = ICON Amber
+00:44:45 --     Entrance = Rise
+00:44:45 --     Gradient = 1, 0.960784, 0.768627
+00:44:45 --   }
+00:44:45 --   Default = {
+00:44:45 --     Text = White
+00:44:45 --   }
+00:44:45 --   Premium = {
+00:44:45 --     Color = 0.313726, 0.627451, 1
+00:44:45 --     Text = Premium
+00:44:45 --   }
+00:44:45 -- }
+00:44:45 -- MODULE:	ReplicatedStorage.Modules.NameTagStyle
+00:44:45 -- Rarities = {
+00:44:45 --   Legendary = 4
+00:44:45 --   Common = 1
+00:44:45 --   Epic = 3
+00:44:45 --   Mythic = 5
+00:44:45 --   Rare = 2
+00:44:45 -- }
+00:44:45 -- KindOf = function: 0x59e3d31eb8c61880
+00:44:45 -- Render = function: 0x435807e161532803
+00:44:45 -- Meta = function: 0xae72d7c910edb4c5
+00:44:45 -- ParseMeta = function: 0x78f120a82deaaa5c
+00:44:45 -- Strip = function: 0x5cd58a85612b4a53
+00:44:45 -- RarityLevel = function: 0x1bdecfcbfa5f6f22
+00:44:45 -- MODULE:	ReplicatedStorage.Modules.WalkStyleConfig
+00:44:45 -- Styles = {
+00:44:45 --   1 = {
+00:44:45 --     Id = Shuffle
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Mythic
+00:44:45 --     Order = 1
+00:44:45 --   }
+00:44:45 --   2 = {
+00:44:45 --     Id = Nonchalant
+00:44:45 --     Enabled = true
+00:44:45 --     Rarity = Mythic
+00:44:46 --     Order = 2
+00:44:46 --   }
+00:44:46 --   3 = {
+00:44:46 --     Id = Chibi
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Mythic
+00:44:46 --     Order = 3
+00:44:46 --   }
+00:44:46 --   4 = {
+00:44:46 --     Id = Moonstride
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Legendary
+00:44:46 --     Order = 4
+00:44:46 --   }
+00:44:46 --   5 = {
+00:44:46 --     Id = Right Pocket
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Legendary
+00:44:46 --     Order = 5
+00:44:46 --   }
+00:44:46 --   6 = {
+00:44:46 --     Id = Left Pocket
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Legendary
+00:44:46 --     Order = 6
+00:44:46 --   }
+00:44:46 --   7 = {
+00:44:46 --     Id = Both Pockets
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Legendary
+00:44:46 --     Order = 7
+00:44:46 --   }
+00:44:46 --   8 = {
+00:44:46 --     Id = Airplane
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Epic
+00:44:46 --     Order = 8
+00:44:46 --   }
+00:44:46 --   9 = {
+00:44:46 --     Id = Hulk
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Epic
+00:44:46 --     Order = 9
+00:44:46 --   }
+00:44:46 --   10 = {
+00:44:46 --     Id = Relaxed
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Epic
+00:44:46 --     Order = 10
+00:44:46 --   }
+00:44:46 --   11 = {
+00:44:46 --     Id = Elder
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Epic
+00:44:46 --     Order = 11
+00:44:46 --   }
+00:44:46 --   12 = {
+00:44:46 --     Id = Parade
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Rare
+00:44:46 --     Order = 12
+00:44:46 --   }
+00:44:46 --   13 = {
+00:44:46 --     Id = Formal
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Rare
+00:44:46 --     Order = 13
+00:44:46 --   }
+00:44:46 --   14 = {
+00:44:46 --     Id = Morgan
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Rare
+00:44:46 --     Order = 14
+00:44:46 --   }
+00:44:46 --   15 = {
+00:44:46 --     Id = Think
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Rare
+00:44:46 --     Order = 15
+00:44:46 --   }
+00:44:46 --   16 = {
+00:44:46 --     Id = Low Key
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Uncommon
+00:44:46 --     Order = 16
+00:44:46 --   }
+00:44:46 --   17 = {
+00:44:46 --     Id = Freezing
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Uncommon
+00:44:46 --     Order = 17
+00:44:46 --   }
+00:44:46 --   18 = {
+00:44:46 --     Id = Butler
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Uncommon
+00:44:46 --     Order = 18
+00:44:46 --   }
+00:44:46 --   19 = {
+00:44:46 --     Id = Shy
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Uncommon
+00:44:46 --     Order = 19
+00:44:46 --   }
+00:44:46 --   20 = {
+00:44:46 --     Id = Girl Boss
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Uncommon
+00:44:46 --     Order = 20
+00:44:46 --   }
+00:44:46 --   21 = {
+00:44:46 --     Id = Quickstep
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Common
+00:44:46 --     Order = 21
+00:44:46 --   }
+00:44:46 --   22 = {
+00:44:46 --     Id = Tomodachi
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Common
+00:44:46 --     Order = 22
+00:44:46 --   }
+00:44:46 --   23 = {
+00:44:46 --     Id = Shy Scared
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Common
+00:44:46 --     Order = 23
+00:44:46 --   }
+00:44:46 --   24 = {
+00:44:46 --     Id = Standard
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Common
+00:44:46 --     Order = 24
+00:44:46 --   }
+00:44:46 --   25 = {
+00:44:46 --     Id = Right Pocket Girl
+00:44:46 --     Enabled = true
+00:44:46 --     Rarity = Common
+00:44:46 --     Order = 25
+00:44:46 --   }
+00:44:46 -- }
+00:44:46 -- PackByKey = function: 0xc4b9c44cfb8ef056
+00:44:46 -- DEFAULT = Default
+00:44:46 -- Rarities = {
+00:44:46 --   Legendary = {
+00:44:46 --     Color = 1, 0.588235, 0.215686
+00:44:46 --     Text = 1, 0.784314, 0.431373
+00:44:46 --     Dark = 0.647059, 0.27451, 0.0784314
+00:44:46 --     Weight = 18
+00:44:46 --   }
+00:44:46 --   Common = {
+00:44:46 --     Color = 0.411765, 0.647059, 0.411765
+00:44:46 --     Text = 0.627451, 0.823529, 0.568627
+00:44:46 --     Dark = 0.156863, 0.411765, 0.313726
+00:44:46 --     Weight = 540
+00:44:46 --   }
+00:44:46 --   Epic = {
+00:44:46 --     Color = 0.54902, 0.215686, 1
+00:44:46 --     Text = 0.666667, 0.431373, 1
+00:44:46 --     Dark = 0.313726, 0.0784314, 0.647059
+00:44:46 --     Weight = 48
+00:44:46 --   }
+00:44:46 --   Mythic = {
+00:44:46 --     Color = 1, 0.313726, 0.705882
+00:44:46 --     Text = 1, 0.705882, 0.862745
+00:44:46 --     Dark = 0.627451, 0.117647, 0.392157
+00:44:46 --     Weight = 4
+00:44:46 --   }
+00:44:46 --   Uncommon = {
+00:44:46 --     Color = 0.235294, 0.686275, 0.647059
+00:44:46 --     Text = 0.509804, 0.882353, 0.843137
+00:44:46 --     Dark = 0.0980392, 0.372549, 0.392157
+00:44:46 --     Weight = 270
+00:44:46 --   }
+00:44:46 --   Rare = {
+00:44:46 --     Color = 0.470588, 0.568627, 0.72549
+00:44:46 --     Text = 0.627451, 0.705882, 1
+00:44:46 --     Dark = 0.27451, 0.333333, 0.431373
+00:44:46 --     Weight = 120
+00:44:46 --   }
+00:44:46 -- }
+00:44:46 -- HardPity = 300
+00:44:46 -- IsValid = function: 0xf9d5111627e3f5e4
+00:44:46 -- Packs = {
+00:44:46 --   1 = {
+00:44:46 --     Price = 15
+00:44:46 --     Rolls = 1
+00:44:46 --     Key = Roll1
+00:44:46 --     ProductId = 3720326158
+00:44:46 --   }
+00:44:46 --   2 = {
+00:44:46 --     Price = 99
+00:44:46 --     Rolls = 10
+00:44:46 --     Key = Roll10
+00:44:46 --     ProductId = 3720326216
+00:44:46 --   }
+00:44:46 --   3 = {
+00:44:46 --     Price = 449
+00:44:46 --     Rolls = 50
+00:44:46 --     Key = Roll50
+00:44:46 --     ProductId = 3720326335
+00:44:46 --   }
+00:44:46 -- }
+00:44:46 -- PackByProduct = function: 0x4f258f1ced0f1e80
+00:44:46 -- Pools = function: 0xccf1b1bb87b2aa76
+00:44:46 -- RarityOrder = {
+00:44:46 --   1 = Common
+00:44:46 --   2 = Uncommon
+00:44:46 --   3 = Rare
+00:44:46 --   4 = Epic
+00:44:46 --   5 = Legendary
+00:44:46 --   6 = Mythic
+00:44:46 -- }
+00:44:46 -- Odds = function: 0xc59ec75474899876
+00:44:46 -- PityRarity = Mythic
+00:44:46 -- RecipeTiers = function: 0x9fe6166be26ba508
+00:44:46 -- ValidatePool = function: 0x7ad7e1a6891dbac6
+00:44:46 -- FormatPercent = function: 0xb1a47ad79592cfa6
+00:44:46 -- Folder = function: 0x3aa22d572942b47b
+00:44:46 -- Get = function: 0xdb10bcaca923c26e
+00:44:46 -- MODULE:	ReplicatedStorage.Modules.TitleCatalog
+00:44:46 -- Categories = {
+00:44:46 --   1 = {
+00:44:46 --     Id = Gang
+00:44:46 --     Order = 1
+00:44:46 --     Name = Gang
+00:44:46 --     Desc = The tag of your gang, in its colors.
+00:44:46 --   }
+00:44:46 --   2 = {
+00:44:46 --     Id = Records
+00:44:46 --     Order = 2
+00:44:46 --     Name = Service Records
+00:44:46 --     Desc = Earned on duty, role by role, on this character.
+00:44:46 --   }
+00:44:46 --   3 = {
+00:44:46 --     Id = Seniority
+00:44:46 --     Order = 3
+00:44:46 --     Name = Seniority
+00:44:46 --     Desc = Earned with the level of your account. For life.
+00:44:46 --   }
+00:44:46 --   4 = {
+00:44:46 --     Id = Story
+00:44:46 --     Order = 4
+00:44:46 --     Name = Story
+00:44:46 --     Desc = Earned through the stories and the classes of the prison.
+00:44:46 --   }
+00:44:46 --   5 = {
+00:44:46 --     Id = Events
+00:44:46 --     Order = 5
+00:44:46 --     Name = Events
+00:44:46 --     Desc = Won during events. Most of them never come back.
+00:44:46 --   }
+00:44:46 --   6 = {
+00:44:46 --     Id = Seasons
+00:44:46 --     Order = 6
+00:44:46 --     Name = Seasons
+00:44:46 --     Desc = Earned with your rank in a monthly season (daily and weekly tasks). Kept for life.
+00:44:46 --   }
+00:44:46 --   7 = {
+00:44:46 --     Id = Wealth
+00:44:46 --     Order = 7
+00:44:46 --     Name = Wealth
+00:44:46 --     Desc = Bought here with prison cash. The price is the point.
+00:44:46 --   }
+00:44:46 --   8 = {
+00:44:46 --     Id = Supporters
+00:44:46 --     Order = 8
+00:44:46 --     Name = Supporters
+00:44:46 --     Desc = Game passes and donations.
+00:44:46 --   }
+00:44:46 --   9 = {
+00:44:46 --     Id = Staff
+00:44:46 --     Order = 9
+00:44:46 --     Name = Staff
+00:44:46 --     Desc = The PRISON RP team and its partners.
+00:44:46 --   }
+00:44:46 --   10 = {
+00:44:46 --     Id = Exclusive
+00:44:46 --     Order = 10
+00:44:46 --     Name = Exclusive
+00:44:46 --     Desc = Personal titles, given by the owner.
+00:44:46 --   }
+00:44:46 --   11 = {
+00:44:46 --     Id = Custom
+00:44:46 --     Order = 11
+00:44:46 --     Name = Custom
+00:44:46 --     Desc = Custom titles, given by the PRISON RP team.
+00:44:46 --   }
+00:44:46 --   12 = {
+00:44:46 --     Id = Special
+00:44:46 --     Order = 12
+00:44:46 --     Name = Special
+00:44:46 --     Desc = Other titles.
+00:44:46 --   }
+00:44:46 -- }
+00:44:46 -- Comma = function: 0x3bab4bd8e2d28adf
+00:44:46 -- RarityOf = function: 0xcfe2ac092f3bd796
+00:44:46 -- GradientHint = Gradients come with OG VIP, Premium, Legend or ICON VIP.
+00:44:46 -- EffectHints = {
+00:44:46 --   Hero = Comes with the [ Hero ] title
+00:44:46 --   ICON Lightning Ruby = ICON VIP game pass
+00:44:46 --   ICON Lightning Jade = ICON VIP game pass
+00:44:46 --   Legend = Legend game pass
+00:44:46 --   Faceless = Comes with the [ Faceless ] title
+00:44:46 --   Survivor = Comes with the [ Survivor ] title
+00:44:46 --   Sparkling = OG VIP game pass
+00:44:46 --   Legend Donor = Comes with the [ Legend Donor ] title
+00:44:46 --   ICON Lightning Amber = ICON VIP game pass
+00:44:46 --   Premium = Premium game pass
+00:44:46 --   Big Heart = Comes with the [ Great Heart ] title
+00:44:46 --   Bat Swarm = Comes with the [ Bunker Escapee ] title
+00:44:46 --   Donator = Comes with the [ Donator ] title
+00:44:46 -- }
+00:44:46 -- RarityNames = {
+00:44:46 --   1 = Common
+00:44:46 --   2 = Rare
+00:44:46 --   3 = Epic
+00:44:46 --   4 = Legendary
+00:44:46 --   5 = Mythic
+00:44:46 -- }
+00:44:46 -- CategoryById = {
+00:44:46 --   Seasons = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Gang = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Wealth = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Staff = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Records = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Supporters = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Events = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Special = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Custom = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Exclusive = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Story = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 --   Seniority = {
+00:44:46 --     <CIRCULAR>
+00:44:46 --   }
+00:44:46 -- }
+00:44:46 -- CustomPrefix = CT_
+00:44:46 -- IsZombie = function: 0x8fa4008a5ffa0579
+00:44:46 -- AnimationHints = {
+00:44:46 --   Glitch = PRISON RP developers
+00:44:46 --   Wave = OG VIP, Premium or Legend game pass
+00:44:46 --   Spring = OG VIP, Premium or Legend game pass
+00:44:46 --   ICON Pulse = ICON VIP game pass
+00:44:46 --   Bounce = OG VIP, Premium or Legend game pass
+00:44:46 -- }
+00:44:46 -- Hidden = {
+00:44:46 --   SR_Halloween2026_1 = true
+00:44:46 --   SR_Seniority_2 = true
+00:44:46 --   SR_Seniority_1 = true
+00:44:46 --   SR_HalloweenIndex_1 = true
+00:44:46 --   SR_Seniority_3 = true
+00:44:46 --   SR_Seniority_4 = true
+00:44:46 --   SR_Advent2026_1 = true
+00:44:46 --   SR_ChristmasIndex_1 = true
+00:44:46 --   SR_Education_1 = true
+00:44:46 -- }
+00:44:46 -- Prices = {
+00:44:46 --   CashHighRoller = 75000
+00:44:46 --   CashHustler = 25000
+00:44:46 --   CashBigShot = 200000
+00:44:46 --   CashMillionaire = 1000000
+00:44:46 --   CashKingpin = 500000
+00:44:46 -- }
+00:44:46 -- SRCounted = {
+00:44:46 --   SR_FishingMastery_4 = SR_FishingMastery_4
+00:44:46 --   Lifer = SR_Seniority_3
+00:44:46 --   SR_KitchenLegacy_1 = SR_KitchenLegacy_1
+00:44:46 --   SR_MasterOfTheHalls_3 = SR_MasterOfTheHalls_3
+00:44:46 --   SR_ClearConscience_1 = SR_ClearConscience_1
+00:44:46 --   SR_Smuggler_4 = SR_Smuggler_4
+00:44:46 --   SR_MasterOfTheHalls_4 = SR_MasterOfTheHalls_4
+00:44:46 --   SR_MiningMastery_3 = SR_MiningMastery_3
+00:44:46 --   SR_Gunsmith_2 = SR_Gunsmith_2
+00:44:46 --   SR_HippocraticOath_4 = SR_HippocraticOath_4
+00:44:46 --   SR_LongArmOfTheLaw_4 = SR_LongArmOfTheLaw_4
+00:44:46 --   Halloween2026 = SR_Halloween2026_1
+00:44:46 --   SR_GhostOfTheYard_2 = SR_GhostOfTheYard_2
+00:44:46 --   SR_GhostOfTheYard_3 = SR_GhostOfTheYard_3
+00:44:46 --   SR_LongArmOfTheLaw_1 = SR_LongArmOfTheLaw_1
+00:44:46 --   SR_MasterOfTheHalls_2 = SR_MasterOfTheHalls_2
+00:44:46 --   SR_Gunsmith_4 = SR_Gunsmith_4
+00:44:46 --   SR_NeverTheHole_3 = SR_NeverTheHole_3
+00:44:46 --   Old Timer = SR_Seniority_2
+00:44:46 --   SR_TurfWar_3 = SR_TurfWar_3
+00:44:46 --   SR_ClearConscience_2 = SR_ClearConscience_2
+00:44:46 --   SR_KitchenLegacy_2 = SR_KitchenLegacy_2
+00:44:46 --   SR_PrisonLegend_1 = SR_PrisonLegend_1
+00:44:46 --   SR_ExemplaryService_3 = SR_ExemplaryService_3
+00:44:46 --   SR_FishingMastery_3 = SR_FishingMastery_3
+00:44:46 --   SR_LongArmOfTheLaw_3 = SR_LongArmOfTheLaw_3
+00:44:46 --   SR_KitchenLegacy_3 = SR_KitchenLegacy_3
+00:44:46 --   HalloweenAngler = SR_HalloweenIndex_1
+00:44:46 --   SR_Gunsmith_1 = SR_Gunsmith_1
+00:44:46 --   SR_ModelInmate_1 = SR_ModelInmate_1
+00:44:46 --   SR_TurfWar_4 = SR_TurfWar_4
+00:44:46 --   SR_TurfWar_1 = SR_TurfWar_1
+00:44:46 --   SR_NeverTheHole_4 = SR_NeverTheHole_4
+00:44:46 --   SR_MasterOfTheHalls_1 = SR_MasterOfTheHalls_1
+00:44:46 --   SR_Smuggler_2 = SR_Smuggler_2
+00:44:46 --   SR_KitchenLegacy_4 = SR_KitchenLegacy_4
+00:44:46 --   SR_Gunsmith_3 = SR_Gunsmith_3
+00:44:46 --   SR_MiningMastery_4 = SR_MiningMastery_4
+00:44:46 --   SR_ExemplaryService_2 = SR_ExemplaryService_2
+00:44:46 --   SR_ExemplaryService_4 = SR_ExemplaryService_4
+00:44:46 --   SR_Smuggler_3 = SR_Smuggler_3
+00:44:46 --   SR_FishingMastery_1 = SR_FishingMastery_1
+00:44:46 --   Legend of the Block = SR_Seniority_4
+00:44:46 --   SR_ClearConscience_4 = SR_ClearConscience_4
+00:44:46 --   SR_Smuggler_1 = SR_Smuggler_1
+00:44:46 --   SR_BloodOath_3 = SR_BloodOath_3
+00:44:46 --   SR_BloodOath_4 = SR_BloodOath_4
+00:44:46 --   SR_ClearConscience_3 = SR_ClearConscience_3
+00:44:46 --   SR_HippocraticOath_2 = SR_HippocraticOath_2
+00:44:46 --   SR_MiningMastery_2 = SR_MiningMastery_2
+00:44:46 --   SR_MiningMastery_1 = SR_MiningMastery_1
+00:44:46 --   SR_ModelInmate_3 = SR_ModelInmate_3
+00:44:46 --   SR_GhostOfTheYard_1 = SR_GhostOfTheYard_1
+00:44:46 --   SR_ModelInmate_2 = SR_ModelInmate_2
+00:44:46 --   Veteran = SR_Seniority_1
+00:44:46 --   SR_LongArmOfTheLaw_2 = SR_LongArmOfTheLaw_2
+00:44:46 --   SR_FishingMastery_2 = SR_FishingMastery_2
+00:44:46 --   SR_BloodOath_2 = SR_BloodOath_2
+00:44:46 --   SR_HippocraticOath_3 = SR_HippocraticOath_3
+00:44:46 --   SR_GhostOfTheYard_4 = SR_GhostOfTheYard_4
+00:44:46 --   Graduate = SR_Education_1
+00:44:46 --   SR_HippocraticOath_1 = SR_HippocraticOath_1
+00:44:46 --   SR_NeverTheHole_1 = SR_NeverTheHole_1
+00:44:46 --   SR_ModelInmate_4 = SR_ModelInmate_4
+00:44:46 --   SR_ExemplaryService_1 = SR_ExemplaryService_1
+00:44:46 --   Advent2026 = SR_Advent2026_1
+00:44:46 --   SR_BloodOath_1 = SR_BloodOath_1
+00:44:46 --   SR_TurfWar_2 = SR_TurfWar_2
+00:44:46 --   ChristmasAngler = SR_ChristmasIndex_1
+00:44:46 --   SR_NeverTheHole_2 = SR_NeverTheHole_2
+00:44:46 -- }
+00:44:46 -- Info = function: 0x8c956c3468395e82
+00:44:46 -- BubbleHints = {
+00:44:46 --   Legend = Legend game pass
+00:44:46 --   OGVIP = OG VIP game pass
+00:44:46 --   Premium = Premium game pass
+00:44:46 -- }
+00:44:46 -- ZombiePrefix = ZombieSlayer2026_
+00:44:46 -- ZombieKey = function: 0xed7045b396c15c22
+00:44:46 -- RarityLevels = {
+00:44:46 --   Legendary = 4
+00:44:46 --   Common = 1
+00:44:46 --   Epic = 3
+00:44:46 --   Mythic = 5
+00:44:46 --   Rare = 2
+00:44:46 -- }
+00:44:46 -- MODULE:	ReplicatedStorage.Modules.FightingStyles
+00:44:46 -- Order = {
+00:44:46 --   1 = Default
+00:44:46 --   2 = Boxing
+00:44:46 --   3 = MuayThai
+00:44:46 --   4 = Wrestling
+00:44:46 --   5 = Kickboxing
+00:44:46 --   6 = PrisonBrawler
+00:44:46 --   7 = Titan
+00:44:46 --   8 = BlackFlash
+00:44:46 --   9 = UpperMoon
+00:44:46 --   10 = Disrespect
+00:44:46 --   11 = Saiyan
+00:44:46 --   12 = Hakuda
+00:44:46 --   13 = Manji
+00:44:46 --   14 = DarkSlayer
+00:44:46 --   15 = Barrage
+00:44:46 --   16 = ChainReaper
+00:44:46 --   17 = Spartan
+00:44:46 --   18 = Voltage
+00:44:46 --   19 = Executioner
+00:44:46 --   20 = Omni
+00:44:46 --   21 = Reaper
+00:44:46 --   22 = Mauler
+00:44:46 --   23 = Grappler
+00:44:46 --   24 = FlashKick
+00:44:46 -- }
+00:44:46 -- DEFAULT = Default
+00:44:46 -- ComboText = function: 0x9a4690ca6624dc01
+00:44:46 -- EXAM_RETRY = 180
+00:44:46 -- List = {
+00:44:46 --   Omni = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Omni
+00:44:46 --     Owner = true
+00:44:46 --     Description = Defensive art. Grab finisher: Omni Grab, the longest beatdown.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 2
+00:44:46 --       Control = 5
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Disrespect = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Disrespect
+00:44:46 --     Owner = true
+00:44:46 --     Description = Three heavy swings and a monster combo. Finisher: Disrespect.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 2
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 5
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Reaper = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Reaper
+00:44:46 --     Owner = true
+00:44:46 --     Description = Clean four-hit set. Grab finisher: Death Grip.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 4
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   BlackFlash = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Black Flash
+00:44:46 --     Owner = true
+00:44:46 --     Description = Wild swings into a beatdown, downslam heavy. Finisher: Black Flash.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 4
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Boxing = {
+00:44:46 --     Cash = 5000
+00:44:46 --     Description = Jab, cross, hook. The fastest hands, the widest parry and a counter that punishes every mistake, but lighter hits.
+00:44:46 --     Exam = {
+00:44:46 --       Difficulty = spar_easy
+00:44:46 --       HitsToPass = 6
+00:44:46 --       HitsToFail = 10
+00:44:46 --     }
+00:44:46 --     Coach = Strudel
+00:44:46 --     Special = Counter: after a parry, your next clean punch within 1.5 s hits 50% harder. Widest parry window.
+00:44:46 --     RobuxPrice = 399
+00:44:46 --     Lessons = {
+00:44:46 --       1 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LL
+00:44:46 --           2 = LLL
+00:44:46 --         }
+00:44:46 --         Seconds = 75
+00:44:46 --         Title = The basic combination
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 5
+00:44:46 --       }
+00:44:46 --       2 = {
+00:44:46 --         Guards = 6
+00:44:46 --         Title = Keep your guard up
+00:44:46 --         Taken = 5
+00:44:46 --         Kind = Defense
+00:44:46 --         Parries = 1
+00:44:46 --         Seconds = 90
+00:44:46 --       }
+00:44:46 --       3 = {
+00:44:46 --         Bag = 2
+00:44:46 --         Title = Roadwork
+00:44:46 --         Kind = Conditioning
+00:44:46 --         Run = 1
+00:44:46 --         Seconds = 450
+00:44:46 --       }
+00:44:46 --       4 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LLH
+00:44:46 --           2 = LLL
+00:44:46 --           3 = LH
+00:44:46 --         }
+00:44:46 --         Seconds = 90
+00:44:46 --         Title = Combination and uppercut
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 5
+00:44:46 --       }
+00:44:46 --     }
+00:44:46 --     Enroll = 1500
+00:44:46 --     Role = Speed
+00:44:46 --     Name = Boxing
+00:44:46 --     Diploma = 3500
+00:44:46 --     ProductId = 3718340699
+00:44:46 --     Level = 15
+00:44:46 --     Rest = 600
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 5
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 2
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   MuayThai = {
+00:44:46 --     Cash = 18000
+00:44:46 --     Description = Elbows, knees and kicks. Every strike hurts more, each one recovers slower.
+00:44:46 --     Exam = {
+00:44:46 --       Difficulty = spar_normal
+00:44:46 --       HitsToPass = 6
+00:44:46 --       HitsToFail = 7
+00:44:46 --     }
+00:44:46 --     Coach = Kru Somchai
+00:44:46 --     Special = Leg kick: the last strike of your combo slows him down for 2.5 s. Nobody backs away from you.
+00:44:46 --     RobuxPrice = 499
+00:44:46 --     Lessons = {
+00:44:46 --       1 = {
+00:44:46 --         Seconds = 330
+00:44:46 --         Title = Morning run
+00:44:46 --         PushUps = 40
+00:44:46 --         Kind = Conditioning
+00:44:46 --         Run = 1
+00:44:46 --       }
+00:44:46 --       2 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LLLL
+00:44:46 --           2 = LL
+00:44:46 --         }
+00:44:46 --         Seconds = 90
+00:44:46 --         Title = Knees and elbows
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 5
+00:44:46 --       }
+00:44:46 --       3 = {
+00:44:46 --         Guards = 6
+00:44:46 --         Title = Check the kick
+00:44:46 --         Taken = 5
+00:44:46 --         Kind = Defense
+00:44:46 --         Parries = 2
+00:44:46 --         Seconds = 100
+00:44:46 --       }
+00:44:46 --       4 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LLH
+00:44:46 --           2 = LLLL
+00:44:46 --         }
+00:44:46 --         Seconds = 100
+00:44:46 --         Title = The finisher
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 6
+00:44:46 --       }
+00:44:46 --       5 = {
+00:44:46 --         Difficulty = spar_easy
+00:44:46 --         HitsToPass = 4
+00:44:46 --         Title = Clinch sparring
+00:44:46 --         Kind = Spar
+00:44:46 --         Seconds = 90
+00:44:46 --         HitsToFail = 8
+00:44:46 --       }
+00:44:46 --     }
+00:44:46 --     Enroll = 5500
+00:44:46 --     Role = Damage
+00:44:46 --     Name = Muay Thai
+00:44:46 --     Diploma = 12500
+00:44:46 --     ProductId = 3718340733
+00:44:46 --     Level = 30
+00:44:46 --     Rest = 600
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 2
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 5
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Mauler = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Mauler
+00:44:46 --     Owner = true
+00:44:46 --     Description = Elbows and wide swings. Grab finisher: Mauler Slam.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 2
+00:44:46 --       Control = 3
+00:44:46 --       Power = 5
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   UpperMoon = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Upper Moon
+00:44:46 --     Owner = true
+00:44:46 --     Description = Kick chain and a destroyer heavy. Finisher: Akaza.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 5
+00:44:46 --       Control = 2
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   PrisonBrawler = {
+00:44:46 --     Cash = 24000
+00:44:46 --     Description = Gang style. Three heavy swings and the hardest heavy in the prison, and a jab won't stop it.
+00:44:46 --     Gang = true
+00:44:46 --     Coach = Old Saint
+00:44:46 --     Special = Iron chin: while you wind up your heavy, punches don't stop you and only do half damage. A parry or a heavy still does.
+00:44:46 --     Exam = {
+00:44:46 --       Difficulty = spar_hard
+00:44:46 --       HitsToPass = 6
+00:44:46 --       HitsToFail = 7
+00:44:46 --     }
+00:44:46 --     Lessons = {
+00:44:46 --       1 = {
+00:44:46 --         Seconds = 300
+00:44:46 --         Title = Yard workout
+00:44:46 --         PushUps = 40
+00:44:46 --         Kind = Conditioning
+00:44:46 --         Bench = 1
+00:44:46 --         PullUps = 1
+00:44:46 --       }
+00:44:46 --       2 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LLL
+00:44:46 --           2 = LL
+00:44:46 --         }
+00:44:46 --         Seconds = 90
+00:44:46 --         Title = Haymakers
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 5
+00:44:46 --       }
+00:44:46 --       3 = {
+00:44:46 --         Guards = 6
+00:44:46 --         Title = Take it, give it back
+00:44:46 --         Taken = 6
+00:44:46 --         Kind = Defense
+00:44:46 --         Parries = 1
+00:44:46 --         Seconds = 100
+00:44:46 --       }
+00:44:46 --       4 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LH
+00:44:46 --           2 = LLL
+00:44:46 --           3 = H
+00:44:46 --         }
+00:44:46 --         Seconds = 100
+00:44:46 --         Title = The charged punch
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 5
+00:44:46 --       }
+00:44:46 --       5 = {
+00:44:46 --         Difficulty = spar_easy
+00:44:46 --         HitsToPass = 4
+00:44:46 --         Title = Cell block sparring
+00:44:46 --         Kind = Spar
+00:44:46 --         Seconds = 90
+00:44:46 --         HitsToFail = 8
+00:44:46 --       }
+00:44:46 --     }
+00:44:46 --     Enroll = 7000
+00:44:46 --     Role = Brute force
+00:44:46 --     Name = Prison Brawler
+00:44:46 --     Diploma = 17000
+00:44:46 --     GangTier = 3
+00:44:46 --     Level = 25
+00:44:46 --     Rest = 600
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 2
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 5
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Manji = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Manji
+00:44:46 --     Owner = true
+00:44:46 --     Description = Endless kick chain. Finisher: Manji Kick.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 5
+00:44:46 --       Reach = 4
+00:44:46 --       Control = 3
+00:44:46 --       Power = 2
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   FlashKick = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Flash Kick
+00:44:46 --     Owner = true
+00:44:46 --     Description = Five-kick chain. Finisher: Flash Kick.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 5
+00:44:46 --       Reach = 4
+00:44:46 --       Control = 2
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Wrestling = {
+00:44:46 --     Cash = 30000
+00:44:46 --     Description = Grind them down: longer stuns, and a takedown that goes through a held guard.
+00:44:46 --     Exam = {
+00:44:46 --       Difficulty = spar_normal
+00:44:46 --       HitsToPass = 7
+00:44:46 --       HitsToFail = 7
+00:44:46 --     }
+00:44:46 --     Coach = Big Moe
+00:44:46 --     Special = Takedown: your heavy grabs him through a held guard and slams him to the ground. A parry or a hit during your wind-up stops it.
+00:44:46 --     RobuxPrice = 599
+00:44:46 --     Lessons = {
+00:44:46 --       1 = {
+00:44:46 --         Seconds = 300
+00:44:46 --         Title = Build the base
+00:44:46 --         PushUps = 50
+00:44:46 --         Kind = Conditioning
+00:44:46 --         Bench = 2
+00:44:46 --       }
+00:44:46 --       2 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LLLL
+00:44:46 --           2 = LL
+00:44:46 --         }
+00:44:46 --         Seconds = 90
+00:44:46 --         Title = Short strikes
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 5
+00:44:46 --       }
+00:44:46 --       3 = {
+00:44:46 --         Guards = 7
+00:44:46 --         Title = Stay standing
+00:44:46 --         Taken = 5
+00:44:46 --         Kind = Defense
+00:44:46 --         Parries = 2
+00:44:46 --         Seconds = 110
+00:44:46 --       }
+00:44:46 --       4 = {
+00:44:46 --         Seconds = 270
+00:44:46 --         Title = Grip strength
+00:44:46 --         Kind = Conditioning
+00:44:46 --         Bench = 1
+00:44:46 --         PullUps = 2
+00:44:46 --       }
+00:44:46 --       5 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LLH
+00:44:46 --           2 = LLLL
+00:44:46 --           3 = LH
+00:44:46 --         }
+00:44:46 --         Seconds = 110
+00:44:46 --         Title = Into the slam
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 6
+00:44:46 --       }
+00:44:46 --       6 = {
+00:44:46 --         Difficulty = spar_easy
+00:44:46 --         HitsToPass = 4
+00:44:46 --         Title = Takedown sparring
+00:44:46 --         Kind = Spar
+00:44:46 --         Seconds = 90
+00:44:46 --         HitsToFail = 8
+00:44:46 --       }
+00:44:46 --     }
+00:44:46 --     Enroll = 9000
+00:44:46 --     Role = Control
+00:44:46 --     Name = Wrestling
+00:44:46 --     Diploma = 21000
+00:44:46 --     ProductId = 3718340768
+00:44:46 --     Level = 45
+00:44:46 --     Rest = 600
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 2
+00:44:46 --       Control = 5
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Titan = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Titan
+00:44:46 --     Owner = true
+00:44:46 --     Description = Slow crushing blows and a chase slam. Finisher: Crush Grab.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 1
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 4
+00:44:46 --       Power = 5
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Grappler = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Grappler
+00:44:46 --     Owner = true
+00:44:46 --     Description = Quick jab chain. Grab finisher: neck snap and throw.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 4
+00:44:46 --       Reach = 2
+00:44:46 --       Control = 4
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Saiyan = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Saiyan
+00:44:46 --     Owner = true
+00:44:46 --     Description = Rush combo, overhead smash, rocket punch. Grab finisher: Combo Punch Grab.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 4
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 4
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Executioner = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Executioner
+00:44:46 --     Owner = true
+00:44:46 --     Description = Heavy palm strikes. Grab finisher: Collar Barrage.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 2
+00:44:46 --       Reach = 2
+00:44:46 --       Control = 4
+00:44:46 --       Power = 5
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Voltage = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Voltage
+00:44:46 --     Owner = true
+00:44:46 --     Description = Electric boxer: jab, cross, hook, voltage blast. Grab finisher: Volt Charge.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 4
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Spartan = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Spartan
+00:44:46 --     Owner = true
+00:44:46 --     Description = Thai clinch strikes. Finisher: Spartan Kick.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 4
+00:44:46 --       Control = 3
+00:44:46 --       Power = 4
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Default = {
+00:44:46 --     Role = Balanced
+00:44:46 --     Name = Street
+00:44:46 --     Free = true
+00:44:46 --     Special = Balanced: a four-hit combo, a solid heavy and no weak spot.
+00:44:46 --     Description = Prison yard fighting. Four-hit combo and a solid heavy. Everyone starts here.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   ChainReaper = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Chain Reaper
+00:44:46 --     Owner = true
+00:44:46 --     Description = Leg kicks into a mauler run. Finisher: Chain Bound.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 5
+00:44:46 --       Control = 3
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Kickboxing = {
+00:44:46 --     Cash = 42000
+00:44:46 --     Description = Punches into kicks: you hit them from further away than anyone else, and your heavy pushes them back.
+00:44:46 --     Exam = {
+00:44:46 --       Difficulty = spar_hard
+00:44:46 --       HitsToPass = 6
+00:44:46 --       HitsToFail = 8
+00:44:46 --     }
+00:44:46 --     Coach = Viktor
+00:44:46 --     Special = Push kick: your heavy sends him back, and your strikes land from further away than any other style.
+00:44:46 --     RobuxPrice = 799
+00:44:46 --     Lessons = {
+00:44:46 --       1 = {
+00:44:46 --         Bag = 1
+00:44:46 --         Title = Warm-up
+00:44:46 --         Kind = Conditioning
+00:44:46 --         Run = 1
+00:44:46 --         Seconds = 360
+00:44:46 --       }
+00:44:46 --       2 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LL
+00:44:46 --         }
+00:44:46 --         Seconds = 75
+00:44:46 --         Title = The one-two
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 6
+00:44:46 --       }
+00:44:46 --       3 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LLLL
+00:44:46 --           2 = LL
+00:44:46 --         }
+00:44:46 --         Seconds = 90
+00:44:46 --         Title = Punches into kicks
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 5
+00:44:46 --       }
+00:44:46 --       4 = {
+00:44:46 --         Guards = 7
+00:44:46 --         Title = Distance
+00:44:46 --         Taken = 5
+00:44:46 --         Kind = Defense
+00:44:46 --         Parries = 2
+00:44:46 --         Seconds = 110
+00:44:46 --       }
+00:44:46 --       5 = {
+00:44:46 --         Bag = 2
+00:44:46 --         Title = Legs and lungs
+00:44:46 --         Seconds = 480
+00:44:46 --         Kind = Conditioning
+00:44:46 --         Run = 1
+00:44:46 --         PullUps = 1
+00:44:46 --       }
+00:44:46 --       6 = {
+00:44:46 --         Combos = {
+00:44:46 --           1 = LLH
+00:44:46 --           2 = LLLL
+00:44:46 --           3 = H
+00:44:46 --         }
+00:44:46 --         Seconds = 110
+00:44:46 --         Title = The roundhouse
+00:44:46 --         Kind = Pads
+00:44:46 --         Reps = 6
+00:44:46 --       }
+00:44:46 --       7 = {
+00:44:46 --         Difficulty = spar_easy
+00:44:46 --         HitsToPass = 4
+00:44:46 --         Title = Range sparring
+00:44:46 --         Kind = Spar
+00:44:46 --         Seconds = 90
+00:44:46 --         HitsToFail = 8
+00:44:46 --       }
+00:44:46 --     }
+00:44:46 --     Enroll = 12500
+00:44:46 --     Role = Range
+00:44:46 --     Name = Kickboxing
+00:44:46 --     Diploma = 29500
+00:44:46 --     ProductId = 3718340803
+00:44:46 --     Level = 60
+00:44:46 --     Rest = 600
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 5
+00:44:46 --       Control = 2
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   DarkSlayer = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Dark Slayer
+00:44:46 --     Owner = true
+00:44:46 --     Description = Cold street combo, smash-through heavy. Finisher: Judgment Cut.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 3
+00:44:46 --       Power = 4
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Hakuda = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Hakuda
+00:44:46 --     Owner = true
+00:44:46 --     Description = Precise hand-to-hand art, chop heavy. Finisher: Hakuda.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 3
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 4
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 --   Barrage = {
+00:44:46 --     Role = Owner
+00:44:46 --     Name = Barrage
+00:44:46 --     Owner = true
+00:44:46 --     Description = Rapid jabs, strong punch heavy. Finisher: Barrage.
+00:44:46 --     Ratings = {
+00:44:46 --       Speed = 5
+00:44:46 --       Reach = 3
+00:44:46 --       Control = 2
+00:44:46 --       Power = 3
+00:44:46 --     }
+00:44:46 --   }
+00:44:46 -- }
+00:44:46 -- StatHelp = {
+00:44:46 --   Speed = how fast you strike and recover
+00:44:46 --   Reach = how far your strikes land
+00:44:46 --   Control = how long your hits leave him stunned
+00:44:46 --   Power = damage of each clean hit
+00:44:46 -- }
+00:44:46 -- IsValid = function: 0x56a3fe91ba773eb4
+00:44:46 -- CHANGE_COOLDOWN = 30
+00:44:46 -- COMBO_GAP = 1.6
+00:44:46 -- LessonGoal = function: 0x5293e08a274fc107
+00:44:46 -- DisplayName = function: 0xd7682781c4eb52ce
+00:44:46 -- ByProduct = function: 0xe2246a4c8d903183
+00:44:46 -- CONDITIONING = {
+00:44:46 --   1 = {
+00:44:46 --     Total = Run
+00:44:46 --     Row = Treadmill programs
+00:44:46 --     Field = Run
+00:44:46 --   }
+00:44:46 --   2 = {
+00:44:46 --     Total = BagRound
+00:44:46 --     Row = Heavy bag rounds
+00:44:46 --     Field = Bag
+00:44:46 --   }
+00:44:46 --   3 = {
+00:44:46 --     Total = BenchSet
+00:44:46 --     Row = Bench press sets
+00:44:46 --     Field = Bench
+00:44:46 --   }
+00:44:46 --   4 = {
+00:44:46 --     Total = PullUpSet
+00:44:46 --     Row = Pull-up sets
+00:44:46 --     Field = PullUps
+00:44:46 --   }
+00:44:46 --   5 = {
+00:44:46 --     Row = Push-ups
+00:44:46 --     Field = PushUps
+00:44:46 --   }
+00:44:46 -- }
+00:44:46 -- BUNDLE = {
+00:44:46 --   Styles = {
+00:44:46 --     1 = Boxing
+00:44:46 --     2 = MuayThai
+00:44:46 --     3 = Wrestling
+00:44:46 --     4 = Kickboxing
+00:44:46 --   }
+00:44:46 --   RobuxPrice = 1499
+00:44:46 --   ProductId = 3718363665
+00:44:46 -- }
+00:44:46 -- Get = function: 0x21b1db7f375a6792
+00:44:46 -- EXAM_SECONDS = 90
+00:44:46 -- LESSON_RETRY = 90
+00:44:46 -- 
+========== TITLE REMOTES ==========
+00:44:46 -- Folder	ReplicatedStorage.Remotes.Shop
+00:44:46 -- RemoteFunction	ReplicatedStorage.Remotes.ArenaShop
+00:44:46 -- RemoteFunction	ReplicatedStorage.Remotes.TitleShop
+00:44:46 -- 
+========== NAMETAG GUI ==========
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Credits.Window.Prompt.Card.Close.Title | TEXT: Kapat
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.Template.Info.Title | TEXT: Tarafsız
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.Template.Locked.Title | TEXT: Rol kullanılamıyor
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.Template.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.PRISONER.Info.Title | TEXT: Prisoner
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.PRISONER.Locked.Title | TEXT: Rol kullanılamıyor
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.PRISONER.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.NURSE.Info.Title | TEXT: Nurse
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.NURSE.Locked.Title | TEXT: Rol kullanılamıyor
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.NURSE.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.GHOST.Info.Title | TEXT: Ghost
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.GHOST.Locked.Title | TEXT: Gerekli rol: Whitelist
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.GHOST.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.CAPTAIN.Info.Title | TEXT: Captain
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.CAPTAIN.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.CAPTAIN.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.COOK.Info.Title | TEXT: Cook
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.COOK.Locked.Title | TEXT: Rol kullanılamıyor
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.COOK.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.WARDEN.Info.Title | TEXT: Warden
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.WARDEN.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.WARDEN.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.SERGEANT.Info.Title | TEXT: Sergeant
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.SERGEANT.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.SERGEANT.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.SURGEON.Info.Title | TEXT: Surgeon
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.SURGEON.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.SURGEON.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.BODYGUARD.Info.Title | TEXT: Bodyguard
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.BODYGUARD.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.BODYGUARD.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.CADET.Info.Title | TEXT: Cadet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.CADET.Locked.Title | TEXT: Rol kullanılamıyor
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.CADET.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.GUARD.Info.Title | TEXT: Guard
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.GUARD.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.GUARD.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.MEDIC.Info.Title | TEXT: Medic
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.MEDIC.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.MEDIC.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.JANITOR.Info.Title | TEXT: Janitor
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.JANITOR.Locked.Title | TEXT: Rol kullanılamıyor
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.JANITOR.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.PSYCHOLOGIST.Info.Title | TEXT: Psychologist
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.PSYCHOLOGIST.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.PSYCHOLOGIST.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.TEACHER.Info.Title | TEXT: Teacher
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.TEACHER.Locked.Title | TEXT: Seviyen yetersiz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Teams.Cards.TEACHER.Locked.XpBoost.Title | TEXT: Ya da daha hızlı seviye atla
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.Frame.Play.Title | TEXT: Oyna
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.Frame.Rules.Title | TEXT: Kurallar
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.Frame.Leave.Title | TEXT: Ana menü
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.Frame.Daily.Title | TEXT: Günlük ödül
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.Templates.Major.Title | TEXT: %s
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.Templates.Minor.Title | TEXT: %s - %s
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.Templates.Latest.Title | TEXT: %s
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_2992.Title | TEXT: Health System Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3006.Title | TEXT: Shop Rework
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3030.Title | TEXT: Fishing Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3034.Title | TEXT: Performance and Fishing
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3048.Title | TEXT: Bat Crate
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3049.Title | TEXT: Billiard & Safe Zone
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3061.Title | TEXT: Shooting Range & Accessories
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3062.Title | TEXT: Shotgun Crate
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3068.Title | TEXT: Weapon Changes
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3072.Title | TEXT: Stuff
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3081.Title | TEXT: SMS Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3088.Title | TEXT: Cellblock Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3089.Title | TEXT: Combat Rebalance
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3098.Title | TEXT: Gang War Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3099.Title | TEXT: Gang War & Armory
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3100.Title | TEXT: Top Killers
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3103.Title | TEXT: Gang War Arena
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3105.Title | TEXT: Arena Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3106.Title | TEXT: Labyrinth & Fishing Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3109.Title | TEXT: Weapons & Bank Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3113.Title | TEXT: Schedule & New Players
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3118.Title | TEXT: First Person & Sector 00
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3119.Title | TEXT: Guns, Phone & Controller
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3123.Title | TEXT: 911, Phone & Gangs
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3138.Title | TEXT: Pink October Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3142.Title | TEXT: Boxing & Smuggling Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3148.Title | TEXT: Roleplay Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3152.Title | TEXT: Classes & Servers Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3154.Title | TEXT: Law & Order Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3159.Title | TEXT: Emotes & Settings Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3160.Title | TEXT: Illnesses Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3163.Title | TEXT: Gangs & Phone Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3165.Title | TEXT: Fighting & Halloween Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3168.Title | TEXT: Block Zero & Basketball Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3172.Title | TEXT: Radio & Phone Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3175.Title | TEXT: Bug Fixes
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3177.Title | TEXT: Security Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3181.Title | TEXT: Breakout GP & Skate Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3184.Title | TEXT: Halloween End
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3185.Title | TEXT: Roleplay & Economy Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3187.Title | TEXT: The Forge Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3190.Title | TEXT: Servers & Warden Vote
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3192.Title | TEXT: The Burglary Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3203.Title | TEXT: Christmas Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3204.Title | TEXT: Gang Season 1
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3207.Title | TEXT: Immersion & Diet Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.News.Browser.V_3208.Title | TEXT: Winter Update
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Home.Rules.Title | TEXT: Kurallar
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.UI.Info.Title | TEXT: Arayüz ses düzeyi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.SFX.Info.Title | TEXT: Ses efektlerinin düzeyi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.Ambient.Info.Title | TEXT: Ortam ve hava durumu sesleri
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.Save.Title | TEXT: Kaydet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.OE.Info.Title | TEXT: Diğer oyuncuların ifadeleri
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.OwnEmote.Info.Title | TEXT: İfadelerin
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.Music.Info.Title | TEXT: Müzik ses düzeyi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.Phone.Info.Title | TEXT: Telefon ses düzeyi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.NotificationSounds.Info.Title | TEXT: Bildirim sesleri
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Audio.HeartbeatSound.Info.Title | TEXT: Kalp atışı sesi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.Shadows.Info.Title | TEXT: Gölgeler
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.Textures.Info.Title | TEXT: Dokular
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.Save.Title | TEXT: Kaydet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.Nametags.Info.Title | TEXT: Name Tags
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.Nametags.Info.Description | TEXT: Toggles the visibility of the floating text above players.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.Leaves.Info.Title | TEXT: Sallanan yapraklar
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.Particles.Info.Title | TEXT: Parçacık sayısı
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.ShadowsQuality.Info.Title | TEXT: Gölge kalitesi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.ShadowsQuality.Options.High.Title | TEXT: Yüksek
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.ShadowsQuality.Options.Low.Title | TEXT: Düşük
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.Badge.Info.Title | TEXT: Doğrulanmış veya Geliştirici rozeti
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.ShowHitboxes.Info.Title | TEXT: Vuruş alanlarını göster
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.DisplayHeader | TEXT: GÖRÜNTÜ
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.FieldOfView.Info.Title | TEXT: Görüş alanı
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.PostProcessing.Info.Title | TEXT: Son işleme
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.EffectsHeader | TEXT: EFEKTLER
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.WeatherEffects.Info.Title | TEXT: Hava durumu efektleri
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.NightBrightness.Info.Title | TEXT: Gece parlaklığı
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.LowHealthBlur.Info.Title | TEXT: Can azaldığında bulanıklık
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.TagsHeader | TEXT: İSİM ETİKETLERİ VE ERİŞİLEBİLİRLİK
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.NameTagDistance.Info.Title | TEXT: Name Tag Distance
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.NameTagDistance.Info.Description | TEXT: How far away you can see the names of other players, in studs.
+00:44:46 -- TextBox	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.NameTagDistance.Slider.Value | TEXT: 40 studs
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Video.ColorblindMode.Info.Title | TEXT: Renk körlüğü modu
+00:44:46 -- ModuleScript	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.NametagScript.Particles
+00:44:46 -- ModuleScript	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.NametagScript.Character
+00:44:46 -- RemoteEvent	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Viewport.World.OsmanbsII95.HumanoidRootPart.Prompt.GiveMoney.Event
+00:44:46 -- RemoteEvent	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Viewport.World.OsmanbsII95.HumanoidRootPart.Prompt.Carry.Event
+00:44:46 -- RemoteEvent	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Viewport.World.OsmanbsII95.HumanoidRootPart.Prompt.Inspect.Event
+00:44:46 -- RemoteEvent	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Viewport.World.OsmanbsII95.HumanoidRootPart.Prompt.Pickpocket.Event
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Main.ListLayout.Character.Label | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Main.ListLayout.Label | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Main.Label | TEXT: Paul Cook
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Status | TEXT: WANTED
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.User.User | TEXT: OsmanbsII95
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Top.Board.Label | TEXT: TOP 1 #ENGLISH
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Top.Staff.Label | TEXT: S T A T E   A D M I N I S T R A T O R
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Top.Pass.Label | TEXT: H E R O
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Top.TitleLine.Label | TEXT: Title
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Top.TitlePlate.Label | TEXT: Prison Legend
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Stage.Tag.Top.Gang.Label | TEXT: GANG
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Preview.Caption | TEXT: PREVIEW
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Title | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Title.Label | TEXT: Displayed Title
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Title.Value | TEXT: [ Prison Legend ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Title.Chevron | TEXT: ›
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Color | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Color.Label | TEXT: Name Color
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Color.Value | TEXT: None
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Color.Chevron | TEXT: ›
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Animation | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Animation.Label | TEXT: Name Animation
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Animation.Value | TEXT: None
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Animation.Chevron | TEXT: ›
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Effect | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Effect.Label | TEXT: Name Effect
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Effect.Value | TEXT: None
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Effect.Chevron | TEXT: ›
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Ranking | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Ranking.Label | TEXT: Ranking Title
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Ranking.Value | TEXT: None
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Ranking.Chevron | TEXT: ›
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Bubble | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Bubble.Label | TEXT: Chat Bubble
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Bubble.Value | TEXT: Automatic
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Nav.Bubble.Chevron | TEXT: ›
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Footer.Status | TEXT: Kaydedilmemiş değişikliklerin var.
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Footer.Buttons.Undo | TEXT: Undo
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Side.Footer.Buttons.Save | TEXT: Save
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Loading | TEXT: Yükleniyor…
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Head.Title | TEXT: Displayed Title
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Head.Desc | TEXT: The title shown above your name. Each one says how many players own it.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Head.Aside | TEXT: Sende: 130 / 130
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Owned | TEXT: Owned  130
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.All | TEXT: All  130
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Gang | TEXT: Gang
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Records | TEXT: Service Records
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Seniority | TEXT: Seniority
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Story | TEXT: Story
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Events | TEXT: Events
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Seasons | TEXT: Seasons
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Wealth | TEXT: Wealth
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Supporters | TEXT: Supporters
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Staff | TEXT: Staff
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Chips.Exclusive | TEXT: Exclusive
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Bar.Sort | TEXT: Rarest first
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.__None.Label | TEXT: No title
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.__None.Meta | TEXT: Show no title above your name
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.__None.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Header.Title | TEXT: SERVICE RECORDS
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Header.Count | TEXT: 61 / 61
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Header.Desc | TEXT: Earned on duty, role by role, on this character.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_PrisonLegend_1.Label | TEXT: [ Prison Legend ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_PrisonLegend_1.Meta | TEXT: 949 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_PrisonLegend_1.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_4.Label | TEXT: [ The Untouchable ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_4.Meta | TEXT: No owner yet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_4.Label | TEXT: [ The Confessor ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_4.Meta | TEXT: 3 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_4.Label | TEXT: [ Warlord ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_4.Meta | TEXT: 5 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_4.Label | TEXT: [ Miracle Worker ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_4.Meta | TEXT: 6 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_4.Label | TEXT: [ Legendary Angler ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_4.Meta | TEXT: 74 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_4.Label | TEXT: [ Legend of the Mess Hall ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_4.Meta | TEXT: 106 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_4.Label | TEXT: [ Master of Arms ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_4.Meta | TEXT: 108 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_4.Label | TEXT: [ Iron Discipline ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_4.Meta | TEXT: 128 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_4.Label | TEXT: [ Lord of the Underground ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_4.Meta | TEXT: 198 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_4.Label | TEXT: [ Saint of Cell Block D ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_4.Meta | TEXT: 208 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_4.Label | TEXT: [ The Invisible Hand ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_4.Meta | TEXT: 355 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_4.Label | TEXT: [ The Warden's Hand ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_4.Meta | TEXT: 957 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_4.Label | TEXT: [ Public Enemy No. 1 ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_4.Meta | TEXT: 960 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_4.Label | TEXT: [ The Uncageable ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_4.Meta | TEXT: 3,765 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_4.Label | TEXT: [ Ride or Die ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_4.Meta | TEXT: 4,540 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_4.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_3.Label | TEXT: [ Mind Reader ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_3.Meta | TEXT: 19 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_3.Label | TEXT: [ Lifesaver ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_3.Meta | TEXT: 55 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_3.Label | TEXT: [ Trafficker ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_3.Meta | TEXT: 76 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_3.Label | TEXT: [ Shot Caller ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_3.Meta | TEXT: 83 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_3.Label | TEXT: [ Head Chef ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_3.Meta | TEXT: 148 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_3.Label | TEXT: [ Master Gunsmith ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_3.Meta | TEXT: 360 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_3.Label | TEXT: [ Gem Reaper ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_3.Meta | TEXT: 490 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_3.Label | TEXT: [ Master Angler ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_3.Meta | TEXT: 504 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_3.Label | TEXT: [ Exemplary Officer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_3.Meta | TEXT: 546 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_3.Label | TEXT: [ Keeper ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_3.Meta | TEXT: 668 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_3.Label | TEXT: [ Model Inmate ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_3.Meta | TEXT: 744 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_3.Label | TEXT: [ Ghost ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_3.Meta | TEXT: 1,989 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_3.Label | TEXT: [ Veteran Enforcer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_3.Meta | TEXT: 3,479 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_3.Label | TEXT: [ Made Man ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_3.Meta | TEXT: 4,938 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_3.Label | TEXT: [ Never Broken ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_3.Meta | TEXT: 8,906 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_3.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_2.Label | TEXT: [ Counselor ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_2.Meta | TEXT: 127 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_2.Label | TEXT: [ Prison Chef ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_2.Meta | TEXT: 284 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_2.Label | TEXT: [ Enforcer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_2.Meta | TEXT: 592 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_2.Label | TEXT: [ Caregiver ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_2.Meta | TEXT: 718 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_2.Label | TEXT: [ Runner ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_2.Meta | TEXT: 722 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_2.Label | TEXT: [ Gunsmith ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_2.Meta | TEXT: 1,230 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_2.Label | TEXT: [ Deep Delver ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_2.Meta | TEXT: 1,439 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_2.Label | TEXT: [ Caretaker ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_2.Meta | TEXT: 1,693 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_2.Label | TEXT: [ Skilled Fisher ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_2.Meta | TEXT: 2,090 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_2.Label | TEXT: [ Trusted Officer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_2.Meta | TEXT: 2,769 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_2.Label | TEXT: [ Reformed ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_2.Meta | TEXT: 3,046 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_2.Label | TEXT: [ Fugitive ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_2.Meta | TEXT: 4,764 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_2.Label | TEXT: [ Soldier ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_2.Meta | TEXT: 7,730 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_2.Label | TEXT: [ Seasoned Enforcer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_2.Meta | TEXT: 9,651 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_2.Label | TEXT: [ Untamed ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_2.Meta | TEXT: 16,783 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_2.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_1.Label | TEXT: [ Listener ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_1.Meta | TEXT: 561 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ClearConscience_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_1.Label | TEXT: [ Line Cook ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_1.Meta | TEXT: 883 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_KitchenLegacy_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_1.Label | TEXT: [ Corner Boy ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_1.Meta | TEXT: 2,828 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_TurfWar_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_1.Label | TEXT: [ Tinkerer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_1.Meta | TEXT: 3,008 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Gunsmith_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_1.Label | TEXT: [ Mule ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_1.Meta | TEXT: 3,379 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_Smuggler_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_1.Label | TEXT: [ Stone Seeker ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_1.Meta | TEXT: 4,442 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MiningMastery_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_1.Label | TEXT: [ Apprentice Fisher ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_1.Meta | TEXT: 5,278 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_FishingMastery_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_1.Label | TEXT: [ First Responder ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_1.Meta | TEXT: 6,304 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_HippocraticOath_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_1.Label | TEXT: [ Sweeper ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_1.Meta | TEXT: 6,662 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_MasterOfTheHalls_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_1.Label | TEXT: [ Prospect ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_1.Meta | TEXT: 11,891 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_BloodOath_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_1.Label | TEXT: [ Disciplined ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_1.Meta | TEXT: 14,062 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ExemplaryService_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_1.Label | TEXT: [ Troublemaker ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_1.Meta | TEXT: 14,934 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_GhostOfTheYard_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_1.Label | TEXT: [ Quiet One ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_1.Meta | TEXT: 15,625 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_ModelInmate_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_1.Label | TEXT: [ Rookie Enforcer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_1.Meta | TEXT: 25,606 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_LongArmOfTheLaw_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_1.Label | TEXT: [ Slippery ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_1.Meta | TEXT: 48,620 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Records.Grid.SR_NeverTheHole_1.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Header.Title | TEXT: SENIORITY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Header.Count | TEXT: 4 / 4
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Header.Desc | TEXT: Earned with the level of your account. For life.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Legend of the Block.Label | TEXT: [ Legend of the Block ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Legend of the Block.Meta | TEXT: 285 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Legend of the Block.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Lifer.Label | TEXT: [ Lifer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Lifer.Meta | TEXT: 723 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Lifer.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Old Timer.Label | TEXT: [ Old Timer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Old Timer.Meta | TEXT: 2,617 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Old Timer.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Veteran.Label | TEXT: [ Veteran ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Veteran.Meta | TEXT: 10,645 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seniority.Grid.Veteran.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Header.Title | TEXT: STORY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Header.Count | TEXT: 2 / 2
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Header.Desc | TEXT: Earned through the stories and the classes of the prison.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Grid.Graduate.Label | TEXT: [ Graduate ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Grid.Graduate.Meta | TEXT: 58 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Grid.Graduate.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Grid.HeirOfTheMiner.Label | TEXT: [ Heir of the Miner ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Grid.HeirOfTheMiner.Meta | TEXT: 37,048 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Story.Grid.HeirOfTheMiner.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Header.Title | TEXT: EVENTS
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Header.Count | TEXT: 28 / 28
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Header.Desc | TEXT: Won during events. Most of them never come back.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Champion2026.Label | TEXT: [ Boxing Champion 2026 ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Champion2026.Meta | TEXT: 1 owner
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Champion2026.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_AR.Label | TEXT: [ Zombie Slayer 2026 #AR ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_AR.Meta | TEXT: 15 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_AR.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_IT.Label | TEXT: [ Zombie Slayer 2026 #IT ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_IT.Meta | TEXT: 15 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_IT.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PH.Label | TEXT: [ Zombie Slayer 2026 #PH ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PH.Meta | TEXT: 15 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PH.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PL.Label | TEXT: [ Zombie Slayer 2026 #PL ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PL.Meta | TEXT: 15 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PL.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_EN.Label | TEXT: [ Zombie Slayer 2026 #EN ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_EN.Meta | TEXT: 18 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_EN.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ID.Label | TEXT: [ Zombie Slayer 2026 #ID ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ID.Meta | TEXT: 19 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ID.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_MY.Label | TEXT: [ Zombie Slayer 2026 #MY ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_MY.Meta | TEXT: 19 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_MY.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_NL.Label | TEXT: [ Zombie Slayer 2026 #NL ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_NL.Meta | TEXT: 19 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_NL.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_TR.Label | TEXT: [ Zombie Slayer 2026 #TR ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_TR.Meta | TEXT: 19 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_TR.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PT.Label | TEXT: [ Zombie Slayer 2026 #PT ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PT.Meta | TEXT: 20 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_PT.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_TH.Label | TEXT: [ Zombie Slayer 2026 #TH ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_TH.Meta | TEXT: 20 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_TH.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_RU.Label | TEXT: [ Zombie Slayer 2026 #RU ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_RU.Meta | TEXT: 21 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_RU.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ES.Label | TEXT: [ Zombie Slayer 2026 #ES ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ES.Meta | TEXT: 22 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ES.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ZH.Label | TEXT: [ Zombie Slayer 2026 #ZH ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ZH.Meta | TEXT: 23 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_ZH.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_DE.Label | TEXT: [ Zombie Slayer 2026 #DE ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_DE.Meta | TEXT: 24 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_DE.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_FR.Label | TEXT: [ Zombie Slayer 2026 #FR ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_FR.Meta | TEXT: 25 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ZombieSlayer2026_FR.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.HalloweenAngler.Label | TEXT: [ Halloween Angler ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.HalloweenAngler.Meta | TEXT: 346 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.HalloweenAngler.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ChristmasAngler.Label | TEXT: [ Christmas Angler ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ChristmasAngler.Meta | TEXT: 363 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.ChristmasAngler.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Archivist.Label | TEXT: [ Block Zero Archivist ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Archivist.Meta | TEXT: 1,393 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Archivist.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Survivor.Label | TEXT: [ Survivor ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Survivor.Meta | TEXT: 20 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Survivor.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Halloween2026.Label | TEXT: [ Halloween 2026 ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Halloween2026.Meta | TEXT: 326 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Halloween2026.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.MonsterTamer.Label | TEXT: [ Monster Tamer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.MonsterTamer.Meta | TEXT: 1,046 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.MonsterTamer.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Fireproof.Label | TEXT: [ Fireproof ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Fireproof.Meta | TEXT: 1,185 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Fireproof.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Advent2026.Label | TEXT: [ Advent 2026 ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Advent2026.Meta | TEXT: 1,557 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.Advent2026.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.BunkerEscapee.Label | TEXT: [ Bunker Escapee ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.BunkerEscapee.Meta | TEXT: 4,678 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.BunkerEscapee.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.MonthlyChampion.Label | TEXT: [ Monthly Champion ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.MonthlyChampion.Meta | TEXT: 8,890 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.MonthlyChampion.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.SantasHelper.Label | TEXT: [ Santa's Helper ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.SantasHelper.Meta | TEXT: 3,927 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Events.Grid.SantasHelper.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Header.Title | TEXT: SEASONS
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Header.Count | TEXT: 2 / 2
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Header.Desc | TEXT: Earned with your rank in a monthly season (daily and weekly tasks). Kept for life.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Grid.SeasonDiamond.Label | TEXT: [ Diamond Season ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Grid.SeasonDiamond.Meta | TEXT: 67 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Grid.SeasonDiamond.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Grid.SeasonGold.Label | TEXT: [ Gold Season ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Grid.SeasonGold.Meta | TEXT: 1,166 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Seasons.Grid.SeasonGold.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Header.Title | TEXT: WEALTH
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Header.Count | TEXT: 6 / 6
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Header.Desc | TEXT: Bought here with prison cash. The price is the point.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.Faceless.Label | TEXT: [ Faceless ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.Faceless.Meta | TEXT: 1 owner
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.Faceless.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashMillionaire.Label | TEXT: [ Millionaire ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashMillionaire.Meta | TEXT: 6 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashMillionaire.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashKingpin.Label | TEXT: [ Kingpin ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashKingpin.Meta | TEXT: 2 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashKingpin.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashBigShot.Label | TEXT: [ Big Shot ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashBigShot.Meta | TEXT: 2 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashBigShot.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashHighRoller.Label | TEXT: [ High Roller ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashHighRoller.Meta | TEXT: 9 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashHighRoller.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashHustler.Label | TEXT: [ Hustler ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashHustler.Meta | TEXT: 21 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Wealth.Grid.CashHustler.Rarity.Label | TEXT: COMMON
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Header.Title | TEXT: SUPPORTERS
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Header.Count | TEXT: 8 / 8
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Header.Desc | TEXT: Game passes and donations.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.IconVIP.Label | TEXT: [ ICON VIP ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.IconVIP.Meta | TEXT: No owner yet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.IconVIP.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.HeroDonor.Label | TEXT: [ Hero ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.HeroDonor.Meta | TEXT: 37 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.HeroDonor.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.LegendDonor.Label | TEXT: [ Legend Donor ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.LegendDonor.Meta | TEXT: 46 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.LegendDonor.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.VIP.Label | TEXT: [ OG VIP ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.VIP.Meta | TEXT: 195 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.VIP.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.HugeDonator.Label | TEXT: [ Great Heart ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.HugeDonator.Meta | TEXT: 81 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.HugeDonator.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Legend.Label | TEXT: [ Legend ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Legend.Meta | TEXT: 2,723 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Legend.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Donator.Label | TEXT: [ Donator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Donator.Meta | TEXT: 239 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Donator.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Premium.Label | TEXT: [ Premium ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Premium.Meta | TEXT: 3,846 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Supporters.Grid.Premium.Rarity.Label | TEXT: RARE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Header.Title | TEXT: STAFF
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Header.Count | TEXT: 15 / 15
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Header.Desc | TEXT: The PRISON RP team and its partners.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.CoFounder.Label | TEXT: [ Co-Owner ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.CoFounder.Meta | TEXT: No owner yet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.CoFounder.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Founder.Label | TEXT: [ Owner ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Founder.Meta | TEXT: 2 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Founder.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Developer.Label | TEXT: [ Developer ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Developer.Meta | TEXT: 5 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Developer.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Leadership.Label | TEXT: [ Leadership Team ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Leadership.Meta | TEXT: 6 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Leadership.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ComManager.Label | TEXT: [ Community Manager ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ComManager.Meta | TEXT: 6 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ComManager.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.StaffManager.Label | TEXT: [ Staff Manager ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.StaffManager.Meta | TEXT: 20 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.StaffManager.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.StateAdmin.Label | TEXT: [ State Administrator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.StateAdmin.Meta | TEXT: 32 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.StateAdmin.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.SeniorAdmin.Label | TEXT: [ Senior Administrator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.SeniorAdmin.Meta | TEXT: 48 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.SeniorAdmin.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Admin.Label | TEXT: [ Administrator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Admin.Meta | TEXT: 74 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Admin.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.JuniorAdmin.Label | TEXT: [ Junior Administrator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.JuniorAdmin.Meta | TEXT: 102 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.JuniorAdmin.Rarity.Label | TEXT: LEGENDARY
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.SeniorMod.Label | TEXT: [ Senior Moderator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.SeniorMod.Meta | TEXT: 127 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.SeniorMod.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Mod.Label | TEXT: [ Moderator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Mod.Meta | TEXT: 193 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.Mod.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.JuniorMod.Label | TEXT: [ Junior Moderator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.JuniorMod.Meta | TEXT: 249 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.JuniorMod.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ModTest.Label | TEXT: [ Test Moderator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ModTest.Meta | TEXT: 302 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ModTest.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ContentCreator.Label | TEXT: [ Content Creator ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ContentCreator.Meta | TEXT: 310 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Staff.Grid.ContentCreator.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Header.Title | TEXT: EXCLUSIVE
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Header.Count | TEXT: 4 / 4
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Header.Desc | TEXT: Personal titles, given by the owner.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Duckarro.Label | TEXT: [ Inactive ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Duckarro.Meta | TEXT: 1 owner
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Duckarro.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Screenwriter.Label | TEXT: [ Screenwritter ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Screenwriter.Meta | TEXT: 1 owner
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Screenwriter.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Heni.Label | TEXT: [ Sin of Wrath ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Heni.Meta | TEXT: 2 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Heni.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Teddy.Label | TEXT: [ ZyroBear Syndicate ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Teddy.Meta | TEXT: 10 owners
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.List.Exclusive.Grid.Teddy.Rarity.Label | TEXT: MYTHIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Titles.Empty | TEXT: You don't own any title yet. Open All to see every title of the prison and how to get it.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Head.Title | TEXT: Name Color
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Head.Desc | TEXT: The color of your name above your head.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Head.Aside | TEXT: 
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Mode.Switch.Solid | TEXT: Tek renk
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Mode.Switch.Gradient | TEXT: Gradient
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Mode.Note | TEXT: Gradients come with OG VIP, Premium, Legend or ICON VIP.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Presets.Title | TEXT: PRESETS
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Title | TEXT: CUSTOM
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Stops.Start | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Stops.Start.Label | TEXT: Start
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Stops.End | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Stops.End.Label | TEXT: End
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Stops.Swap | TEXT: Swap
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Editor.SV.Hit | TEXT: 
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Editor.Hue.Hit | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Editor.Fields.HexTitle | TEXT: HEX
+00:44:46 -- TextBox	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Editor.Fields.Hex | TEXT: #FFFFFF
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Editor.Fields.RGBTitle | TEXT: R  G  B
+00:44:46 -- TextBox	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Editor.Fields.RGB.R | TEXT: 255
+00:44:46 -- TextBox	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Editor.Fields.RGB.G | TEXT: 255
+00:44:46 -- TextBox	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Color.Scroll.Custom.Editor.Fields.RGB.B | TEXT: 255
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Animation.Head.Title | TEXT: Name Animation
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Animation.Head.Desc | TEXT: How the letters of your name move.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Animation.Head.Aside | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Effect.Head.Title | TEXT: Name Effect
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Effect.Head.Desc | TEXT: Particles around your nametag.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Effect.Head.Aside | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Bubble.Head.Title | TEXT: Chat Bubble
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Bubble.Head.Desc | TEXT: The color of what you say above your head.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Bubble.Head.Aside | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Ranking.Head.Title | TEXT: Ranking Title
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Ranking.Head.Desc | TEXT: Leaderboard titles you hold right now, shown on the line above your title.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Ranking.Head.Aside | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Main.Ranking.List.Empty | TEXT: 
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.Chip | TEXT: Chip
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.Section.Header.Title | TEXT: SECTION
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.Section.Header.Count | TEXT: 0 / 0
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.Section.Header.Desc | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.Card.Label | TEXT: [ Title ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.Card.Meta | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.Card.Rarity.Label | TEXT: EPIC
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.AnimCard.Label | TEXT: Wave
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.AnimCard.Meta | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.EffectCard.Label | TEXT: Effect
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.EffectCard.Meta | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.BubbleCard.Stage.Sample | TEXT: Hey, nice tag.
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.BubbleCard.Label | TEXT: White
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.BubbleCard.Meta | TEXT: 
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.Templates.Swatch | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.PurchasePrompt.Panel.Remaining | TEXT: $%s will be remaining on your slot after this purchase.
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.PurchasePrompt.Panel.Actions.Cancel | TEXT: Cancel
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.PurchasePrompt.Panel.Actions.Confirm | TEXT: 
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.PurchasePrompt.Panel.Actions.Confirm.Label | TEXT: Buy
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.PurchasePrompt.Panel.Head.Question | TEXT: Are you sure you want to buy
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.PurchasePrompt.Panel.Head.SubjectRow.Subject | TEXT: [ Title ]
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Nametag.PurchasePrompt.Panel.Head.SubjectRow.Mark | TEXT: ?
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Save.Title | TEXT: Kaydet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Template.Title | TEXT: %s
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category.Title | TEXT: %s
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Communication.Title | TEXT: İletişim
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Communication.VoiceRange.Title | TEXT: Ses menzilini değiştir
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Communication.ToggleRadio.Title | TEXT: Telsizi aç/kapat
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Communication.RadioPTT.Title | TEXT: Telsizle konuş (basılı tut)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Communication.RadioMessage.Title | TEXT: Telsiz mesajı
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Communication.RadioCalls.Title | TEXT: Hızlı telsiz çağrıları
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Communication.RadioPanic.Title | TEXT: Telsiz alarmı (basılı tut)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Movement.Title | TEXT: Hareket
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Movement.ShiftLock.Title | TEXT: Kamera kilidini aç/kapat
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Movement.Run.Title | TEXT: Koş
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Movement.Crouch.Title | TEXT: Çömel
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Interface.Title | TEXT: Arayüz
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Interface.Backpack.Title | TEXT: Çanta
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Interface.Emotes.Title | TEXT: İfadeler
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Interface.BodyPanel.Title | TEXT: Sağlık paneli
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Interface.Clothing.Title | TEXT: Kıyafet menüsü
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Interface.PlayerList.Title | TEXT: Oyuncu listesi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Interface.CommandBar.Title | TEXT: Komut çubuğunu aç
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Combat.Title | TEXT: Dövüş
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Combat.Block.Title | TEXT: Blok
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Combat.Reload.Title | TEXT: Yeniden doldur
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Combat.FireMode.Title | TEXT: Atış modu
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Combat.FlashlightStrike.Title | TEXT: Fenerle vur
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Combat.Inspect.Title | TEXT: İncele
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Combat.HeavyAttack.Title | TEXT: Güçlü saldırı
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Combat.FightStyle.Title | TEXT: Dövüş stilleri
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Movement.Title | TEXT: Hareket
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Movement.Struggle.Title | TEXT: Kelepçeden kurtulmaya çalış
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Movement.Surrender.Title | TEXT: Teslim ol (eller yukarı)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.Title | TEXT: Spor
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.BallPass.Title | TEXT: Pas (basketbol)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.BallCrossover.Title | TEXT: Çapraz dripling (basketbol)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.BallSteal.Title | TEXT: Top çal (basketbol)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.FootPass.Title | TEXT: Pas (futbol)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.FootLob.Title | TEXT: Aşırtma (futbol)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.FootTackle.Title | TEXT: Top kap (futbol)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.Snowball.Title | TEXT: Kartopu yap
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.IceFigure.Title | TEXT: Dönüş veya figür (buz pateni)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Keybinds.Category_Sports.IceTurn.Title | TEXT: Geri kay (buz pateni)
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Color.Info.Title | TEXT: Renk
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Lines.Info.Title | TEXT: Çizgiler
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Length.Info.Title | TEXT: Çizgi uzunluğu
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Thickness.Info.Title | TEXT: Çizgi kalınlığı
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Gap.Info.Title | TEXT: Merkez boşluğu
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Dynamic.Info.Title | TEXT: Hareketli çizgiler
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Dot.Info.Title | TEXT: Merkez noktası
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.DotSize.Info.Title | TEXT: Nokta boyutu
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Outline.Info.Title | TEXT: Dış çizgi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Opacity.Info.Title | TEXT: Opaklık
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Code.Info.Title | TEXT: Kodu paylaş
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Reset.Title | TEXT: Varsayılanlara dön
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Crosshair.Save.Title | TEXT: Kaydet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.MovementHeader | TEXT: HAREKET
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.CameraHeader | TEXT: KAMERA VE NİŞAN
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.InterfaceHeader | TEXT: ARAYÜZ
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.EmotesHeader | TEXT: İFADELER
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.ToggleSprint.Info.Title | TEXT: Tek basışla koş
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.FirstPersonMotion.Info.Title | TEXT: Birinci şahıs kamera hareketi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.CameraSensitivity.Info.Title | TEXT: Kamera hassasiyeti
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.PadSensitivity.Info.Title | TEXT: Dokunma ve kumanda hassasiyeti
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.AimSensitivity.Info.Title | TEXT: Nişan hassasiyeti
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.AimAssist.Info.Title | TEXT: Nişan yardımı
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.FireLook.Info.Title | TEXT: Ateş tuşuyla kamerayı döndür
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.EditTouch.Title | TEXT: Dokunmatik kontrolleri düzenle
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.StatusBanner.Info.Title | TEXT: Durum çubuğu
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.DiscreetToolbar.Info.Title | TEXT: Araç çubuğunu otomatik gizle
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.CameraShake.Info.Title | TEXT: Kamera sarsıntısı
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.EmotePrompts.Info.Title | TEXT: İfadeye katılma istemleri
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.Save.Title | TEXT: Kaydet
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.HoldCrouch.Info.Title | TEXT: Çömelmek için basılı tut
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.KeepShiftLock.Info.Title | TEXT: Kamera kilidini koru
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.ReduceFlashes.Info.Title | TEXT: Parlamaları azalt
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.HudScale.Info.Title | TEXT: Arayüz boyutu
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.HideInfoCards.Info.Title | TEXT: Bilgi kartlarını gizle
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.NotificationDuration.Info.Title | TEXT: Bildirim süresi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.NotificationDuration.Options.Short.Title | TEXT: Kısa
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.NotificationDuration.Options.Normal.Title | TEXT: Normal
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.NotificationDuration.Options.Long.Title | TEXT: Uzun
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.ChatBubbleDistance.Info.Title | TEXT: Sohbet balonu mesafesi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.StreamerMode.Info.Title | TEXT: Yayıncı modu
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.ConfirmDrop.Info.Title | TEXT: Eşya bırakmadan önce onay iste
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.Fahrenheit.Info.Title | TEXT: Sıcaklık birimi °F
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.DailyAutoOpen.Info.Title | TEXT: Günlük ödül penceresi
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Pages.Gameplay.Vibrations.Info.Title | TEXT: Titreşim
+00:44:46 -- TextButton	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Pages.Settings.Window.Browser.Nametag | TEXT: Nametag
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Choose.Window.Topbar.Title | TEXT: VIP ifadesi seç
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Choose.Window.Template.Title | TEXT: Template
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Gifting.Topbar.Title | TEXT: Hediye
+00:44:46 -- TextLabel	Players.OsmanbsII95.PlayerGui.HomeGui.Container.Gifting.Bottom.Confirm.Title | TEXT: Hediye et
+00:44:46 -- 
+========== TITLE CATALOG ==========
+00:44:46 -- 
+CATALOG FIELD:	Categories
+00:44:46 -- 1 = {
+00:44:46 --   Id = Gang
+00:44:46 --   Order = 1
+00:44:46 --   Name = Gang
+00:44:46 --   Desc = The tag of your gang, in its colors.
+00:44:46 -- }
+00:44:46 -- 2 = {
+00:44:46 --   Id = Records
+00:44:46 --   Order = 2
+00:44:46 --   Name = Service Records
+00:44:46 --   Desc = Earned on duty, role by role, on this character.
+00:44:46 -- }
+00:44:46 -- 3 = {
+00:44:46 --   Id = Seniority
+00:44:46 --   Order = 3
+00:44:46 --   Name = Seniority
+00:44:46 --   Desc = Earned with the level of your account. For life.
+00:44:46 -- }
+00:44:46 -- 4 = {
+00:44:46 --   Id = Story
+00:44:46 --   Order = 4
+00:44:46 --   Name = Story
+00:44:46 --   Desc = Earned through the stories and the classes of the prison.
+00:44:46 -- }
+00:44:46 -- 5 = {
+00:44:46 --   Id = Events
+00:44:46 --   Order = 5
+00:44:46 --   Name = Events
+00:44:46 --   Desc = Won during events. Most of them never come back.
+00:44:46 -- }
+00:44:46 -- 6 = {
+00:44:46 --   Id = Seasons
+00:44:46 --   Order = 6
+00:44:46 --   Name = Seasons
+00:44:46 --   Desc = Earned with your rank in a monthly season (daily and weekly tasks). Kept for life.
+00:44:46 -- }
+00:44:46 -- 7 = {
+00:44:46 --   Id = Wealth
+00:44:46 --   Order = 7
+00:44:46 --   Name = Wealth
+00:44:46 --   Desc = Bought here with prison cash. The price is the point.
+00:44:46 -- }
+00:44:46 -- 8 = {
+00:44:46 --   Id = Supporters
+00:44:46 --   Order = 8
+00:44:46 --   Name = Supporters
+00:44:46 --   Desc = Game passes and donations.
+00:44:46 -- }
+00:44:46 -- 9 = {
+00:44:46 --   Id = Staff
+00:44:46 --   Order = 9
+00:44:46 --   Name = Staff
+00:44:46 --   Desc = The PRISON RP team and its partners.
+00:44:46 -- }
+00:44:46 -- 10 = {
+00:44:46 --   Id = Exclusive
+00:44:46 --   Order = 10
+00:44:46 --   Name = Exclusive
+00:44:46 --   Desc = Personal titles, given by the owner.
+00:44:46 -- }
+00:44:46 -- 11 = {
+00:44:46 --   Id = Custom
+00:44:46 --   Order = 11
+00:44:46 --   Name = Custom
+00:44:46 --   Desc = Custom titles, given by the PRISON RP team.
+00:44:46 -- }
+00:44:46 -- 12 = {
+00:44:46 --   Id = Special
+00:44:46 --   Order = 12
+00:44:46 --   Name = Special
+00:44:46 --   Desc = Other titles.
+00:44:46 -- }
+00:44:46 -- 
+CATALOG FIELD:	Prices
+00:44:46 -- CashHighRoller = 75000
+00:44:46 -- CashHustler = 25000
+00:44:46 -- CashBigShot = 200000
+00:44:46 -- CashMillionaire = 1000000
+00:44:46 -- CashKingpin = 500000
+00:44:46 -- 
+CATALOG FIELD:	RarityLevels
+00:44:46 -- Legendary = 4
+00:44:46 -- Common = 1
+00:44:46 -- Epic = 3
+00:44:46 -- Mythic = 5
+00:44:46 -- Rare = 2
+00:44:46 -- 
+CATALOG FIELD:	Hidden
+00:44:46 -- SR_Halloween2026_1 = true
+00:44:46 -- SR_Seniority_2 = true
+00:44:46 -- SR_Seniority_1 = true
+00:44:46 -- SR_HalloweenIndex_1 = true
+00:44:46 -- SR_Seniority_3 = true
+00:44:46 -- SR_Seniority_4 = true
+00:44:46 -- SR_Advent2026_1 = true
+00:44:46 -- SR_ChristmasIndex_1 = true
+00:44:46 -- SR_Education_1 = true
+00:44:46 -- CATALOG FUNCTION:	Info
+00:44:46 -- CATALOG FUNCTION:	RarityOf
+00:44:46 -- CATALOG FUNCTION:	IsZombie
+00:44:46 -- CATALOG FUNCTION:	ZombieKey
+00:44:46 -- 
+========== SCAN COMPLETE ==========
+00:44:46 -- Bu tarama istemcide görülebilen yapıları listeler.
+00:44:46 -- Sunucu tarafındaki Invalid Header doğrulamasını doğrudan okuyamaz.
